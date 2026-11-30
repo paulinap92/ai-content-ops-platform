@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pl">
 <head>
+  <script src="/studio-runtime.js"></script>
   <script>
     const studioView = new URLSearchParams(location.search);
     if (!studioView.has('view') && !studioView.has('library') && !studioView.has('edit')) location.replace('/site/');

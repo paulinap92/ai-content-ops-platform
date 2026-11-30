@@ -17,6 +17,10 @@ _attempts = defaultdict(deque)
 router = APIRouter()
 
 
+def session_cookie():
+    return "cc_local_studio_session" if os.getenv("CC_STUDIO_LOCAL") == "1" else COOKIE
+
+
 def configured_token():
     token = os.getenv("EDITOR_TOKEN", "")
     if not token:
@@ -53,7 +57,7 @@ def check_origin(request):
 def require_editor(request):
     token = configured_token()
     supplied = request.headers.get("authorization", "").removeprefix("Bearer ")
-    if not (supplied and hmac.compare_digest(token, supplied)) and not valid_cookie(request.cookies.get(COOKIE, ""), token):
+    if not (supplied and hmac.compare_digest(token, supplied)) and not valid_cookie(request.cookies.get(session_cookie(), ""), token):
         raise HTTPException(401, "Zaloguj się do Content Editora.")
     if request.method not in {"GET", "HEAD", "OPTIONS"}:
         check_origin(request)
@@ -97,14 +101,14 @@ async def login(payload: Login, request: Request, response: Response):
         raise HTTPException(401, "Nieprawidłowy klucz Editora.")
     attempts.clear()
     local = request.url.hostname in {"localhost", "127.0.0.1", "::1"}
-    response.set_cookie(COOKIE, cookie_value(token), httponly=True, secure=not local, samesite="strict", path="/", max_age=TTL)
+    response.set_cookie(session_cookie(), cookie_value(token), httponly=True, secure=not local, samesite="strict", path="/", max_age=TTL)
     return {"authenticated": True}
 
 
 @router.post("/auth/logout", include_in_schema=False)
 async def logout(request: Request, response: Response):
     check_origin(request)
-    response.delete_cookie(COOKIE, path="/")
+    response.delete_cookie(session_cookie(), path="/")
     return {"authenticated": False}
 
 

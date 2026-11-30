@@ -1231,7 +1231,7 @@ function initTabs() {
       tab.classList.add("active");
       document.querySelectorAll(".studio-nav-button").forEach(b=>b.setAttribute("aria-current",b===tab?"page":"false"));
       $(`view-${tab.dataset.view}`).classList.add("active");
-      if(tab.dataset.view === "preview" && !$("website-preview-frame").getAttribute("src")) $("website-preview-frame").src="https://www.canariascerca.es/";
+      if(tab.dataset.view === "preview" && !$("website-preview-frame").getAttribute("src")) $("website-preview-frame").src=(window.CC_STUDIO_SITE || "https://www.canariascerca.es") + "/";
       if (tab.dataset.view === "photos") await loadPhotoLibrary();
       if (tab.dataset.view === "events") await loadEventSources();
       if (tab.dataset.view === "noticias") window.dispatchEvent(new Event("cc-noticias-open"));

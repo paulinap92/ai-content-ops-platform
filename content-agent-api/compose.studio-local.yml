@@ -1,0 +1,57 @@
+name: cc-studio-local
+services:
+  studio-db:
+    image: postgis/postgis:16-3.7
+    environment:
+      POSTGRES_DB: canarias_studio_local
+      POSTGRES_USER: cc_studio
+      POSTGRES_PASSWORD: ${CC_STUDIO_DB_PASSWORD:?Run Start-LocalStudio.ps1}
+    volumes:
+      - studio-db:/var/lib/postgresql/data
+      - ./local-studio/init.sql:/docker-entrypoint-initdb.d/20-studio-local.sql:ro
+    healthcheck:
+      test: [CMD, pg_isready, -U, cc_studio, -d, canarias_studio_local, -h, 127.0.0.1]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    networks: [studio-private]
+
+  studio-full:
+    image: cc-studio-local-full:latest
+    build: .
+    depends_on:
+      studio-db:
+        condition: service_healthy
+    command: [uvicorn, "src.core.studio_local:create_app", --factory, --host, 0.0.0.0, --port, "8004"]
+    ports: ["127.0.0.1:8004:8004"]
+    environment:
+      APP_ENV: development
+      CC_STUDIO_LOCAL: "1"
+      EDITOR_TOKEN: ${CC_STUDIO_EDITOR_TOKEN:?Run Start-LocalStudio.ps1}
+      EDITOR_STORAGE: postgres
+      EDITOR_DATABASE_URL: postgresql://cc_studio:${CC_STUDIO_DB_PASSWORD}@studio-db:5432/canarias_studio_local
+      SITE_DATABASE_URL: postgresql://cc_studio:${CC_STUDIO_DB_PASSWORD}@studio-db:5432/canarias_studio_local
+      PHOTO_SOURCE: local
+      OUTPUT_DIR: /app/output
+      PHOTO_LOCAL_ROOT: /app/photo_inbox
+      CANARIAS_API_URL: http://cc-backend:8067
+      CC_MONITOR_MANUAL_ENABLED: "0"
+      MODEL_PROVIDER: ${CC_STUDIO_MODEL_PROVIDER:-openai}
+      OPENAI_API_KEY: ${CC_STUDIO_OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${CC_STUDIO_ANTHROPIC_API_KEY:-}
+      OPENAI_MODEL_NAME: ${CC_STUDIO_OPENAI_MODEL_NAME:-gpt-5.6}
+      ANTHROPIC_MODEL_NAME: ${CC_STUDIO_ANTHROPIC_MODEL_NAME:-claude-sonnet-4-5}
+      TAVILY_API_KEY: ${CC_STUDIO_TAVILY_API_KEY:-}
+    volumes:
+      - studio-output:/app/output
+      - studio-inbox:/app/photo_inbox
+    networks: [default, studio-private]
+
+networks:
+  studio-private:
+    internal: true
+
+volumes:
+  studio-db:
+  studio-output:
+  studio-inbox:

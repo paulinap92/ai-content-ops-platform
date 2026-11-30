@@ -1,6 +1,6 @@
 // The preview shares the production route manifest and production renderers.
 // Messages carry record identities/draft copy only, never editor credentials.
-const SITE='https://www.canariascerca.es';
+const SITE=window.CC_STUDIO_SITE || 'https://www.canariascerca.es';
 export function createVisualStudio({api,node,onSelect,onNavigate,onExternal,message}) {
  const workspace=document.getElementById('workspace'),tree=document.getElementById('visual-tree'),frame=document.getElementById('visual-frame');
  const status=document.getElementById('visual-status');
@@ -67,3 +67,4 @@ export function createVisualStudio({api,node,onSelect,onNavigate,onExternal,mess
  document.getElementById('tree-scope').addEventListener('change',()=>manifest&&showRoutes());
  return {load,catalog,close,open:()=>{enable();manifest?showRoutes():load();},draft:(identity,payload)=>{frame.contentWindow?.postMessage({type:'cc-studio-draft',identity,payload},SITE);status.textContent='Podgląd szkicu — zmiany nie są jeszcze opublikowane.';},refresh:()=>{if(frame.src)frame.contentWindow?.postMessage({type:'cc-studio-refresh'},SITE);}};
 }
+

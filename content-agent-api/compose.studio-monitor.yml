@@ -1,0 +1,13 @@
+# Optional attachment to the already-running 6G backend and preview, never its database volume.
+services:
+  studio-full:
+    environment:
+      CC_LOCAL_6G: "1"
+      CC_MONITOR_API_ORIGIN: http://cc-backend:8067
+      CC_DATA_OPERATOR_TOKEN: ${CC_DATA_OPERATOR_TOKEN:?Start the local 6G backend first}
+    networks: [default, studio-private, canarias-6g]
+
+networks:
+  canarias-6g:
+    external: true
+    name: cc-local-6g_default
