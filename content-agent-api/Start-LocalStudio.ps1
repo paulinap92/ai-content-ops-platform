@@ -44,11 +44,14 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Nie mozna polaczyc sie z Docker Desktop.' }
     $imageExists = [bool]$images
     if ($Build -or !$imageExists) {
-        $builder = 'cc-studio-' + (Get-Date -Format 'yyyyMMddHHmmss')
-        docker --context=desktop-linux buildx create --name $builder --driver docker-container desktop-linux
-        if ($LASTEXITCODE -ne 0) { throw 'Nie udalo sie utworzyc buildera Studio.' }
-        $dockerfile = (Get-Content Dockerfile -Raw) -replace '(?m)^FROM python:3\.13-slim(?= AS )', 'FROM python:3.13-slim-bookworm'
-        $dockerfile | docker --context=desktop-linux buildx build --builder $builder --load --tag cc-studio-local-full:latest --file - .
+        $builder = 'cc-studio-local-builder'
+        $builders = docker --context=desktop-linux buildx ls --format '{{.Name}}'
+        if ($LASTEXITCODE -ne 0) { throw 'Nie mozna odczytac builderow Docker Desktop.' }
+        if (!($builders | Where-Object { $_.Trim().TrimEnd('*') -eq $builder })) {
+            docker --context=desktop-linux buildx create --name $builder --driver docker-container desktop-linux
+            if ($LASTEXITCODE -ne 0) { throw 'Nie udalo sie utworzyc buildera Studio.' }
+        }
+        docker --context=desktop-linux buildx build --builder $builder --load --tag cc-studio-local-full:latest --file Dockerfile.studio-local .
         if ($LASTEXITCODE -ne 0) { throw 'Budowanie pelnego Studio nie powiodlo sie.' }
     }
 

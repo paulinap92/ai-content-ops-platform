@@ -15,6 +15,10 @@ if ($LASTEXITCODE -ne 0) { throw 'Nie udało się pobrać zmian.' }
 .\content-agent-api\Start-LocalStudio.ps1 -Build -Verify -Open
 ```
 
+Lokalny Dockerfile instaluje zablokowane paczki bezpośrednio w obrazie docelowym i nie zachowuje cache pobrań. Skrypt używa jednego dedykowanego buildera `cc-studio-local-builder` przy kolejnych buildach. Produkcyjny Dockerfile jest osobny.
+
+Jeśli Docker wcześniej zwrócił `read-only file system`, najpierw wybierz **Troubleshoot → Restart Docker Desktop**, a następnie sprawdź wolne miejsce na dysku z magazynem Dockera, zwykle C:. Jeśli błąd wróci także po restarcie, sprawdź diagnostykę Docker Desktop przed kolejną próbą budowania. Nie używaj resetu ani usuwania wolumenów.
+
 Po pierwszym budowaniu wystarczy `.\content-agent-api\Start-LocalStudio.ps1 -Open`. Opcja `-Verify` wykonuje odczyty i kontrolę logowania, bez zapisu treści i bez wywoływania AI. Skrypt sam generuje lokalny klucz edytora i hasło bazy. Do formularza logowania wklej wartość `CC_STUDIO_EDITOR_TOKEN` z pliku `content-agent-api\.env.studio-local`. Możesz otworzyć go poleceniem `notepad .\content-agent-api\.env.studio-local`. Zachowaj ten plik, ponieważ hasło nowej bazy pozostaje stałe przy kolejnych uruchomieniach. Nie publikuj pliku ani tokenu.
 
 Jeżeli repozytorium dashboardów jest w innym katalogu, podaj absolutną ścieżkę `-Local6GEnv 'D:\projekty\canarias-dashboards\.env.local-6g'`. Możesz uruchomić samodzielne Studio z `-WithoutMonitor`.

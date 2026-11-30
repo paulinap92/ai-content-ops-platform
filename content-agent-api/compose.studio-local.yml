@@ -18,7 +18,9 @@ services:
 
   studio-full:
     image: cc-studio-local-full:latest
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.studio-local
     depends_on:
       studio-db:
         condition: service_healthy
