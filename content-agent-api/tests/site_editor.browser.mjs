@@ -62,6 +62,7 @@ const server=createServer(async(req,res)=>{
   if(path==='/site/api/database/tables'){res.end(JSON.stringify({tables:[{name:'entities'},{name:'climate_observations'},{name:'live_snapshots'}],readonly:true}));return;}
   if(path.startsWith('/site/api/database/tables/')){const table=path.split('/').at(-1);const rows=[{id:'entity-1',canonical_name:'Tenerife',entity_type:'island'},{id:'entity-2',canonical_name:'El Hierro',entity_type:'island'}].filter(r=>!url.searchParams.get('q')||r.canonical_name.includes(url.searchParams.get('q')));res.end(JSON.stringify({table,columns:[{name:'id',type:'uuid'},{name:'canonical_name',type:'text'},{name:'entity_type',type:'text'}],rows,count:rows.length,offset:0,limit:25,readonly:true}));return;}
   if(path==='/site/api/data'){const climate=url.searchParams.get('section')==='datos';const row=climate?{observed_at:'2026-11-03T06:00:00Z',point_id:'santa-cruz',payload:{temperature:22}}:{target:'tenerife',source_updated_at:'2026-11-03T06:00:00Z',payload:{points:[{name:'Santa Cruz',temperature:23}]},status:'ok'};res.end(JSON.stringify({table:climate?'climate_observations':'live_snapshots',rows:[row],count:1,columns:Object.keys(row).map(name=>({name})),readonly:true,metrics:climate?['weather','air-quality']:[]}));return;}
+  if(path==='/site/api/graphics/catalog'){res.end(await readFile(resolve(assets,'graphics/catalog.json')));return;}
   if(path.endsWith('/options')){res.end(JSON.stringify(options));return;}
   if(path.endsWith('/records')){
    const p=Object.fromEntries(url.searchParams);requests.push(p);
@@ -77,7 +78,7 @@ const server=createServer(async(req,res)=>{
   res.writeHead(404);res.end('{}');return;
  }
  const name=path==='/site/'?'index.html':path.startsWith('/site/assets/')?path.slice('/site/assets/'.length):null;
- if(!name || !['index.html','studio.js','studio.css','editorialText.js','inspector.js','charts.js','recordPhotos.js','visualStudio.js','socialTemplates.js','social-logo.png','social-ai-decor.jpg'].includes(name)){res.writeHead(404);res.end();return;}
+ if(!name || !['index.html','studio.js','studio.css','editorialText.js','inspector.js','charts.js','recordPhotos.js','visualStudio.js','socialTemplates.js','originalGraphics.js','graphicsModel.js','graphics.css','social-logo.png','social-ai-decor.jpg'].includes(name)){res.writeHead(404);res.end();return;}
  res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg'})[extname(name)]);
  res.end(await readFile(resolve(assets,name)));
 });
