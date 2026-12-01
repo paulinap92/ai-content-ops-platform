@@ -84,11 +84,15 @@ jobs:
       - run: node content-agent-api/tests/lugares.browser.mjs
       - run: node content-agent-api/tests/visual_studio.browser.mjs
       - run: node content-agent-api/tests/noticias.browser.mjs
+      - run: node --test content-agent-api/tests/graphics-model.test.mjs
+      - run: node content-agent-api/tests/graphics.browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: editor-ui-screenshots
-          path: test-results/site-editor/
+          path: |
+            test-results/site-editor/
+            test-results/graphics/
   windows-script:
     runs-on: windows-latest
     steps:
