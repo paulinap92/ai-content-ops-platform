@@ -45,3 +45,17 @@ class StudioAsset(Base):
     mime_type: Mapped[str] = mapped_column(Text)
     data: Mapped[bytes] = mapped_column(LargeBinary)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class EditorialAuditEvent(Base):
+    """Private editorial decisions, separate from publication."""
+    __tablename__ = "cc_editorial_audit_events"
+    __table_args__ = {"schema": "design"}
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    subject: Mapped[str] = mapped_column(Text, index=True)
+    action: Mapped[str] = mapped_column(Text)
+    content_fingerprint: Mapped[str] = mapped_column(Text)
+    actor: Mapped[str] = mapped_column(Text)
+    notes: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

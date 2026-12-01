@@ -200,13 +200,14 @@ async function loadRecords() {
       new URLSearchParams({
         ...params(),
         q: $("search").value,
+        audit_state: $("audit-filter").value,
         offset: state.offset,
         limit: 100,
       }),
   );
   if(kind === "calendar") {
     const items=[...result.items];
-    while(items.length<result.count && items.length<2000) {const page=await api("/records?"+new URLSearchParams({...params(),q:$("search").value,offset:items.length,limit:100}));if(!page.items.length)break;items.push(...page.items);}
+    while(items.length<result.count && items.length<2000) {const page=await api("/records?"+new URLSearchParams({...params(),q:$("search").value,audit_state:$("audit-filter").value,offset:items.length,limit:100}));if(!page.items.length)break;items.push(...page.items);}
     items.sort((a,b)=>String(a.draft.start_date||"9999").localeCompare(String(b.draft.start_date||"9999")) || String(a.draft.title||"").localeCompare(String(b.draft.title||"")));
     for(const [id,key] of [["calendar-town","location"],["calendar-category","category"]]){
       const select=$(id),previous=select.value;select.replaceChildren(new Option("Wszystkie",""),...[...new Set(items.map(i=>String(key==='location'?(i.draft.municipality||i.draft.city||i.draft.location||i.draft.venue||''):(i.draft.category||''))).filter(Boolean))].sort().map(v=>new Option(v,v)));if([...select.options].some(o=>o.value===previous))select.value=previous;
@@ -230,7 +231,7 @@ async function loadRecords() {
     b.append(
       node(
         "small",
-        `${statusLabel(item)} · wersja ${item.version}${item.draft.hidden ? " · ukryte" : ""}`,
+        `${statusLabel(item)} · wersja ${item.version}${item.draft.hidden ? " · ukryte" : ""} · ${item.audit?.status || "No auditado"}`,
       ),
     );
     b.onclick = () => {
@@ -244,7 +245,7 @@ async function loadRecords() {
   const selected = result.items.find(item => item.identity.record_key === state.record?.identity.record_key) || result.items.find(item => item.identity.record_key === state.requestedKey) || result.items[0];
   state.requestedKey=null;
   if(selected && !state.dirty) {state.record = selected;renderRecord();}
-  if(!selected && !state.dirty) {state.record=null;$("record-form").replaceChildren();$("edit-actions").hidden=true;$("editor-title").textContent="Brak treści w tej części strony";$("published-record-preview").replaceChildren();}
+  if(!selected && !state.dirty) {$("editorial-audit").hidden=true;state.record=null;$("record-form").replaceChildren();$("edit-actions").hidden=true;$("editor-title").textContent="Brak treści w tej części strony";$("published-record-preview").replaceChildren();}
   if (!result.items.length) $("record-list").append(node("p", "Brak wpisów dla wybranej wyspy, kategorii i wyszukiwania. Wybierz inną kategorię lub usuń tekst wyszukiwania.", {class:"empty-state"}));
   if(!result.items.length && ["guide","explore"].includes(kind)) {
     try {$("record-list").append(await inspection.emptyHint(state.target.section,state.target.resource,island));}catch(_){/* The main empty state remains accurate if optional coverage is unavailable. */}
@@ -304,6 +305,7 @@ function renderRecord() {
   $('publication-review-label').hidden=item.identity.kind!=='explore';
   $('publication-review').checked=false;
   state.dirty = false;
+  renderAudit(item);
   $("history-list").replaceChildren();
   $("editor-title").textContent =
     item.draft.name || item.draft.title || "Nowy wpis";
@@ -1212,3 +1214,58 @@ function galleryControls(item){
  });
  panel.append(add,uploadButton,upload,feedback);draw();return panel;
 }
+
+
+function renderAudit(item) {
+  const panel = $("editorial-audit");
+  panel.hidden = !["news","guide","explore","calendar","live-point"].includes(item.identity.kind);
+  if (panel.hidden) return;
+  const checkbox = $("audit-checkbox"), actor = $("audit-actor"), notes = $("audit-notes");
+  const saveButton = $("audit-save"), status = $("audit-status"), history = $("audit-history");
+  const params = new URLSearchParams(item.identity);
+  let snapshot = null;
+  checkbox.checked = Boolean(item.audit?.audited);
+  checkbox.disabled = saveButton.disabled = true;
+  actor.value = sessionStorage.getItem("cc-audit-actor") || "";
+  notes.value = "";
+  history.replaceChildren();
+  status.textContent = item.identity.record_key.startsWith("new:") && !item.id
+    ? "Guarda primero el borrador." : "Cargando auditoría…";
+  if (item.identity.record_key.startsWith("new:") && !item.id) return;
+  function show(data) {
+    if (state.record !== item) return;
+    snapshot = data;
+    item.audit = data;
+    checkbox.checked = data.audited;
+    checkbox.disabled = saveButton.disabled = false;
+    status.textContent = data.status + (data.last_audited_at ? " · " + data.auditor + " · " + new Date(data.last_audited_at).toLocaleString() : "") +
+      (data.reason === "content_changed" ? " · Contenido modificado" : "");
+    history.replaceChildren();
+    for (const event of data.history || []) {
+      history.append(node("p", new Date(event.created_at).toLocaleString() + " · " +
+        ({audited:"Auditado", revoked:"No auditado", invalidated:"Invalidado por cambios"}[event.action] || event.action) +
+        " · " + event.actor + (event.notes ? " · " + event.notes : "")));
+    }
+  }
+  saveButton.onclick = () => task(async () => {
+    if (state.record !== item || !snapshot) return;
+    if (state.dirty) throw Error("Guarda los cambios antes de auditar.");
+    if (!actor.value.trim()) throw Error("Indica el nombre del auditor.");
+    const data = await api("/editorial-audit", {method:"PUT", body:JSON.stringify({
+      identity:item.identity, audited:checkbox.checked, actor:actor.value, notes:notes.value,
+      expected_fingerprint:snapshot.fingerprint
+    })});
+    sessionStorage.setItem("cc-audit-actor", actor.value);
+    show(data);
+    notes.value = "";
+    await loadRecords();
+  });
+  api("/editorial-audit?" + params).then(show).catch(error => {
+    if (state.record === item) status.textContent = "Auditoría no disponible: " + error.message;
+  });
+}
+$("audit-filter").onchange = () => task(async () => {
+  if (!warnUnsaved()) return;
+  state.offset = 0;
+  await loadRecords();
+});
