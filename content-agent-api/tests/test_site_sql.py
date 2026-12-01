@@ -10,7 +10,7 @@ from sqlalchemy.pool import NullPool
 
 from canarias_site.db.base import Base
 from canarias_site.models.design_db import ContentItem, NewsItem
-from canarias_site.models.studio import StudioDocument, StudioRevision, StudioAsset
+from canarias_site.models.studio import StudioDocument, StudioRevision, StudioAsset, EditorialAuditEvent
 from canarias_site.services import studio
 from canarias_site.services.site_settings import empty_settings, published_settings
 
@@ -22,7 +22,7 @@ pytestmark=pytest.mark.skipif(not URL,reason="Disposable PostgreSQL required")
 async def session():
     engine=create_async_engine(URL,poolclass=NullPool)
     async with engine.begin() as connection:
-        await connection.run_sync(lambda c:Base.metadata.create_all(c,tables=[StudioDocument.__table__,StudioRevision.__table__,StudioAsset.__table__]))
+        await connection.run_sync(lambda c:Base.metadata.create_all(c,tables=[StudioDocument.__table__,StudioRevision.__table__,StudioAsset.__table__,EditorialAuditEvent.__table__]))
     async with engine.connect() as connection:
         transaction = await connection.begin()
         async with async_sessionmaker(bind=connection,expire_on_commit=False,join_transaction_mode="create_savepoint")() as session:
@@ -262,3 +262,36 @@ async def test_passenger_series_uses_real_months_and_keeps_more_than_100_values(
     result=await analytics.passengers(session,'tenerife',date_from=date(2022,1,1),date_to=date(2022,3,31))
     assert [r['value'] for r in result['rows']]==[244,245,246]
     assert (await analytics.passengers(session,'tenerife',series='foreign'))['rows'][0]['value']==12
+
+
+@pytest.mark.asyncio
+async def test_editorial_audit_is_independent_of_publication_and_revokes_on_edit(session):
+    from canarias_site.services import editorial_audit as audit
+
+    slug = "audit-test-" + uuid4().hex
+    identity = dict(kind="guide", island="tenerife", resource="food", record_key="new:" + slug)
+    payload = dict(name="Audit test", slug=slug, description="Original body", hidden=False)
+    draft = await studio.save_draft(session, identity, payload, 0, studio.fingerprint(None))
+    initial = await audit.read(session, identity)
+    assert initial["status"] == "No auditado"
+    marked = await audit.change(session, identity, True, "Editor test", "Checked sources", initial["fingerprint"])
+    assert marked["audited"] and marked["auditor"] == "Editor test"
+    assert await session.scalar(select(ContentItem).where(ContentItem.slug == slug)) is None
+    published = await studio.publish(session, draft["id"], draft["version"])
+    identity = published["identity"]
+    assert (await audit.read(session, identity))["audited"]
+    hidden = await studio.save_draft(session, identity, {**payload, "hidden": True}, published["version"], published["base_fingerprint"])
+    assert (await audit.read(session, identity))["audited"]
+    edited = await studio.save_draft(session, identity, {**payload, "description": "Revised body"}, hidden["version"], hidden["base_fingerprint"])
+    state = await audit.read(session, identity)
+    assert state["status"] == "No auditado"
+    assert state["history"][0]["action"] == "invalidated"
+    with pytest.raises(HTTPException) as exc:
+        await audit.change(session, identity, True, "Editor", "", initial["fingerprint"])
+    assert exc.value.status_code == 409
+    await session.rollback()
+    again = await audit.change(session, identity, True, "Editor", "", state["fingerprint"])
+    revoked = await audit.change(session, identity, False, "Editor", "Needs review", again["fingerprint"])
+    assert not revoked["audited"] and revoked["history"][0]["action"] == "revoked"
+    current = await session.scalar(select(ContentItem).where(ContentItem.slug == slug))
+    assert current.publication_status == "published" and current.body == "Original body"

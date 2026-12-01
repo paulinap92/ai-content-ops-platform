@@ -85,6 +85,7 @@
         <p id="content-location" class="view-help" aria-live="polite"></p>
         <div class="columns">
           <aside class="card">
+            <label for="audit-filter">Auditoría editorial</label><select id="audit-filter"><option value="">Todos</option><option value="Auditado">Auditado</option><option value="No auditado">No auditado</option></select>
             <details id="record-chooser"><summary>Przeglądaj wpisy w tej sekcji</summary><div id="record-list"></div>
             <div class="pagination">
               <button id="prev">←</button><span id="page"></span
@@ -93,7 +94,8 @@
           </aside>
           <section class="card">
             <h2 id="editor-title">Wybierz treść</h2>
-            <p id="record-status"></p><p id="record-feedback" role="status" aria-live="polite"></p>
+            <p id="record-status"></p>
+            <fieldset id="editorial-audit" hidden><legend>Auditoría editorial</legend><p id="audit-status" role="status"></p><label><input id="audit-checkbox" type="checkbox" disabled> Auditado</label><label>Auditor (nombre declarado)<input id="audit-actor" maxlength="150" autocomplete="off"></label><label>Notas de auditoría<textarea id="audit-notes" maxlength="2000" rows="2"></textarea></label><button id="audit-save" type="button" disabled>Guardar auditoría</button><details><summary>Historial de auditoría</summary><div id="audit-history"></div></details><p>La auditoría no publica ni oculta el contenido.</p></fieldset><p id="record-feedback" role="status" aria-live="polite"></p>
             <nav id="record-tabs" class="record-tabs" aria-label="Edycja wpisu" hidden></nav><form id="record-form"></form>
             <label id="publication-review-label" hidden><input id="publication-review" type="checkbox">Sprawdziłam tekst, źródła, kategorię i położenie. Zatwierdzam tę wersję do publikacji.</label><div id="edit-actions" class="actions" hidden>
               <button id="generate-social-graphic" type="button">Generar gráfica</button><button id="improve-ai" type="button">Popraw artykuł z AI</button><button id="save">Zapisz treść roboczą</button

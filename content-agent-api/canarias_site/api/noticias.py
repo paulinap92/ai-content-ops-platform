@@ -73,6 +73,9 @@ async def draft(payload:Draft,session:Session):
     except Exception as exc:translate_error(exc)
 
 @router.get('/queue')
-async def queue(session:Session,island:str='canarias',status:str='',q:str=Query('',max_length=200),offset:int=Query(0,ge=0)):
+async def queue(session:Session,island:str='canarias',status:str='',q:str=Query('',max_length=200),offset:int=Query(0,ge=0),audit_state:str|None=Query(None,pattern='^(|Auditado|No auditado)
+    try:return await service.queue(session,island,status,q,offset,audit_state)
+    except Exception as exc:translate_error(exc)
+)):
     try:return await service.queue(session,island,status,q,offset)
     except Exception as exc:translate_error(exc)

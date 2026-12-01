@@ -80,9 +80,9 @@ async def options(session: Session, response: Response):
 
 
 @router.get("/site/api/records", include_in_schema=False)
-async def records(session: Session, kind: str, island: str, resource: str, q: str = Query("", max_length=200), offset: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=100)):
+async def records(session: Session, kind: str, island: str, resource: str, q: str = Query("", max_length=200), offset: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=100), audit_state: str | None = Query(None, pattern="^(|Auditado|No auditado)$")):
     try:
-        return await service.list_records(session, kind, island, resource, q, offset, limit)
+        return await service.list_records(session, kind, island, resource, q, offset, limit, audit_state)
     except ValueError as exc:
         translate_error(exc)
 
@@ -211,3 +211,30 @@ async def open_record(session: Session, kind: str, island: str, resource: str, r
 async def site_manifest(session: Session):
     from canarias_site.services.visual_studio import site_manifest
     return await site_manifest()
+
+
+class AuditDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    identity: dict[str, str]
+    audited: bool
+    actor: str = Field(min_length=1, max_length=150)
+    notes: str = Field("", max_length=2000)
+    expected_fingerprint: str = Field(pattern="^[0-9a-f]{64}$")
+
+
+@router.get("/site/api/editorial-audit", include_in_schema=False)
+async def editorial_audit_read(session: Session, kind: str, island: str, resource: str, record_key: str):
+    from canarias_site.services import editorial_audit
+    try:
+        return await editorial_audit.read(session, dict(kind=kind, island=island, resource=resource, record_key=record_key))
+    except ValueError as exc:
+        translate_error(exc)
+
+
+@router.put("/site/api/editorial-audit", include_in_schema=False)
+async def editorial_audit_write(payload: AuditDecision, session: Session):
+    from canarias_site.services import editorial_audit
+    try:
+        return await editorial_audit.change(session, **payload.model_dump())
+    except ValueError as exc:
+        translate_error(exc)

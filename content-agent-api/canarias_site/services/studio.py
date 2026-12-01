@@ -150,7 +150,7 @@ async def canonical_value(session, identity, *, lock=False):
     return next((payload for key, payload in values if key == identity["record_key"]), None)
 
 
-async def list_records(session, kind, island, resource, q="", offset=0, limit=100):
+async def list_records(session, kind, island, resource, q="", offset=0, limit=100, audit_state=None):
     values = dict(await canonical_items(session, kind, island, resource))
     documents = (await session.scalars(select(StudioDocument).where(StudioDocument.kind == kind, StudioDocument.island == island, StudioDocument.resource == resource))).all()
     by_key = {row.record_key: row for row in documents}
@@ -168,6 +168,11 @@ async def list_records(session, kind, island, resource, q="", offset=0, limit=10
     from canarias_site.services.visual_studio import annotate_record
     for item in results:
         annotate_record(item)
+    if audit_state is not None:
+        from canarias_site.services import editorial_audit
+        await editorial_audit.annotate(session, results)
+        if audit_state:
+            results = [item for item in results if item.get("audit", {}).get("status") == audit_state]
     return {"items": results[offset:offset + limit], "count": len(results), "offset": offset, "limit": limit}
 
 
@@ -191,6 +196,8 @@ async def save_draft(session, identity, payload, expected_version, base_fingerpr
         await session.flush()
         if current is not None:
             session.add(StudioRevision(id=uuid4(), document_id=row.id, version=0, action="before_first_edit", payload=current, created_at=datetime.now(timezone.utc)))
+    from canarias_site.services import editorial_audit
+    await editorial_audit.invalidate(session, identity, row.draft if row.version else row.published, payload)
     row.draft, row.status = payload, "draft"
     row.version += 1
     row.updated_at = datetime.now(timezone.utc)
@@ -281,6 +288,8 @@ async def publish(session, document_id, expected_version, review_confirmed=False
     row.status = "hidden" if public.get("hidden") else "published"
     row.version += 1
     row.updated_at = datetime.now(timezone.utc)
+    from canarias_site.services import editorial_audit
+    await editorial_audit.move_subject(session, identity, identity_of(row))
     await _revision(session, row, "publish")
     await session.commit()
     return document_view(row)
@@ -296,6 +305,8 @@ async def restore(session, document_id, version, expected_version):
     revision = await session.scalar(select(StudioRevision).where(StudioRevision.document_id == row.id, StudioRevision.version == version))
     if not revision:
         raise HTTPException(404, "Nie znaleziono wersji.")
+    from canarias_site.services import editorial_audit
+    await editorial_audit.invalidate(session, identity_of(row), row.draft, revision.payload)
     row.draft = revision.payload
     row.base_fingerprint = fingerprint(await canonical_value(session, identity_of(row), lock=True))
     row.version += 1
