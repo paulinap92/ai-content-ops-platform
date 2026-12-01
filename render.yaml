@@ -24,3 +24,13 @@ services:
           envVarKey: DATABASE_URL
       - key: EDITOR_TOKEN
         generateValue: true
+      - key: CANARIAS_API_URL
+        value: https://canarias-cerca-api.onrender.com
+      - key: CC_MONITOR_MODE
+        value: production
+      - key: CC_MONITOR_API_ORIGIN
+        value: https://canarias-cerca-api.onrender.com
+      - key: CC_MONITOR_READ_TOKEN
+        sync: false
+      - key: CC_MONITOR_MANUAL_ENABLED
+        value: "0"

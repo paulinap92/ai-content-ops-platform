@@ -230,6 +230,11 @@ async def release_catalog(session, q='', island='', state=''):
 _manifest_cache = None
 _manifest_at = 0
 async def site_manifest():
+    import os
+    if os.getenv("CC_STUDIO_LOCAL") == "1":
+        from src.core.studio_local import ASSETS
+        import json
+        return json.loads((ASSETS / "site-manifest.json").read_text(encoding="utf-8"))
     import time
     import httpx
     global _manifest_cache, _manifest_at
@@ -246,3 +251,4 @@ async def site_manifest():
         raise HTTPException(502,'Nieprawidłowa mapa witryny.')
     _manifest_cache=value;_manifest_at=time.monotonic()
     return value
+

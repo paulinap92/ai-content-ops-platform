@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
 from beanie import init_beanie
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, HTTPException, Path, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -136,10 +136,32 @@ def create_app() -> FastAPI:
     app.include_router(photos_router)
     app.include_router(studio_router)
     app.include_router(site_editor_router)
+    from canarias_site.api.data_monitor import router as data_monitor_router
+    app.include_router(data_monitor_router)
     app.include_router(lugares_editor_router)
     app.include_router(inspection_router)
     app.include_router(noticias_router)
     app.include_router(graphics_router)
+    if os.getenv("CC_STUDIO_LOCAL") == "1":
+        from canarias_site.models.studio import StudioAsset
+        from canarias_site.services.studio_auth import studio_session
+
+        @app.get("/studio-local-media/{digest}", include_in_schema=False)
+        async def local_media(digest: str = Path(pattern=r"^[0-9a-f]{64}$"),
+                              session=Depends(studio_session)):
+            asset = await session.get(StudioAsset, digest)
+            if asset is None:
+                raise HTTPException(404)
+            return Response(content=asset.data, media_type=asset.mime_type)
+
+    @app.get("/studio-runtime.js", include_in_schema=False)
+    async def studio_runtime():
+        if os.getenv("CC_STUDIO_LOCAL") == "1":
+            script = 'window.CC_STUDIO_SITE = "http://127.0.0.1:5501";'
+        else:
+            script = ""
+        return Response(content=script, media_type="application/javascript")
+
     app.mount("/static", StaticFiles(directory="static"), name="static")
 
     @app.get("/", include_in_schema=False)

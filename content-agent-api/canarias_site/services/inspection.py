@@ -121,10 +121,17 @@ async def transport_catalog(resource, island, offset, limit):
     # These three public catalogues are still code-backed in the website API.
     # Read that exact source; do not claim that absent SQL rows are missing data.
     paths={'airports':'/transport/airports','ports':'/ports','ferries':'/ferries/routes'}
-    base=os.getenv('CANARIAS_API_URL','https://canarias-cerca-api.onrender.com').rstrip('/')
+    local = os.getenv("CC_STUDIO_LOCAL") == "1"
+    if local:
+        base = os.getenv("CANARIAS_API_URL", "http://cc-backend:8067").rstrip("/")
+        if base not in {"http://cc-backend:8067", "http://127.0.0.1:8067"}:
+            raise HTTPException(503, "Lokalne Studio wymaga lokalnego API transportu.")
+    else:
+        base = os.getenv("CANARIAS_API_URL", "https://canarias-cerca-api.onrender.com").rstrip("/")
     params={'island':island} if island in VALID_ISLANDS else {}
+    client_options = {"trust_env": False} if local else {}
     try:
-        async with httpx.AsyncClient(timeout=12,follow_redirects=False) as client:
+        async with httpx.AsyncClient(timeout=12, follow_redirects=False, **client_options) as client:
             response=await client.get(base+'/api/regions/canarias'+paths[resource],params=params)
             response.raise_for_status();payload=response.json()
     except (httpx.HTTPError,ValueError) as exc:
@@ -178,3 +185,4 @@ async def data_rows(session, section, resource, island, offset=0, limit=25, metr
     if section=='datos' and resource=='geology':result['metrics']=['seismic','volcanic']
     result['reason']='' if result['count'] else 'Brak rekordów dla wybranego źródła i wyspy. Zobacz Kompletność danych lub pełną tabelę w Bazie danych.'
     return result
+
