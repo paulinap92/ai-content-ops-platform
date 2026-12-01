@@ -516,3 +516,12 @@ body>nav.studio-navigation .studio-nav-button{display:inline-flex;align-items:ce
 body>nav.studio-navigation .studio-nav-button:hover{background:#e3eee6}
 body>nav.studio-navigation .studio-nav-button.active,body>nav.studio-navigation .studio-nav-button[aria-current=page]{color:#fff;background:#236649;border-color:#236649}
 @media(max-width:760px){body>header{padding:12px}body>nav.studio-navigation{padding:8px 12px;position:static}body>nav.studio-navigation .studio-nav-button{padding:7px 9px}}
+
+
+#editorial-audit { border:1px solid #bccdc2; border-radius:10px; padding:14px; margin:12px 0; min-width:0; }
+#editorial-audit legend { font-weight:600; padding:0 6px; }
+#editorial-audit label { display:grid; gap:5px; margin:8px 0; }
+#editorial-audit label:has(input[type="checkbox"]) { display:flex; align-items:center; gap:8px; }
+#editorial-audit input[type="checkbox"] { width:auto; }
+#editorial-audit textarea, #editorial-audit input:not([type="checkbox"]) { width:100%; box-sizing:border-box; }
+#audit-history { max-height:240px; overflow:auto; overflow-wrap:anywhere; }

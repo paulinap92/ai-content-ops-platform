@@ -1234,6 +1234,13 @@ function renderAudit(item) {
   if (item.identity.record_key.startsWith("new:") && !item.id) return;
   function show(data) {
     if (state.record !== item) return;
+    if (data.record_version !== item.version || data.base_fingerprint !== item.base_fingerprint ||
+        Object.keys(item.identity).some(k => item.identity[k] !== data.identity?.[k])) {
+      status.textContent = "El contenido cambió. Vuelve a abrirlo antes de auditar.";
+      checkbox.disabled = saveButton.disabled = true;
+      snapshot = null;
+      return;
+    }
     snapshot = data;
     item.audit = data;
     checkbox.checked = data.audited;
@@ -1266,6 +1273,7 @@ function renderAudit(item) {
 }
 $("audit-filter").onchange = () => task(async () => {
   if (!warnUnsaved()) return;
+  state.dirty = false;
   state.offset = 0;
   await loadRecords();
 });

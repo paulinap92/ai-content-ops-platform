@@ -153,8 +153,14 @@ async def create_draft(session, *, title, description, summary, source_url, isla
     return {'record':record,'existing':False}
 
 
-async def queue(session, island='canarias', status='', q='', offset=0):
+async def queue(session, island='canarias', status='', q='', offset=0, audit_state=None):
     scope(island)
     rows=(await session.scalars(select(StudioDocument).where(StudioDocument.kind=='news').order_by(StudioDocument.updated_at.desc()))).all()
     rows=[r for r in rows if (island=='canarias' or r.island==island) and (not status or r.status==status) and (not q or q.casefold() in str(r.draft.get('title','')).casefold())]
-    return {'items':[studio.document_view(row) for row in rows[offset:offset+50]],'count':len(rows),'offset':offset}
+    items = [studio.document_view(row) for row in rows]
+    if audit_state is not None:
+        from canarias_site.services import editorial_audit
+        await editorial_audit.annotate(session, items)
+        if audit_state:
+            items = [item for item in items if item["audit"]["status"] == audit_state]
+    return {'items':items[offset:offset+50],'count':len(items),'offset':offset}

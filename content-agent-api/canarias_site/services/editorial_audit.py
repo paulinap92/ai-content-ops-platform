@@ -113,7 +113,7 @@ async def read(session, identity):
     rows = (await session.scalars(select(EditorialAuditEvent)
             .where(EditorialAuditEvent.subject == subject(item["identity"]))
             .order_by(EditorialAuditEvent.id.desc()).limit(100))).all()
-    return {**item["audit"], "history": [
+    return {**item["audit"], "record_version": item["version"], "base_fingerprint": item["base_fingerprint"], "identity": item["identity"], "history": [
         {"action": row.action, "actor": row.actor, "notes": row.notes,
          "created_at": row.created_at.isoformat(), "fingerprint": row.content_fingerprint}
         for row in rows
