@@ -22,7 +22,7 @@ def enabled():
 
 
 def r2_enabled():
-    return all(os.getenv(k) for k in R2_KEYS)
+    return os.getenv("CC_STUDIO_LOCAL") != "1" and all(os.getenv(k) for k in R2_KEYS)
 
 
 def image_data(encoded: str):
@@ -96,7 +96,10 @@ async def upload(session, island, filename, encoded, alt="", credit="", *, socia
             used=await session.scalar(select(func.coalesce(func.sum(func.octet_length(StudioAsset.data)),0)))
             if used+len(data)>100_000_000:raise HTTPException(413,"Biblioteka osiągnęła limit 100 MB. Zmniejsz zdjęcie lub skonfiguruj większy magazyn R2.")
             session.add(StudioAsset(digest=digest,mime_type=mime,data=data,created_at=datetime.now(timezone.utc)))
-        public_url=os.getenv('CANARIAS_PUBLIC_API_URL','https://canarias-cerca-api.onrender.com').rstrip('/')+'/api/media/'+digest
+        if os.getenv("CC_STUDIO_LOCAL") == "1":
+            public_url = "http://127.0.0.1:8004/studio-local-media/" + digest
+        else:
+            public_url=os.getenv('CANARIAS_PUBLIC_API_URL','https://canarias-cerca-api.onrender.com').rstrip('/')+'/api/media/'+digest
     payload={"url":public_url,"filename":filename[:180],"mime_type":mime,"size":len(data),"alt":alt[:300],"credit":credit[:200]}
     if social_context is not None:
         payload["social_contexts"] = [social_context]
@@ -128,3 +131,4 @@ async def download(session, media_url):
                 if len(data) > 5_000_000:
                     raise HTTPException(413, "Zdjęcie przekracza limit pobierania 5 MB.")
     return bytes(data), row.published["mime_type"]
+

@@ -1,5 +1,7 @@
 """Private social drafts. Delivery is always an explicit owner action."""
 from datetime import datetime, timezone
+import os
+import re
 from typing import Literal
 from urllib.parse import urlsplit
 
@@ -34,6 +36,10 @@ class SocialDraft(BaseModel):
         if not value:
             return None
         parsed = urlsplit(value)
+        if (os.getenv("CC_STUDIO_LOCAL") == "1" and parsed.scheme == "http"
+                and parsed.netloc == "127.0.0.1:8004" and not (parsed.query or parsed.fragment)
+                and re.fullmatch(r"/studio-local-media/[0-9a-f]{64}", parsed.path)):
+            return value
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
             raise ValueError("Zdjęcie musi mieć adres HTTPS bez danych logowania.")
         return value
@@ -198,3 +204,4 @@ async def act_on_draft(identifier, action):
             "image_url": document.get("image_url"), "title": document["title"]}]
         document["published_at"] = document["history"][-1]["published_at"]
     return await write_draft(identifier, action.version, document)
+

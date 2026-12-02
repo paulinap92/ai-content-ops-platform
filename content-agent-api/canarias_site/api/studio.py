@@ -64,7 +64,7 @@ async def studio_page():
 
 @router.get("/site/assets/{name}", include_in_schema=False)
 async def studio_asset(name: str):
-    if name not in {"studio.js", "studio.css", "lugares.js", "recordPhotos.js", "visualStudio.js", "editorialText.js", "inspector.js", "charts.js", "socialTemplates.js", "social-logo.png", "social-ai-decor.jpg"}:
+    if name not in {"data-monitor.js", "data-monitor.css", "monitor-navigation.js", "studio.js", "studio.css", "lugares.js", "recordPhotos.js", "visualStudio.js", "editorialText.js", "inspector.js", "charts.js", "socialTemplates.js", "originalGraphics.js", "graphicsModel.js", "graphics.css", "social-logo.png", "social-ai-decor.jpg"}:
         raise HTTPException(404)
     return FileResponse(ASSETS / name, headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
@@ -157,7 +157,7 @@ async def upload(payload: Upload, session: Session):
     try:
         context = payload.social_context
         if context is not None:
-            if set(context) != {"category", "style", "format", "record"} or context["category"] not in ("noticias","eventos","lugares","datos","guia") or context["style"] not in ("oficial","ai") or context["format"] not in ("ig","fb","wa","story"):
+            if set(context) != {"category", "style", "format", "record"} or context["category"] not in ("noticias","eventos","lugares","datos","guia") or context["style"] not in ("oficial","ai","original") or context["format"] not in ("ig","fb","wa","story"):
                 raise ValueError("Nieprawidłowy szablon społecznościowy.")
             if context["record"] is not None:
                 identity = context["record"]
