@@ -14,7 +14,10 @@ await page.route('**/*',async route=>{
  if(u.origin===SITE)return route.fulfill({contentType:'text/html',body:'<!doctype html><p>Production preview fixture</p>'});
  if(u.origin!==EDITOR)return route.abort();
  if(path==='/'||path==='/site/')return route.fulfill({contentType:'text/html',body:await readFile(resolve(root,path==='/site/'?'canarias_site/studio/index.html':'static/index.html'))});
- if(path.startsWith('/static/')||path.startsWith('/site/assets/'))return route.fulfill({contentType:path.endsWith('.css')?'text/css':'text/javascript',body:await readFile(resolve(root,path.startsWith('/static/')?'static/'+path.split('/').at(-1):'canarias_site/studio/'+path.split('/').at(-1)))});
+ if(path.startsWith('/static/')||path.startsWith('/site/assets/')){
+  const file=path.startsWith('/static/')?'static/'+path.slice('/static/'.length):'canarias_site/studio/'+path.slice('/site/assets/'.length);
+  return route.fulfill({contentType:({'.css':'text/css','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.ttf':'font/ttf'})[extname(file)]||'application/octet-stream',body:await readFile(resolve(root,file))});
+ }
  if(path==='/health')return json({photo_source:'drive',ai_configured:true,canarias_publish_enabled:true,content_languages:['es']});
  if(path==='/health/ready')return json({status:'ok'});
  if(req.method()!=='GET'){
@@ -54,6 +57,10 @@ try{
  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const layout=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,overflow:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().width&&e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.id,class:e.className,width:e.getBoundingClientRect().width}))}));assert.ok(layout.width<=layout.viewport+1,'Noticias desk fits a phone: '+JSON.stringify(layout));
  await mkdir('test-results/site-editor',{recursive:true});await page.screenshot({path:'test-results/site-editor/noticias-phone.png',fullPage:true});
  await page.locator('#noticias-save').click();await page.locator('[data-key=description]').waitFor();
+ assert.deepEqual(await page.evaluate(async()=>Promise.all(['CC Archivo','CC Satisfy'].map(async family=>{
+  const faces=await document.fonts.load(`36px "${family}"`);
+  return faces.map(face=>face.status);
+ }))),[['loaded'],['loaded']],'Noticias serves both actual Studio fonts from their nested CSS paths');
  assert.equal(record.identity.kind,'news');assert.equal(record.identity.island,'tenerife');assert.equal(record.draft.category,'science');
  assert.equal(publicNews.length,0,'staging leaves the public site untouched');
  assert.equal(writes.filter(w=>w.path.includes('/publish')).length,0);
