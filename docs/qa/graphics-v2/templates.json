@@ -1,0 +1,276 @@
+{
+  "families": {
+    "news": "Noticias",
+    "events": "Eventos",
+    "agenda": "Agenda",
+    "plans": "Planes",
+    "maps": "Mapas flat",
+    "color-maps": "Mapas coloridos",
+    "facts": "¿Sabías que? flat",
+    "vintage-facts": "¿Sabías que? vintage",
+    "weather": "Meteorología",
+    "environment": "Calima · sismicidad · mar",
+    "observatorio": "Observatorio",
+    "food": "Gastronomía",
+    "tourism": "Playas · piscinas · rutas · miradores",
+    "seasonal": "Fiestas · Carnaval · Navidad",
+    "monthly": "Meses",
+    "universal": "Universales",
+    "discover": "Descubre la isla",
+    "symbols": "Siluetas y símbolos"
+  },
+  "styles": {
+    "minimal": "Minimal",
+    "flat": "Flat",
+    "vintage": "Vintage",
+    "photo": "Photo",
+    "watercolor": "Watercolor",
+    "data": "Data",
+    "ai-generic": "AI Generic"
+  },
+  "templates": [
+    {
+      "id": "news-editorial",
+      "label": "Noticias · paisaje editorial",
+      "family": "news",
+      "composition": "editorial",
+      "style": "photo",
+      "art": "v2-art-teide-editorial"
+    },
+    {
+      "id": "news-photo",
+      "label": "Noticias · foto y titular",
+      "family": "news",
+      "composition": "photo",
+      "style": "photo",
+      "art": "v2-art-costa-teide"
+    },
+    {
+      "id": "event-island",
+      "label": "Evento · cartel insular",
+      "family": "events",
+      "composition": "poster",
+      "style": "flat",
+      "art": "v2-art-romeria"
+    },
+    {
+      "id": "event-minimal",
+      "label": "Evento · invitación minimal",
+      "family": "events",
+      "composition": "invitation",
+      "style": "minimal",
+      "art": "v2-simbolos-palmera"
+    },
+    {
+      "id": "agenda-week",
+      "label": "Agenda · siete días",
+      "family": "agenda",
+      "composition": "agenda",
+      "style": "flat",
+      "art": "v2-art-romeria"
+    },
+    {
+      "id": "weekend-plans",
+      "label": "Planes · tres propuestas",
+      "family": "plans",
+      "composition": "triptych",
+      "style": "flat",
+      "art": "v2-art-mirador"
+    },
+    {
+      "id": "map-flat",
+      "label": "Mapa · guía de puntos",
+      "family": "maps",
+      "composition": "map",
+      "style": "minimal",
+      "art": "v2-art-mirador"
+    },
+    {
+      "id": "map-color",
+      "label": "Mapa · atlas de la isla",
+      "family": "color-maps",
+      "composition": "atlas",
+      "style": "flat",
+      "art": "v2-art-playa-dorada"
+    },
+    {
+      "id": "fact-flat",
+      "label": "¿Sabías que? · cifra insular",
+      "family": "facts",
+      "composition": "fact",
+      "style": "flat",
+      "art": "v2-simbolos-teide"
+    },
+    {
+      "id": "fact-vintage",
+      "label": "¿Sabías que? · postal vintage",
+      "family": "vintage-facts",
+      "composition": "vintage",
+      "style": "vintage",
+      "art": "v2-art-vintage-paisaje"
+    },
+    {
+      "id": "weather-card",
+      "label": "Meteorología · punto y hora",
+      "family": "weather",
+      "composition": "weather",
+      "style": "data",
+      "art": "v2-art-costa-teide"
+    },
+    {
+      "id": "weather-landscape",
+      "label": "Meteorología · paisaje y dato",
+      "family": "weather",
+      "composition": "metric",
+      "style": "flat",
+      "art": "v2-art-playa-volcanica"
+    },
+    {
+      "id": "calima-card",
+      "label": "Calima · calidad del aire",
+      "family": "environment",
+      "composition": "metric",
+      "style": "minimal",
+      "art": "v2-simbolos-teide"
+    },
+    {
+      "id": "seismic-card",
+      "label": "Sismicidad · mapa y magnitud",
+      "family": "environment",
+      "composition": "map-metric",
+      "style": "data",
+      "art": "v2-art-teide-editorial"
+    },
+    {
+      "id": "marine-card",
+      "label": "Estado del mar · costa",
+      "family": "environment",
+      "composition": "coast",
+      "style": "flat",
+      "art": "v2-art-oleaje"
+    },
+    {
+      "id": "observatorio-chart",
+      "label": "Observatorio · gráfico y fuente",
+      "family": "observatorio",
+      "composition": "chart",
+      "style": "data",
+      "art": "v2-simbolos-drago"
+    },
+    {
+      "id": "observatorio-number",
+      "label": "Observatorio · cifra destacada",
+      "family": "observatorio",
+      "composition": "fact",
+      "style": "data",
+      "art": "v2-simbolos-laurisilva"
+    },
+    {
+      "id": "gastronomy",
+      "label": "Gastronomía · sabores de las islas",
+      "family": "food",
+      "composition": "food",
+      "style": "flat",
+      "art": "v2-art-papas-mojo",
+      "decoration": "v2-art-mojos"
+    },
+    {
+      "id": "tourism-guide",
+      "label": "Guía · paisaje y recorrido",
+      "family": "tourism",
+      "composition": "travel",
+      "style": "flat",
+      "art": "v2-art-senderismo"
+    },
+    {
+      "id": "seasonal-festival",
+      "label": "Fiestas · cartel de temporada",
+      "family": "seasonal",
+      "composition": "festival",
+      "style": "flat",
+      "art": "v2-art-carnaval-mascara"
+    },
+    {
+      "id": "month-editorial",
+      "label": "Mes · ilustración del calendario",
+      "family": "monthly",
+      "composition": "calendar",
+      "style": "watercolor",
+      "art": "v2-meses-01-enero"
+    },
+    {
+      "id": "universal-minimal",
+      "label": "Universal · Minimal",
+      "family": "universal",
+      "composition": "minimal",
+      "style": "minimal",
+      "art": "v2-art-minimal-drago"
+    },
+    {
+      "id": "universal-flat",
+      "label": "Universal · Flat",
+      "family": "universal",
+      "composition": "poster",
+      "style": "flat",
+      "art": "v2-art-costa-teide"
+    },
+    {
+      "id": "universal-vintage",
+      "label": "Universal · Vintage",
+      "family": "universal",
+      "composition": "vintage",
+      "style": "vintage",
+      "art": "v2-art-vintage-paisaje",
+      "decoration": "v2-art-vintage-balcon"
+    },
+    {
+      "id": "universal-photo",
+      "label": "Universal · Photo",
+      "family": "universal",
+      "composition": "photo",
+      "style": "photo",
+      "art": "v2-art-costa-teide"
+    },
+    {
+      "id": "universal-watercolor",
+      "label": "Universal · Watercolor",
+      "family": "universal",
+      "composition": "watercolor",
+      "style": "watercolor",
+      "art": "v2-art-acuarela-costa",
+      "decoration": "v2-art-acuarela-flores"
+    },
+    {
+      "id": "universal-data",
+      "label": "Universal · Data",
+      "family": "universal",
+      "composition": "chart",
+      "style": "data",
+      "art": "v2-simbolos-drago"
+    },
+    {
+      "id": "universal-ai-generic",
+      "label": "Universal · AI Generic (ilustración existente)",
+      "family": "universal",
+      "composition": "split",
+      "style": "ai-generic",
+      "art": "v2-art-playa-dorada"
+    },
+    {
+      "id": "discover-island",
+      "label": "Descubre la isla · ficha editorial",
+      "family": "discover",
+      "composition": "discover",
+      "style": "flat",
+      "art": "v2-art-mirador"
+    },
+    {
+      "id": "island-symbol",
+      "label": "Isla y símbolo · colección original",
+      "family": "symbols",
+      "composition": "island",
+      "style": "minimal",
+      "art": "v2-simbolos-teide"
+    }
+  ]
+}

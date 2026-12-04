@@ -3087,5 +3087,229 @@
       "collection": "v2-extracted",
       "style": "vintage"
     }
+  ],
+  "collections": [
+    {
+      "id": "01-noticias",
+      "label": "Noticias",
+      "originals": [
+        "originals/01-noticias-editorial-01.png",
+        "originals/02-noticias-editorial-02.png",
+        "originals/03-noticias-editorial-03.png",
+        "originals/v2/01-noticias/a_crisp_colorful_modern_editorial_social_media_t.png",
+        "originals/v2/01-noticias/a_vibrant_detailed_detailed_editorial_illustrati.png"
+      ]
+    },
+    {
+      "id": "02-eventos",
+      "label": "Eventos",
+      "originals": [
+        "originals/v2/02-eventos/a_clean_colorful_instagram_story_style_poster_t.png",
+        "originals/v2/02-eventos/a_clean_colorful_modern_illustrated_instagram_st.png",
+        "originals/v2/02-eventos/a_vertical_clean_vector_style_instagram_story_tem.png",
+        "originals/v2/02-eventos/a_vertical_colorful_flat_vector_illustration_i.png",
+        "originals/v2/02-eventos/a_vertical_instagram_story_style_illustrated_poste.png",
+        "originals/v2/02-eventos/a_vibrant_clean_vector_illustration_style_instag.png",
+        "originals/v2/02-eventos/cartel_canariascerca_evento_en_gran_canaria.png",
+        "originals/v2/02-eventos/cartel_canariascerca_evento_en_tenerife.png",
+        "originals/v2/02-eventos/cartel_de_evento_canario_minimalista.png",
+        "originals/v2/02-eventos/cartel_de_evento_inspirado_en_la_graciosa.png",
+        "originals/v2/02-eventos/cartel_editorial_de_evento_en_fuerteventura.png",
+        "originals/v2/02-eventos/evento_canariascerca_la_palma.png",
+        "originals/v2/02-eventos/evento_en_el_hierro_costa_y_naturaleza.png",
+        "originals/v2/02-eventos/evento_en_la_gomera_bosques_de_garajonay.png",
+        "originals/v2/02-eventos/plantilla_de_evento_canariascerca.png",
+        "originals/v2/02-eventos/plantilla_de_evento_canariascerca_lanzarote.png"
+      ]
+    },
+    {
+      "id": "03-agenda",
+      "label": "Agenda",
+      "originals": [
+        "originals/v2/03-agenda/a_vibrant_detailed_editorial_illustration_for_a_c.png",
+        "originals/v2/03-agenda/a_vibrant_polished_spanish_social_media_template.png",
+        "originals/v2/03-agenda/agenda_semanal_canaria.png",
+        "originals/v2/03-agenda/agenda_semanal_de_canariascerca.png"
+      ]
+    },
+    {
+      "id": "04-planes",
+      "label": "Planes",
+      "originals": [
+        "originals/v2/04-planes/a_vibrant_high_quality_illustrated_graphic_travel.png",
+        "originals/v2/04-planes/a_vibrant_highly_detailed_polished_editorial_ill.png",
+        "originals/v2/04-planes/planes_de_fin_de_semana_en_canarias.png"
+      ]
+    },
+    {
+      "id": "05-mapas-flat",
+      "label": "Mapas Flat",
+      "originals": [
+        "originals/v2/05-mapas-flat/a_clean_editorial_flat_infographic_for_canariasc.png",
+        "originals/v2/05-mapas-flat/a_clean_editorial_flat_vector_infographic_poster.png",
+        "originals/v2/05-mapas-flat/a_clean_editorial_flat_vector_infographic_templat.png",
+        "originals/v2/05-mapas-flat/a_clean_flat_vector_infographic_template_for_cana.png",
+        "originals/v2/05-mapas-flat/a_clean_modern_flat_vector_infographic_template_f.png",
+        "originals/v2/05-mapas-flat/a_clean_polished_flat_vector_editorial_infographi.png",
+        "originals/v2/05-mapas-flat/mapa_costero_de_canarias_cerca.png",
+        "originals/v2/05-mapas-flat/plantilla_de_mapa_de_canariascerca.png"
+      ]
+    },
+    {
+      "id": "06-mapas-coloridos",
+      "label": "Mapas Coloridos",
+      "originals": [
+        "originals/v2/06-mapas-coloridos/a_bright_polished_colorful_infographic_social_me.png",
+        "originals/v2/06-mapas-coloridos/a_colorful_friendly_infographic_style_social_medi.png",
+        "originals/v2/06-mapas-coloridos/a_colorful_polished_social_media_infographic_temp.png",
+        "originals/v2/06-mapas-coloridos/a_polished_colorful_flat_vector_illustrated_soci.png",
+        "originals/v2/06-mapas-coloridos/a_polished_colorful_travel_infographic_social_med.png",
+        "originals/v2/06-mapas-coloridos/a_vibrant_polished_illustrated_infographic_layou.png"
+      ]
+    },
+    {
+      "id": "07-sabias-que-flat",
+      "label": "Sabias Que Flat",
+      "originals": [
+        "originals/v2/07-sabias-que-flat/canariascerca_sabías_que.png",
+        "originals/v2/07-sabias-que-flat/el_hierro_en_cifras_y_paisajes.png",
+        "originals/v2/07-sabias-que-flat/fuerteventura_en_datos_y_colores.png",
+        "originals/v2/07-sabias-que-flat/imagegen.png",
+        "originals/v2/07-sabias-que-flat/infografía_canariascerca_sabías_que.png",
+        "originals/v2/07-sabias-que-flat/infografía_de_gran_canaria_sabías_que.png",
+        "originals/v2/07-sabias-que-flat/infografía_de_la_gomera_naturaleza_y_datos.png",
+        "originals/v2/07-sabias-que-flat/infografía_de_la_palma_y_tajinaste.png",
+        "originals/v2/07-sabias-que-flat/la_graciosa_en_datos_y_paisajes.png",
+        "originals/v2/07-sabias-que-flat/lanzarote_volcánica_viento_y_lava.png"
+      ]
+    },
+    {
+      "id": "08-sabias-que-vintage",
+      "label": "Sabias Que Vintage",
+      "originals": [
+        "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_editorial_trave.png",
+        "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_poster_templat.png",
+        "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_travel_infograp.png",
+        "originals/v2/08-sabias-que-vintage/a_vertical_poster_like_travel_fact_template_in.png",
+        "originals/v2/08-sabias-que-vintage/collage_vintage_de_el_hierro.png",
+        "originals/v2/08-sabias-que-vintage/la_graciosa_entre_arena_y_mar.png"
+      ]
+    },
+    {
+      "id": "09-meteorologia",
+      "label": "Meteorologia",
+      "originals": [
+        "originals/v2/09-meteorologia/a_clean_editable_flat_vector_infographic_template.png",
+        "originals/v2/09-meteorologia/a_clean_editorial_infographic_weather_card_in_span.png",
+        "originals/v2/09-meteorologia/a_clean_flat_editorial_infographic_in_the_canari.png",
+        "originals/v2/09-meteorologia/a_clean_flat_editorial_infographic_poster_in_the_c.png",
+        "originals/v2/09-meteorologia/a_clean_polished_editorial_infographic_infographi.png",
+        "originals/v2/09-meteorologia/a_crisp_colorful_editorial_infographic_design_in.png",
+        "originals/v2/09-meteorologia/a_detailed_colorful_editorial_infographic_weather.png",
+        "originals/v2/09-meteorologia/a_detailed_flat_editorial_infographic_travel_wea.png",
+        "originals/v2/09-meteorologia/a_polished_colorful_editorial_infographic_templat.png",
+        "originals/v2/09-meteorologia/a_polished_editorial_infographic_template_in_the_c.png",
+        "originals/v2/09-meteorologia/a_polished_spanish_editorial_infographic_template.png",
+        "originals/v2/09-meteorologia/a_vintage_editorial_illustrated_infographic_poster.png"
+      ]
+    },
+    {
+      "id": "10-calima-sismica-mar",
+      "label": "Calima Sismica Mar",
+      "originals": [
+        "originals/v2/10-calima-sismica-mar/a_polished_colorful_editorial_infographic_in_span.png",
+        "originals/v2/10-calima-sismica-mar/a_polished_editorial_infographic_card_in_the_canar.png"
+      ]
+    },
+    {
+      "id": "11-observatorio-datos",
+      "label": "Observatorio Datos",
+      "originals": [
+        "originals/07-observatorio-statystyki-01.png",
+        "originals/08-observatorio-statystyki-02.png",
+        "originals/09-observatorio-statystyki-03.png",
+        "originals/v2/11-observatorio-datos/a_detailed_colorful_infographic_style_social_medi.png"
+      ]
+    },
+    {
+      "id": "12-gastronomia",
+      "label": "Gastronomia",
+      "originals": [
+        "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+        "originals/v2/12-gastronomia/a_clean_bright_flat_vector_illustration_style_co.png",
+        "originals/v2/12-gastronomia/a_colorful_detailed_editorial_vector_style_illust.png"
+      ]
+    },
+    {
+      "id": "13-playas-piscinas-rutas-miradores",
+      "label": "Playas Piscinas Rutas Miradores",
+      "originals": [
+        "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+        "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_detailed_vector_illustration_st.png",
+        "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_vector_illustration_style_set_of.png",
+        "originals/v2/13-playas-piscinas-rutas-miradores/a_vibrant_colorful_travel_guide_style_poster_layo.png",
+        "originals/v2/13-playas-piscinas-rutas-miradores/a_vibrant_highly_detailed_colorful_travel_illust.png"
+      ]
+    },
+    {
+      "id": "14-fiestas-carnaval-navidad",
+      "label": "Fiestas Carnaval Navidad",
+      "originals": [
+        "originals/v2/14-fiestas-carnaval-navidad/a_detailed_cinematic_warmly_lit_christmas_themed.png",
+        "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_detailed_vector_illustration_scene_fla.png",
+        "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_high_contrast_highly_detailed_festival.png",
+        "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_high_detail_colorful_square_social_med.png",
+        "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_high_saturation_vector_illustration_ill.png"
+      ]
+    },
+    {
+      "id": "15-meses",
+      "label": "Meses",
+      "originals": [
+        "originals/v2/15-meses/a_bright_colorful_digital_illustration_collage_in.png",
+        "originals/v2/15-meses/a_vibrant_colorful_clean_editorial_vector_illust.png"
+      ]
+    },
+    {
+      "id": "16-universales",
+      "label": "Universales",
+      "originals": [
+        "originals/v2/16-universales/a_clean_grid_of_six_modern_template_thumbnails_li.png",
+        "originals/v2/16-universales/a_clean_high_resolution_collage_grid_of_seven.png",
+        "originals/v2/16-universales/a_clean_minimalist_social_media_template_poster_f.png",
+        "originals/v2/16-universales/a_polished_modern_travel_social_media_template_fo.png",
+        "originals/v2/16-universales/a_vibrant_flat_design_social_media_template_for_ca.png",
+        "originals/v2/16-universales/a_vibrant_watercolor_watercolor_style_social_media.png",
+        "originals/v2/16-universales/a_vintage_travel_poster_style_social_media_templa.png"
+      ]
+    },
+    {
+      "id": "17-descubre-la-isla",
+      "label": "Descubre La Isla",
+      "originals": [
+        "originals/v2/17-descubre-la-isla/a_clean_flat_colorful_infographic_poster_templat.png",
+        "originals/v2/17-descubre-la-isla/a_clean_flat_editorial_infographic_template_in_t.png",
+        "originals/v2/17-descubre-la-isla/a_detailed_polished_editorial_infographic_poster.png",
+        "originals/v2/17-descubre-la-isla/a_polished_editorial_infographic_infocard_in_the_s.png",
+        "originals/v2/17-descubre-la-isla/a_side_by_side_pair_of_editorial_infographic_poste.png"
+      ]
+    },
+    {
+      "id": "18-sylwetki-symbole",
+      "label": "Sylwetki Symbole",
+      "originals": [
+        "originals/10-sylwetki-wysp.png",
+        "originals/11-symbole-kanaryjskie.png"
+      ]
+    },
+    {
+      "id": "19-referencias",
+      "label": "Referencias",
+      "originals": [
+        "originals/04-biblioteka-koncepcja.png",
+        "originals/05-kolekcje-rozne-style.png",
+        "originals/06-gastronomia-fiesta-calima-datos.png"
+      ]
+    }
   ]
 }

@@ -1,0 +1,18 @@
+[
+  {
+    "test": "site_editor.browser.mjs",
+    "result": "EDITOR UI PASS: site tree, real text, automatic article selection, contextual switches, inheritance, draft preservation, empty state and direct links."
+  },
+  {
+    "test": "lugares.browser.mjs",
+    "result": "PASS Lugares: search/islands, XSS escaping, new revision, source form, verify, approve, publication disabled, history"
+  },
+  {
+    "test": "visual_studio.browser.mjs",
+    "result": "VISUAL STUDIO UI PASS: selection, upload, gallery, draft preview, save, publication and blocked catalogue"
+  },
+  {
+    "test": "noticias.browser.mjs",
+    "result": "NOTICIAS DESK UI PASS: discovery, source material, original text, category, phone layout, private draft, publication, published article payload and AI news target"
+  }
+]

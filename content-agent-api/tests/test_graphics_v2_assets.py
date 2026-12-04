@@ -7,6 +7,7 @@ G=ROOT/'content-agent-api/canarias_site/studio/graphics'
 def test_original_archive_and_baseline_integrity():
  c=json.loads((G/'catalog.json').read_text());baseline=json.loads((ROOT/'docs/qa/graphics-v2/baseline-assets.json').read_text())
  assert len(baseline)==51 and all(next(a for a in c['assets'] if a['id']==b['id'])==b for b in baseline)
+ assert len(c['collections'])==19 and sum(len(g['originals']) for g in c['collections'])==108
  assert len(c['originals'])==108 and len({r['sha256'] for r in c['originals']})==108 and len(c['assets'])==114
  for r in c['originals']+c['assets']:
   data=(G/r['file']).read_bytes();assert hashlib.sha256(data).hexdigest()==r['sha256']
