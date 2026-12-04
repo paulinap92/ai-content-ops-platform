@@ -17,7 +17,7 @@ services:
     networks: [studio-private]
 
   studio-full:
-    image: cc-studio-local-full:latest
+    image: ${CC_STUDIO_IMAGE:-cc-studio-local-full:latest}
     build:
       context: .
       dockerfile: Dockerfile.studio-local

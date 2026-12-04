@@ -47,6 +47,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t cc-content-editor:ci content-agent-api
+      - name: Record release image size
+        run: |
+          docker image inspect cc-content-editor:ci --format 'Docker image size (uncompressed bytes): {{.Size}}'
       - name: Run the isolated editor without any website process
         run: |
           set -eu
@@ -104,5 +107,10 @@ jobs:
         run: |
           $ccTokens = $null
           $ccErrors = $null
-          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'tools\Start-ContentEditor.ps1'), [ref]$ccTokens, [ref]$ccErrors) | Out-Null
-          if ($ccErrors.Count -gt 0) { $ccErrors | Format-List; throw 'PowerShell syntax validation failed' }
+          foreach ($ccScript in @('tools\Start-ContentEditor.ps1', 'content-agent-api\Start-LocalStudio.ps1', 'content-agent-api\tests\local-studio-launcher.ps1')) {
+            [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD $ccScript), [ref]$ccTokens, [ref]$ccErrors) | Out-Null
+            if ($ccErrors.Count -gt 0) { $ccErrors | Format-List; throw 'PowerShell syntax validation failed' }
+          }
+      - name: Verify local launcher isolation without running Docker
+        shell: powershell
+        run: .\content-agent-api\tests\local-studio-launcher.ps1
