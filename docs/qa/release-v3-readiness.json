@@ -1,0 +1,93 @@
+{
+  "checked_on": "2026-12-04",
+  "application_commit": "7c0aa0ca2e1c3577db202d12b336777cb6512f86",
+  "application_ci": {
+    "run_id": 47345121724,
+    "jobs_passed": 5
+  },
+  "branch": "feature/cc-graphics-library-v2-20261203",
+  "pull_request": 13,
+  "render": {
+    "service_id": "srv-dbjp7367bikc7385p0l0",
+    "name": "canarias-content-editor",
+    "branch": "production",
+    "plan": "free",
+    "region": "frankfurt",
+    "instances": 1,
+    "auto_deploy": "no",
+    "auto_deploy_trigger": "off",
+    "previews": "off",
+    "dockerfile": "content-agent-api/Dockerfile",
+    "docker_context": "content-agent-api",
+    "health_check": "/health/ready",
+    "live_deploy": "dep-dc7rtb3clfvs73e79mkg",
+    "live_commit": "2c647d28f7083a1c50b53003eb77f5a368254de1"
+  },
+  "old_production_memory": {
+    "query_start": "2026-12-03T00:00:00Z",
+    "query_end": "2026-12-04T13:00:00Z",
+    "resolution_seconds": 3600,
+    "samples": 1,
+    "timestamp": "2026-12-03T10:00:00Z",
+    "usage_bytes": 209854460,
+    "limit_bytes": 536870900,
+    "interpretation": "One available sample of old production, not a peak, V3 benchmark or load test."
+  },
+  "tracked_file_sizes": [
+    {
+      "path": "content-agent-api/",
+      "production": 43341908,
+      "V3": 363201208
+    },
+    {
+      "path": "content-agent-api/canarias_site/studio/graphics/",
+      "production": 40385509,
+      "V3": 360155953
+    },
+    {
+      "path": "content-agent-api/canarias_site/studio/graphics/visual-v3/",
+      "production": 0,
+      "V3": 80466862
+    },
+    {
+      "path": "docs/qa/graphics-v2-polish/",
+      "production": 0,
+      "V3": 48195337
+    }
+  ],
+  "image_size": {
+    "measurement": "Existing Docker CI job prints docker image inspect .Size in Record release image size",
+    "unit": "uncompressed bytes",
+    "not_equal_to": [
+      "registry transfer size",
+      "runtime RSS",
+      "local profile image size"
+    ],
+    "local_daemon_available": false
+  },
+  "windows": {
+    "launcher": "content-agent-api/Start-LocalStudio.ps1",
+    "project": "cc-studio-v3-review",
+    "image": "cc-studio-v3-review:v3",
+    "builder": "cc-studio-v3-review-builder",
+    "port": 8004,
+    "new_local_database": "canarias_studio_local",
+    "monitor_optional": true,
+    "no_production_credentials": true,
+    "first_launch_on_user_windows": "pending"
+  },
+  "release_status": "prepared; visual acceptance, merge and deploy approval pending",
+  "production_database_queries": 0,
+  "production_mutations": 0,
+  "deploys_triggered": 0,
+  "resources_created": 0,
+  "pr12_modified": false,
+  "references": [
+    "https://render.com/docs/free",
+    "https://render.com/docs/compute-plans",
+    "https://render.com/docs/deploys",
+    "https://render.com/docs/health-checks",
+    "https://render.com/docs/rollbacks",
+    "https://render.com/docs/docker"
+  ]
+}

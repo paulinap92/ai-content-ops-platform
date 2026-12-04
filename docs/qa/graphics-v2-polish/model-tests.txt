@@ -1,0 +1,18 @@
+✔ recorded weather, calima and seismic values retain exact values, units and timestamps (3.258886ms)
+✔ null, numeric strings, booleans and nonfinite numbers never become fake zeroes (0.342267ms)
+✔ weekly agenda crosses month/year boundaries, includes overlapping events and deduplicates (8.427457ms)
+✔ numeric exports require real value/date/source; editorial text stays independently editable (0.433725ms)
+✔ visual weather cards and model range retain the same point, source values and missing-data semantics (1.540428ms)
+✔ 30 templates resolve original art across all 18 editorial families and seven styles (2.446167ms)
+✔ all formats/styles retain independent editable layers and finite bounds (64.124241ms)
+✔ chart input preserves zero and rejects coercion/nonfinite/excessive data (0.707469ms)
+✔ GeoJSON preserves actual coordinates and rejects malformed geometry (1.222457ms)
+✔ visual number formatting never rounds a nonzero reading to zero or corrupts a large manual integer (13.253012ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 237.510405

@@ -1,0 +1,17 @@
+{
+  "cards": 114,
+  "categories": 14,
+  "formats": 4,
+  "recordedData": [
+    "weather",
+    "calima",
+    "seismic",
+    "observatorio"
+  ],
+  "errors": [],
+  "writes": [
+    "/site/api/media",
+    "/api/studio/social/drafts"
+  ],
+  "neonRequests": 0
+}

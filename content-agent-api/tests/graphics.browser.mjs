@@ -34,9 +34,9 @@ const chooseLayer=async(id,value)=>{await byLabel('Warstwa tekstowa').selectOpti
 const exportPNG=async name=>{const wait=page.waitForEvent('download');await page.getByRole('button',{name:'Pobierz PNG',exact:true}).click();const d=await wait;await d.saveAs(resolve(output,name));};
 try{
  await page.goto(origin+'/site/?view=templates');await page.locator('.graphics-card').first().waitFor();
- assert.equal(await page.locator('.graphics-card').count(),51);assert.equal(writes.length,0);assert.ok(!requests.includes('/site/api/graphics/product'));
+ assert.equal(await page.locator('[data-graphic-id]').count(),catalog.assets.length);assert.equal(writes.length,0);assert.ok(!requests.includes('/site/api/graphics/product'));
  await page.screenshot({path:resolve(output,'studio-library-desktop.png'),fullPage:true});
- for(const [category,count]of [['islands',8],['symbols',8],['monthly',12],['statistics',3]]){await page.locator('[data-category="'+category+'"]').click();assert.equal(await page.locator('.graphics-card').count(),count);}
+ for(const [category,count]of Object.keys(catalog.categories).map(k=>[k,catalog.assets.filter(a=>a.category===k).length])){await page.locator('[data-category="'+category+'"]').click();assert.equal(await page.locator('[data-graphic-id]').count(),count);}
  await page.locator('[data-category="information"]').click();await page.locator('[data-graphic-id="noticias-1"]').click();await page.getByRole('button',{name:'Pobierz PNG',exact:true}).waitFor();await page.waitForFunction(()=>!Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='Pobierz PNG').disabled);
  await chooseLayer('title','Noticias de Canarias');await chooseLayer('detail','Actualidad y paisajes del archipiélago');
  for(const [format,w,h]of [['ig',1080,1350],['fb',1200,630],['wa',1080,1080],['story',1080,1920]]){await byLabel('Format').selectOption(format);assert.deepEqual(await page.locator('.graphics-preview canvas').evaluate(c=>[c.width,c.height]),[w,h]);await exportPNG('export-noticias-'+format+'.png');}
@@ -57,5 +57,5 @@ try{
  await page.getByRole('button',{name:'Zapisz szkic Social Media',exact:true}).click();assert.equal(writes.length,2);
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:resolve(output,'studio-editor-mobile.png'),fullPage:true});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.getByRole('button',{name:'Biblioteca',exact:true}).click();await page.screenshot({path:resolve(output,'studio-library-mobile.png'),fullPage:true});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
- assert.deepEqual(errors,[]);await writeFile(resolve(output,'results.json'),JSON.stringify({cards:51,categories:9,formats:4,recordedData:['weather','calima','seismic','observatorio'],errors,writes:writes.map(r=>r.path),neonRequests:0},null,2));console.log('GRAPHICS BROWSER PASS: 51 editors, 4 formats, recorded products, failure guards, social draft, desktop/mobile.');
+ assert.deepEqual(errors,[]);await writeFile(resolve(output,'results.json'),JSON.stringify({cards:catalog.assets.length,categories:Object.keys(catalog.categories).length,formats:4,recordedData:['weather','calima','seismic','observatorio'],errors,writes:writes.map(r=>r.path),neonRequests:0},null,2));console.log('GRAPHICS BROWSER PASS: all catalog editors, 4 formats, recorded products, failure guards, social draft, desktop/mobile.');
 }catch(e){console.log('DEBUG',errors,await page.locator('body').innerText());await page.screenshot({path:resolve(output,'failure.png'),fullPage:true});throw e;}finally{await browser.close();await new Promise(r=>server.close(r));}

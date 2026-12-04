@@ -1,0 +1,868 @@
+[
+  {
+    "id": "01",
+    "file": "monthly/01.webp",
+    "label": "Enero",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/01.webp",
+    "crop": null,
+    "sha256": "b5802b35b44518f15e5a247815fb3eb52c91e1ec4fcd4c855c1e1f3054ed9791",
+    "month": 1,
+    "style": "watercolor"
+  },
+  {
+    "id": "02",
+    "file": "monthly/02.webp",
+    "label": "Febrero",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/02.webp",
+    "crop": null,
+    "sha256": "74b408d2a275bc5c0d7456545e6a6b63de8937c4e9dcdceb6ab5f2f41c9dc195",
+    "month": 2,
+    "style": "watercolor"
+  },
+  {
+    "id": "03",
+    "file": "monthly/03.webp",
+    "label": "Marzo",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/03.webp",
+    "crop": null,
+    "sha256": "1861996a0118bb356bf01fc6a6a5f796e726fb398f282329dd683a3ce7d78655",
+    "month": 3,
+    "style": "watercolor"
+  },
+  {
+    "id": "04",
+    "file": "monthly/04.webp",
+    "label": "Abril",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/04.webp",
+    "crop": null,
+    "sha256": "6d50b2cacd0016a61e9173c16243578475d569f24fa26285ff402d286dea7a53",
+    "month": 4,
+    "style": "watercolor"
+  },
+  {
+    "id": "05",
+    "file": "monthly/05.webp",
+    "label": "Mayo",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/05.webp",
+    "crop": null,
+    "sha256": "847296cd1999b77da0d024c4c49602d0c6d9d43ac60011a4afaeeea96e87d933",
+    "month": 5,
+    "style": "watercolor"
+  },
+  {
+    "id": "06",
+    "file": "monthly/06.webp",
+    "label": "Junio",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/06.webp",
+    "crop": null,
+    "sha256": "5f6a4252312e6ffd95e385c405c99bc6e12e6f4faf8da9f7c9545029224e4952",
+    "month": 6,
+    "style": "watercolor"
+  },
+  {
+    "id": "07",
+    "file": "monthly/07.webp",
+    "label": "Julio",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/07.webp",
+    "crop": null,
+    "sha256": "aaf7c435faf8db5d127c50641165254e3048af65bd975b511e84d6cc41d1c597",
+    "month": 7,
+    "style": "watercolor"
+  },
+  {
+    "id": "08",
+    "file": "monthly/08.webp",
+    "label": "Agosto",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/08.webp",
+    "crop": null,
+    "sha256": "cbdbe17d8a82b759087686306044c292856263e291e2f780db1601e506b93e4d",
+    "month": 8,
+    "style": "watercolor"
+  },
+  {
+    "id": "09",
+    "file": "monthly/09.webp",
+    "label": "Septiembre",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/09.webp",
+    "crop": null,
+    "sha256": "ea4fa56b5c2a51ef66ba49a4a97f46064dbb053fc4e49a810afc246f7680b4fb",
+    "month": 9,
+    "style": "watercolor"
+  },
+  {
+    "id": "10",
+    "file": "monthly/10.webp",
+    "label": "Octubre",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/10.webp",
+    "crop": null,
+    "sha256": "5e5c5b5e8bd3cdcea8496106123ac91906d3f2556e6c9b761547003c3ef78584",
+    "month": 10,
+    "style": "watercolor"
+  },
+  {
+    "id": "11",
+    "file": "monthly/11.webp",
+    "label": "Noviembre",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/11.webp",
+    "crop": null,
+    "sha256": "65d3280f080f542a01e69ddbf911e86d5d900df44dc280ce68eb8c49787becd4",
+    "month": 11,
+    "style": "watercolor"
+  },
+  {
+    "id": "12",
+    "file": "monthly/12.webp",
+    "label": "Diciembre",
+    "category": "monthly",
+    "width": 720,
+    "height": 480,
+    "source": "canarias-frontend/assets/calendar/12.webp",
+    "crop": null,
+    "sha256": "55f8e36d8c4126e852b957dc60f2168b82b2e729e2de6b865ba9f62cb1c7c668",
+    "month": 12,
+    "style": "watercolor"
+  },
+  {
+    "id": "noticias-1",
+    "file": "information/noticias-1.png",
+    "label": "Noticias · editorial 1",
+    "category": "information",
+    "width": 1254,
+    "height": 730,
+    "source": "01-noticias-editorial-01.png",
+    "crop": [
+      0,
+      450,
+      1254,
+      1180
+    ],
+    "sha256": "0358b283d150fc18cbad1d60694904a4f4e2faa05e86eb254d0d9a9d93016d7a",
+    "style": "editorial",
+    "topic": "news"
+  },
+  {
+    "id": "noticias-2",
+    "file": "information/noticias-2.png",
+    "label": "Noticias · editorial 2",
+    "category": "information",
+    "width": 1254,
+    "height": 730,
+    "source": "02-noticias-editorial-02.png",
+    "crop": [
+      0,
+      450,
+      1254,
+      1180
+    ],
+    "sha256": "75062b7f3f4f295917037125b286d647ac7f3bf2c8599f5251e84aa4db0b064e",
+    "style": "editorial",
+    "topic": "news"
+  },
+  {
+    "id": "noticias-3",
+    "file": "information/noticias-3.png",
+    "label": "Noticias · editorial 3",
+    "category": "information",
+    "width": 1254,
+    "height": 730,
+    "source": "03-noticias-editorial-03.png",
+    "crop": [
+      0,
+      450,
+      1254,
+      1180
+    ],
+    "sha256": "639458c3332512cad469de5c9043b9a94a32f1e19ad6dbeea98830c0ee0c8f42",
+    "style": "editorial",
+    "topic": "news"
+  },
+  {
+    "id": "noticias-flat",
+    "file": "information/noticias-flat.png",
+    "label": "Noticias",
+    "category": "information",
+    "width": 500,
+    "height": 233,
+    "source": "05-kolekcje-rozne-style.png",
+    "crop": [
+      6,
+      100,
+      506,
+      333
+    ],
+    "sha256": "34eb5d3d279ea46a7408cb72fbdf32cf6e000bf7c4154fcbb8e3be5b1f5a143e",
+    "style": "editorial",
+    "topic": "news"
+  },
+  {
+    "id": "fiestas",
+    "file": "events/fiestas.png",
+    "label": "Fiestas",
+    "category": "events",
+    "width": 500,
+    "height": 233,
+    "source": "05-kolekcje-rozne-style.png",
+    "crop": [
+      518,
+      100,
+      1018,
+      333
+    ],
+    "sha256": "5e88690c7a9bd926b95dbaa07813ea796793f056155e18e52515cc2ba414c42d",
+    "style": "editorial",
+    "topic": "events"
+  },
+  {
+    "id": "rutas",
+    "file": "tourism/rutas.png",
+    "label": "Rutas",
+    "category": "tourism",
+    "width": 500,
+    "height": 233,
+    "source": "05-kolekcje-rozne-style.png",
+    "crop": [
+      1030,
+      100,
+      1530,
+      333
+    ],
+    "sha256": "770e45fd5174bb2d7e8ec7beb153b2ad919aaefffc18f05795fe020df668a393",
+    "style": "editorial",
+    "topic": "routes"
+  },
+  {
+    "id": "agenda",
+    "file": "events/agenda.png",
+    "label": "Agenda semanal",
+    "category": "events",
+    "width": 500,
+    "height": 233,
+    "source": "05-kolekcje-rozne-style.png",
+    "crop": [
+      6,
+      441,
+      506,
+      674
+    ],
+    "sha256": "c93fdf66ec7f78a41b69e1ad3db4d7aec797a05611ef05857a5736e2edd038ee",
+    "style": "editorial",
+    "topic": "agenda"
+  },
+  {
+    "id": "playas",
+    "file": "tourism/playas.png",
+    "label": "Playas",
+    "category": "tourism",
+    "width": 500,
+    "height": 233,
+    "source": "05-kolekcje-rozne-style.png",
+    "crop": [
+      518,
+      441,
+      1018,
+      674
+    ],
+    "sha256": "1ddd4ece93aa8a7165adaa57b66ad35c9a243cf8655e92797b93b54acce3bb30",
+    "style": "flat",
+    "topic": "places"
+  },
+  {
+    "id": "lanzarote",
+    "file": "tourism/lanzarote.png",
+    "label": "Lanzarote",
+    "category": "tourism",
+    "width": 500,
+    "height": 183,
+    "source": "05-kolekcje-rozne-style.png",
+    "crop": [
+      1030,
+      490,
+      1530,
+      673
+    ],
+    "sha256": "3a2a0d04ec4ce9eb527f15ed36590eb6f315f03ae090c52f954d0146451c8bb5",
+    "style": "editorial",
+    "topic": "places"
+  },
+  {
+    "id": "planes",
+    "file": "events/planes.png",
+    "label": "Planes de fin de semana",
+    "category": "events",
+    "width": 498,
+    "height": 160,
+    "source": "05-kolekcje-rozne-style.png",
+    "crop": [
+      6,
+      855,
+      504,
+      1015
+    ],
+    "sha256": "74f09de1e66954ad312fbe283efec259e97567bccb68d18d59f4bef9dab8095e",
+    "style": "editorial",
+    "topic": "agenda"
+  },
+  {
+    "id": "carnaval",
+    "file": "events/carnaval.png",
+    "label": "Carnaval",
+    "category": "events",
+    "width": 500,
+    "height": 233,
+    "source": "05-kolekcje-rozne-style.png",
+    "crop": [
+      518,
+      782,
+      1018,
+      1015
+    ],
+    "sha256": "f5f5c31b33900550facf425997decd3f35a8ae7f4add63319db4d816f627eb56",
+    "style": "editorial",
+    "topic": "events"
+  },
+  {
+    "id": "meteorologia",
+    "file": "weather/meteorologia.png",
+    "label": "Meteorología",
+    "category": "weather",
+    "width": 160,
+    "height": 220,
+    "source": "05-kolekcje-rozne-style.png",
+    "crop": [
+      1030,
+      790,
+      1190,
+      1010
+    ],
+    "sha256": "3e5fdb49d3dcd9a44cc4654c1211ce1984692401aa3b18a48dfe549e594f7f96",
+    "style": "flat",
+    "topic": "weather"
+  },
+  {
+    "id": "gastronomia",
+    "file": "tourism/gastronomia.png",
+    "label": "Gastronomía",
+    "category": "tourism",
+    "width": 462,
+    "height": 202,
+    "source": "06-gastronomia-fiesta-calima-datos.png",
+    "crop": [
+      10,
+      150,
+      472,
+      352
+    ],
+    "sha256": "8fbaa53421c213b3a171f8c3b57367fc94fe178a80ebafaf7e8940d63af803c1",
+    "style": "editorial",
+    "topic": "places"
+  },
+  {
+    "id": "tenerife",
+    "file": "tourism/tenerife.png",
+    "label": "Tenerife",
+    "category": "tourism",
+    "width": 462,
+    "height": 202,
+    "source": "06-gastronomia-fiesta-calima-datos.png",
+    "crop": [
+      974,
+      150,
+      1436,
+      352
+    ],
+    "sha256": "98924d2ad0053f7c9582ca0349f1136f17096fe33e6612f59dbafb3c1842a87e",
+    "style": "editorial",
+    "topic": "places"
+  },
+  {
+    "id": "tradiciones",
+    "file": "events/tradiciones.png",
+    "label": "Tradiciones",
+    "category": "events",
+    "width": 462,
+    "height": 202,
+    "source": "06-gastronomia-fiesta-calima-datos.png",
+    "crop": [
+      10,
+      512,
+      472,
+      714
+    ],
+    "sha256": "85534cc7e25bf0b07dc2d555a14b646865acb3322c88db27d9e2a0cbaf86bb23",
+    "style": "editorial",
+    "topic": "events"
+  },
+  {
+    "id": "calima",
+    "file": "weather/calima.png",
+    "label": "Calima",
+    "category": "weather",
+    "width": 250,
+    "height": 229,
+    "source": "06-gastronomia-fiesta-calima-datos.png",
+    "crop": [
+      700,
+      485,
+      950,
+      714
+    ],
+    "sha256": "02ba3abc0c890587efac38d924c74d1d4e01a4c94783cbce17f6cd330b0285ba",
+    "style": "editorial",
+    "topic": "calima"
+  },
+  {
+    "id": "sismos",
+    "file": "information/sismos.png",
+    "label": "Actividad sísmica",
+    "category": "information",
+    "width": 266,
+    "height": 174,
+    "source": "06-gastronomia-fiesta-calima-datos.png",
+    "crop": [
+      974,
+      540,
+      1240,
+      714
+    ],
+    "sha256": "82c410643920b7bd35c82123fe8ed48990c6848f56b1c2a497999683acd039da",
+    "style": "editorial",
+    "topic": "seismic"
+  },
+  {
+    "id": "laurisilva",
+    "file": "tourism/laurisilva.png",
+    "label": "Laurisilva",
+    "category": "tourism",
+    "width": 462,
+    "height": 202,
+    "source": "06-gastronomia-fiesta-calima-datos.png",
+    "crop": [
+      10,
+      874,
+      472,
+      1076
+    ],
+    "sha256": "150eb81f299597daff78c4980593bd48555a8d8f93c9961dd734a0b9a5602c71",
+    "style": "editorial",
+    "topic": "routes"
+  },
+  {
+    "id": "navidad",
+    "file": "events/navidad.png",
+    "label": "Navidad",
+    "category": "events",
+    "width": 462,
+    "height": 202,
+    "source": "06-gastronomia-fiesta-calima-datos.png",
+    "crop": [
+      492,
+      874,
+      954,
+      1076
+    ],
+    "sha256": "17dbcdd4cb7908f7f0a06dc6f1f6b89a7dbf21d08a2abff2e982325744047907",
+    "style": "editorial",
+    "topic": "events"
+  },
+  {
+    "id": "island-tenerife",
+    "file": "islands/island-tenerife.png",
+    "label": "Tenerife",
+    "category": "islands",
+    "width": 368,
+    "height": 488,
+    "source": "10-sylwetki-wysp.png",
+    "crop": [
+      8,
+      12,
+      376,
+      500
+    ],
+    "sha256": "214d21cb26678cb8126394e4c0590da23d9e685b12eff5909908838b4e70b618",
+    "style": "flat",
+    "topic": "places",
+    "island": "tenerife"
+  },
+  {
+    "id": "island-gran-canaria",
+    "file": "islands/island-gran-canaria.png",
+    "label": "Gran Canaria",
+    "category": "islands",
+    "width": 368,
+    "height": 488,
+    "source": "10-sylwetki-wysp.png",
+    "crop": [
+      392,
+      12,
+      760,
+      500
+    ],
+    "sha256": "a9ff8bcbd4acbed53cf1f59124387249ac036dd9aeceb4114ee766841326b080",
+    "style": "flat",
+    "topic": "places",
+    "island": "gran-canaria"
+  },
+  {
+    "id": "island-lanzarote",
+    "file": "islands/island-lanzarote.png",
+    "label": "Lanzarote",
+    "category": "islands",
+    "width": 368,
+    "height": 488,
+    "source": "10-sylwetki-wysp.png",
+    "crop": [
+      776,
+      12,
+      1144,
+      500
+    ],
+    "sha256": "4f4c3b16d365842d49ddf202befe16a65c74881f0cb55cda82b0789c0363cba5",
+    "style": "flat",
+    "topic": "places",
+    "island": "lanzarote"
+  },
+  {
+    "id": "island-fuerteventura",
+    "file": "islands/island-fuerteventura.png",
+    "label": "Fuerteventura",
+    "category": "islands",
+    "width": 368,
+    "height": 488,
+    "source": "10-sylwetki-wysp.png",
+    "crop": [
+      1160,
+      12,
+      1528,
+      500
+    ],
+    "sha256": "3194976561f5e6dcbe1281ba43d7904bbab1821b74956383dd1a38705ef6c91d",
+    "style": "flat",
+    "topic": "places",
+    "island": "fuerteventura"
+  },
+  {
+    "id": "island-la-palma",
+    "file": "islands/island-la-palma.png",
+    "label": "La Palma",
+    "category": "islands",
+    "width": 368,
+    "height": 488,
+    "source": "10-sylwetki-wysp.png",
+    "crop": [
+      8,
+      524,
+      376,
+      1012
+    ],
+    "sha256": "03a98dd83d0e1b8cead3f73656b841784e53c348fc0058764e5aa28e0872ce06",
+    "style": "flat",
+    "topic": "places",
+    "island": "la-palma"
+  },
+  {
+    "id": "island-la-gomera",
+    "file": "islands/island-la-gomera.png",
+    "label": "La Gomera",
+    "category": "islands",
+    "width": 368,
+    "height": 488,
+    "source": "10-sylwetki-wysp.png",
+    "crop": [
+      392,
+      524,
+      760,
+      1012
+    ],
+    "sha256": "962ea9b177adc2a8cabc3c9d79e89028d43f6618a035f07a5217f8e64e22e3cf",
+    "style": "flat",
+    "topic": "places",
+    "island": "la-gomera"
+  },
+  {
+    "id": "island-el-hierro",
+    "file": "islands/island-el-hierro.png",
+    "label": "El Hierro",
+    "category": "islands",
+    "width": 368,
+    "height": 488,
+    "source": "10-sylwetki-wysp.png",
+    "crop": [
+      776,
+      524,
+      1144,
+      1012
+    ],
+    "sha256": "497b7594c1208b523473debbd041ed567353166b6c93ff29d6da376164a7cb49",
+    "style": "flat",
+    "topic": "places",
+    "island": "el-hierro"
+  },
+  {
+    "id": "island-la-graciosa",
+    "file": "islands/island-la-graciosa.png",
+    "label": "La Graciosa",
+    "category": "islands",
+    "width": 368,
+    "height": 488,
+    "source": "10-sylwetki-wysp.png",
+    "crop": [
+      1160,
+      524,
+      1528,
+      1012
+    ],
+    "sha256": "0d89d3995b0e21037c6df4f3fd9f3bd5008256a3ff1e539ea07efe7aed799c27",
+    "style": "flat",
+    "topic": "places",
+    "island": "la-graciosa"
+  },
+  {
+    "id": "symbol-teide",
+    "file": "symbols/symbol-teide.png",
+    "label": "Teide",
+    "category": "symbols",
+    "width": 368,
+    "height": 488,
+    "source": "11-symbole-kanaryjskie.png",
+    "crop": [
+      8,
+      12,
+      376,
+      500
+    ],
+    "sha256": "f3af8125e4d5c2f52b1909d6661ba0012f59f4e65f687c8d7c66d38b8cf84aa5",
+    "style": "flat",
+    "topic": "places"
+  },
+  {
+    "id": "symbol-drago",
+    "file": "symbols/symbol-drago.png",
+    "label": "Drago",
+    "category": "symbols",
+    "width": 368,
+    "height": 488,
+    "source": "11-symbole-kanaryjskie.png",
+    "crop": [
+      392,
+      12,
+      760,
+      500
+    ],
+    "sha256": "289e2c3044a0a8c35854b393b12a823d8e4dafbcb25fe76e0784dbbe13d656d0",
+    "style": "flat",
+    "topic": "places"
+  },
+  {
+    "id": "symbol-ola",
+    "file": "symbols/symbol-ola.png",
+    "label": "Atlántico",
+    "category": "symbols",
+    "width": 368,
+    "height": 488,
+    "source": "11-symbole-kanaryjskie.png",
+    "crop": [
+      776,
+      12,
+      1144,
+      500
+    ],
+    "sha256": "98f08be9354be13f34086a0553746045ea4aa346c3dfd5637e8ab0edef14c2ca",
+    "style": "flat",
+    "topic": "places"
+  },
+  {
+    "id": "symbol-palmera",
+    "file": "symbols/symbol-palmera.png",
+    "label": "Palmera",
+    "category": "symbols",
+    "width": 368,
+    "height": 488,
+    "source": "11-symbole-kanaryjskie.png",
+    "crop": [
+      1160,
+      12,
+      1528,
+      500
+    ],
+    "sha256": "7fbbef1c55282dd9f61aa3e4bc069492f26e25dc994dc9a581067c061d51b658",
+    "style": "flat",
+    "topic": "places"
+  },
+  {
+    "id": "symbol-volcan",
+    "file": "symbols/symbol-volcan.png",
+    "label": "Volcán",
+    "category": "symbols",
+    "width": 368,
+    "height": 488,
+    "source": "11-symbole-kanaryjskie.png",
+    "crop": [
+      8,
+      524,
+      376,
+      1012
+    ],
+    "sha256": "12a92b680d36e70a85776a2db8ffd3fa39d8ba475ab50c2b8e3f8906250b6d01",
+    "style": "flat",
+    "topic": "places"
+  },
+  {
+    "id": "symbol-laurisilva",
+    "file": "symbols/symbol-laurisilva.png",
+    "label": "Laurisilva",
+    "category": "symbols",
+    "width": 368,
+    "height": 488,
+    "source": "11-symbole-kanaryjskie.png",
+    "crop": [
+      392,
+      524,
+      760,
+      1012
+    ],
+    "sha256": "631ad410ea03fc05607ed01f3b499b31e0302e520e8213d013cbb6015911e3e2",
+    "style": "flat",
+    "topic": "places"
+  },
+  {
+    "id": "symbol-balcon",
+    "file": "symbols/symbol-balcon.png",
+    "label": "Balcón canario",
+    "category": "symbols",
+    "width": 368,
+    "height": 488,
+    "source": "11-symbole-kanaryjskie.png",
+    "crop": [
+      776,
+      524,
+      1144,
+      1012
+    ],
+    "sha256": "a5716f268124e1a9ef55799573da13cb859ff21ab2574267e561b1ea5fc0e7a8",
+    "style": "flat",
+    "topic": "places"
+  },
+  {
+    "id": "symbol-timple",
+    "file": "symbols/symbol-timple.png",
+    "label": "Tambor y fiesta",
+    "category": "symbols",
+    "width": 368,
+    "height": 488,
+    "source": "11-symbole-kanaryjskie.png",
+    "crop": [
+      1160,
+      524,
+      1528,
+      1012
+    ],
+    "sha256": "7c36f7357ad16353ea00fdb6db416d6c7bc99c32ed9151cb5ca56833bc9ec743",
+    "style": "flat",
+    "topic": "places"
+  },
+  {
+    "id": "observatorio-1",
+    "file": "statistics/observatorio-1.png",
+    "label": "Observatorio · 1",
+    "category": "statistics",
+    "width": 1122,
+    "height": 282,
+    "source": "07-observatorio-statystyki-01.png",
+    "crop": [
+      0,
+      1120,
+      1122,
+      1402
+    ],
+    "sha256": "0690d3221bdc14a75e35199f8242664da3cd39de7520e76d962cb6ba0d060402",
+    "style": "flat",
+    "topic": "observatorio"
+  },
+  {
+    "id": "observatorio-2",
+    "file": "statistics/observatorio-2.png",
+    "label": "Observatorio · 2",
+    "category": "statistics",
+    "width": 1122,
+    "height": 282,
+    "source": "08-observatorio-statystyki-02.png",
+    "crop": [
+      0,
+      1120,
+      1122,
+      1402
+    ],
+    "sha256": "fef1ecc31dbb218c6d5bb99c0566e53f8bc4d36698aac586fdcf75da3546846c",
+    "style": "minimal",
+    "topic": "observatorio"
+  },
+  {
+    "id": "observatorio-3",
+    "file": "statistics/observatorio-3.png",
+    "label": "Observatorio · 3",
+    "category": "statistics",
+    "width": 1122,
+    "height": 360,
+    "source": "09-observatorio-statystyki-03.png",
+    "crop": [
+      0,
+      190,
+      1122,
+      550
+    ],
+    "sha256": "b369efdcc72fb68d28ddde9812f27ee506fb82d1b6628ca11bcefe93ec17a9af",
+    "style": "flat",
+    "topic": "observatorio"
+  },
+  {
+    "id": "atlantic-background",
+    "file": "backgrounds/atlantic-background.png",
+    "label": "Atlántico",
+    "category": "backgrounds",
+    "width": 1254,
+    "height": 730,
+    "source": "02-noticias-editorial-02.png",
+    "crop": [
+      0,
+      450,
+      1254,
+      1180
+    ],
+    "sha256": "75062b7f3f4f295917037125b286d647ac7f3bf2c8599f5251e84aa4db0b064e",
+    "style": "editorial",
+    "topic": "news"
+  }
+]
