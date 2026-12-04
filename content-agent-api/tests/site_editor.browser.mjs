@@ -78,7 +78,7 @@ const server=createServer(async(req,res)=>{
   res.writeHead(404);res.end('{}');return;
  }
  const name=path==='/site/'?'index.html':path.startsWith('/site/assets/')?path.slice('/site/assets/'.length):null;
- if(!name || !['index.html','studio.js','studio.css','editorialText.js','inspector.js','charts.js','recordPhotos.js','visualStudio.js','socialTemplates.js','originalGraphics.js','graphicsModel.js','graphicsTemplatesV2.js','graphicsRendererV2.js','graphics.css','social-logo.png','social-ai-decor.jpg'].includes(name)){res.writeHead(404);res.end();return;}
+ if(!name || !['index.html','studio.js','studio.css','editorialText.js','inspector.js','charts.js','recordPhotos.js','visualStudio.js','socialTemplates.js','originalGraphics.js','graphicsModel.js','graphicsTemplatesV2.js','graphicsRendererV2.js','graphicsVisualV3.js','graphics.css','social-logo.png','social-ai-decor.jpg'].includes(name)){res.writeHead(404);res.end();return;}
  res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg'})[extname(name)]);
  res.end(await readFile(resolve(assets,name)));
 });

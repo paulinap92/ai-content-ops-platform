@@ -49,7 +49,9 @@ export function productChoices(envelope,topic) {
         // A metric is individually selected with its exact point/time/definition.
         const definition=plain(row.label||row.measure||row.indicator||row.series_name)||label;
         const dimensions=dimensionDescription(row.dimensions||{}); 
-        out.push({id:i+':'+field,title:definition,value:String(value),unit:plain(row.unit)||unit,date,place,source,
+        const secondary=metrics.filter(([f])=>f!==field&&finite(row[f])).slice(0,2);const extra={};secondary.forEach(([f,label,u],j)=>Object.assign(extra,{['label'+(j+2)]:label,['value'+(j+2)]:String(row[f]),['unit'+(j+2)]:u}));if(topic==='observatorio')Object.assign(extra,{label2:'Periodo',value2:date,unit2:'',label3:'Territorio',value3:place,unit3:''});
+        if(topic==='weather'&&field==='temperature'){const f=row.forecast_context||{};extra.chart=[{label:'Actual',value},...(finite(f.temperature_min)?[{label:'Mín. modelo',value:f.temperature_min}]:[]),...(finite(f.temperature_max)?[{label:'Máx. modelo',value:f.temperature_max}]:[])];}
+        out.push({...extra,id:i+':'+field,title:definition,value:String(value),unit:plain(row.unit)||unit,date,place,source,
             detail:[kind.startsWith('model')?'Modelo meteorológico':kind==='official_statistic'?'Estadística oficial':kind==='observation'?'Observación':kind,dimensions].filter(Boolean).join(' · '),field,
             label:[place,definition,String(value)+(row.unit||unit?' '+(row.unit||unit):''),date,dimensions].filter(Boolean).join(' · '),
             map:recordMap(row),provenance:{product_id:row.product_id||d.product_id,release_id:row.release_id,identity:row.identity,point_id:row.point_id,source_type:kind,quality_notes:quality}});

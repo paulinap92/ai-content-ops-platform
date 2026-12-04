@@ -64,7 +64,7 @@ async def studio_page():
 
 @router.get("/site/assets/{name}", include_in_schema=False)
 async def studio_asset(name: str):
-    if name not in {"data-monitor.js", "data-monitor.css", "monitor-navigation.js", "studio.js", "studio.css", "lugares.js", "recordPhotos.js", "visualStudio.js", "editorialText.js", "inspector.js", "charts.js", "socialTemplates.js", "originalGraphics.js", "graphicsModel.js", "graphicsTemplatesV2.js", "graphicsRendererV2.js", "graphics.css", "social-logo.png", "social-ai-decor.jpg"}:
+    if name not in {"data-monitor.js", "data-monitor.css", "monitor-navigation.js", "studio.js", "studio.css", "lugares.js", "recordPhotos.js", "visualStudio.js", "editorialText.js", "inspector.js", "charts.js", "socialTemplates.js", "originalGraphics.js", "graphicsModel.js", "graphicsTemplatesV2.js", "graphicsRendererV2.js", "graphicsVisualV3.js", "graphics.css", "social-logo.png", "social-ai-decor.jpg"}:
         raise HTTPException(404)
     return FileResponse(ASSETS / name, headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 

@@ -1,3 +1,5 @@
+@font-face { font-family:'CC Archivo'; src:url('./graphics/visual-v3/ArchivoBlack-Regular.ttf') format('truetype'); font-weight:400 900; font-display:block; }
+@font-face { font-family:'CC Satisfy'; src:url('./graphics/visual-v3/Satisfy-Regular.ttf') format('truetype'); font-weight:400 900; font-display:block; }
 #templates-view { --graphics-blue:#103e56; --graphics-accent:#7ec8e3; min-width:0; color:#183e51; }
 #templates-view [hidden] { display:none !important; }
 .graphics-heading { display:flex; justify-content:space-between; align-items:start; gap:20px; border-bottom:1px solid #d5e3e7; padding-bottom:18px; }

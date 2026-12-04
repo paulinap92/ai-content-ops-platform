@@ -38,7 +38,7 @@ async def artwork_catalog():
 @router.get('/site/assets/graphics/{name:path}', include_in_schema=False)
 async def artwork(name: str):
     c = catalog()
-    allowed = {r['file'] for r in c['assets'] + c['originals']}
+    allowed = {r['file'] for r in c['assets'] + c['originals'] + c.get('render_assets', [])}
     if name not in allowed:
         raise HTTPException(404)
     return FileResponse(ROOT / name, headers={'X-Content-Type-Options': 'nosniff'})

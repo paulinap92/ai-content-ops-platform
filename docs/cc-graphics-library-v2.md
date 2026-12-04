@@ -1,5 +1,7 @@
 # CanariasCerca Studio — biblioteka grafik V2
 
+> Raport poniżej opisuje wersję techniczną `478d8b2f`. Końcowe dopracowanie wyglądu i wszystkie 30 porównań są opisane w [odbiorze wizualnym](cc-graphics-library-v2-visual-refinement.md).
+
 Stan: implementacja i lokalny odbiór zakończone 4 grudnia 2026. PR #13 pozostaje Draft; bez merge i bez wdrożenia.
 
 Repozytorium: `paulinap92/ai-content-ops-platform`. Gałąź: `feature/cc-graphics-library-v2-20261203`. Punkt wyjścia: `d25a047c2f07bdf4bbae08c65206370ce36827eb`; bazowa produkcja: `2c647d28f7083a1c50b53003eb77f5a368254de1`. Commit implementacji: `828c45c6cdce27e8a116ca9d85f19ec9a2b5c106`; końcowy commit raportów i korekt jest głową PR #13.
