@@ -29,7 +29,9 @@ def test_catalog_is_authenticated_and_original_files_are_exact(client):
     c=client.get('/site/api/graphics/catalog',headers={'Authorization':'Bearer '+TOKEN})
     assert c.status_code==200
     data=c.json()
-    assert len(data['originals'])==11 and len(data['assets'])==51 and len(data['categories'])==9
+    assert len(data['originals'])==108 and len(data['assets'])==114 and len(data['categories'])==14
+    assert len({r['sha256'] for r in data['originals']})==108
+    assert len({r['id'] for r in data['assets']})==114
     for row in data['originals']+data['assets']:
         p=graphics.ROOT/row['file']
         assert hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256']
@@ -77,3 +79,9 @@ async def test_canonical_failures_never_supply_fallback_values(monkeypatch,statu
     monkeypatch.setattr(graphics.httpx,'AsyncClient',lambda **kw:original(transport=httpx.MockTransport(lambda r:httpx.Response(status,content=body)),**kw))
     from fastapi import HTTPException
     with pytest.raises(HTTPException):await graphics.read_product('weather','tenerife',7,'','population')
+
+@pytest.mark.parametrize('name', ['graphicsTemplatesV2.js','graphicsRendererV2.js'])
+def test_v2_modules_are_available_through_authenticated_asset_router(client,name):
+    from canarias_site.api.studio import router
+    client.app.include_router(router)
+    assert client.get('/site/assets/'+name,headers={'Authorization':'Bearer '+TOKEN}).status_code==200

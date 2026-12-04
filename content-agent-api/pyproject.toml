@@ -32,6 +32,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+  "pillow>=12,<13",
   "mypy>=1.11.1,<2.0",
   "pytest>=8.3.3,<9.0",
   "pytest-asyncio>=1.2.0,<2.0",

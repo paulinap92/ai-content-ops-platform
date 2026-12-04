@@ -15,7 +15,10 @@ export function contentLayers(record) {
     const p=record.draft||record.published||{},id=record.identity||{};
     return {title:plain(p.title||p.name),detail:plain(p.summary||p.short_description||p.description||p.detailed_description).slice(0,600),
         date:plain(p.start_date||p.event_date||p.published_at),place:plain(p.location_name||p.municipality||p.location||id.island),
-        source:plain(p.source_name||p.source||p.image_credit),link:plain(p.url||p.source_url||p.website),identity:id};
+        photo:plain(p.image_url||p.photo_url),map:recordMap(p),source:plain(p.source_name||p.source||p.image_credit),link:plain(p.url||p.source_url||p.website),identity:id};
+}
+export function recordMap(p){
+ const lat=p.latitude??p.lat,lon=p.longitude??p.lon??p.lng;if(typeof lat==='number'&&typeof lon==='number'&&Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180)return {type:'FeatureCollection',features:[{type:'Feature',properties:{name:plain(p.name||p.title)},geometry:{type:'Point',coordinates:[lon,lat]}}]};return null;
 }
 export function agendaLayers(records,start) {
     const end=new Date(start+'T00:00:00Z');end.setUTCDate(end.getUTCDate()+6);
@@ -49,7 +52,7 @@ export function productChoices(envelope,topic) {
         out.push({id:i+':'+field,title:definition,value:String(value),unit:plain(row.unit)||unit,date,place,source,
             detail:[kind.startsWith('model')?'Modelo meteorológico':kind==='official_statistic'?'Estadística oficial':kind==='observation'?'Observación':kind,dimensions].filter(Boolean).join(' · '),field,
             label:[place,definition,String(value)+(row.unit||unit?' '+(row.unit||unit):''),date,dimensions].filter(Boolean).join(' · '),
-            provenance:{product_id:row.product_id||d.product_id,release_id:row.release_id,identity:row.identity,point_id:row.point_id,source_type:kind,quality_notes:quality}});
+            map:recordMap(row),provenance:{product_id:row.product_id||d.product_id,release_id:row.release_id,identity:row.identity,point_id:row.point_id,source_type:kind,quality_notes:quality}});
     }
     return out;
 }

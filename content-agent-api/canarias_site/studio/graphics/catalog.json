@@ -9,7 +9,12 @@
     "tourism": "Plantillas turísticas",
     "events": "Plantillas de eventos",
     "weather": "Plantillas meteorológicas",
-    "statistics": "Plantillas estadísticas"
+    "statistics": "Plantillas estadísticas",
+    "gastronomy": "Gastronomía",
+    "seasonal": "Fiestas y temporadas",
+    "frames": "Paisajes y marcos",
+    "decorations": "Decoraciones",
+    "landscapes": "Paisajes editoriales"
   },
   "originals": [
     {
@@ -88,6 +93,879 @@
       "height": 1024,
       "sha256": "e9870bde5211b8202e2ff642536d57a6a4c593f91c6e76e8bb8c78b88fc1a451",
       "bytes": 1370308
+    },
+    {
+      "file": "originals/v2/01-noticias/a_crisp_colorful_modern_editorial_social_media_t.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "12f714dc9c76d26fbfd9f700173f95b7980ef4d21cccb0e1e6c9a6fb1e80103b",
+      "bytes": 2300508,
+      "family": "01-noticias",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/01-noticias/a_vibrant_detailed_detailed_editorial_illustrati.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "1674825f17e7b739776f46d05c34a95bc511126d811b567246aa64851a322126",
+      "bytes": 2994797,
+      "family": "01-noticias",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/a_clean_colorful_instagram_story_style_poster_t.png",
+      "width": 941,
+      "height": 1672,
+      "sha256": "0234ad4c5e8163ab521f8e16963ebba712dded33ec73f77e0c418f85ac10e790",
+      "bytes": 1737921,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/a_clean_colorful_modern_illustrated_instagram_st.png",
+      "width": 941,
+      "height": 1672,
+      "sha256": "a2b69a5533762dee8dea94ebbf15ab3dab43cfe283b83774154170a150951691",
+      "bytes": 1773151,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/a_vertical_clean_vector_style_instagram_story_tem.png",
+      "width": 941,
+      "height": 1672,
+      "sha256": "2499f17f71b7f639319d6da5d22894128a241aa4548d77fb7ad51952a978b5c2",
+      "bytes": 2077468,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/a_vertical_colorful_flat_vector_illustration_i.png",
+      "width": 941,
+      "height": 1672,
+      "sha256": "74a1cf9b11558d4520e58706ce436f0fb1fae583e71addd9607d5c4278216010",
+      "bytes": 1952060,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/a_vertical_instagram_story_style_illustrated_poste.png",
+      "width": 941,
+      "height": 1672,
+      "sha256": "4f3b7c4555e0ec08b6c88843f10cae222a54fc7c2b49b135933b5268082f7a90",
+      "bytes": 1677743,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/a_vibrant_clean_vector_illustration_style_instag.png",
+      "width": 941,
+      "height": 1672,
+      "sha256": "8517985ac0e0bff554b35bb7cc646ec8f1c48e3e68bb78a76bd2d9fa61cc4a20",
+      "bytes": 1689877,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/cartel_canariascerca_evento_en_gran_canaria.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "908833174ca0ffb7cb47566388994b7ca71c4d5642699006055c9f1f9680c12f",
+      "bytes": 1782802,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/cartel_canariascerca_evento_en_tenerife.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "26a2c5216c281e05e741180e307ab877a434e08611c050ea70853420f90f7197",
+      "bytes": 1746758,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/cartel_de_evento_canario_minimalista.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "110a3302d21900c45afaa7a93ed126a462aa355007c9a2d9e3e7d0eb999d0e61",
+      "bytes": 1529288,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/cartel_de_evento_inspirado_en_la_graciosa.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "cc3eab574c2534854384c921a5a9179a3255dee8a94d739f46195fb082ceb635",
+      "bytes": 1559445,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/cartel_editorial_de_evento_en_fuerteventura.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "bf28063ef563689cf1c120263ecde5828fc8329ddfb020542ce095e0573eef14",
+      "bytes": 1724476,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/evento_canariascerca_la_palma.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "a39ae7ab3dc0a6de8d1aa612da482086080262927610598f8cf891f356d689f8",
+      "bytes": 1838671,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/evento_en_el_hierro_costa_y_naturaleza.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "2523d2f8e7d1d1c091f3adc6920549a7deef300b7c9fafe0571e6e2d218c5b0a",
+      "bytes": 1768337,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/evento_en_la_gomera_bosques_de_garajonay.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "7dd28320faee94f910735c31879ae81a2fee96dfb045d0394a248649f82aa2e3",
+      "bytes": 1818451,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/plantilla_de_evento_canariascerca.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "a5e16f1ef3ebb8e4ccd690c88d0ff7f691c74b09255600dba1dc6b7fb360647b",
+      "bytes": 1700034,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/02-eventos/plantilla_de_evento_canariascerca_lanzarote.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "2119acf8ed22d8bfd37b46d0081b6d32cd21b82fa9834010788d1f6e5f6dfef6",
+      "bytes": 1756366,
+      "family": "02-eventos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/03-agenda/a_vibrant_detailed_editorial_illustration_for_a_c.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c2351ef3f3a2466c8194b59e5a3dd6888bb5a871616a563a253e4d38887ce4f4",
+      "bytes": 3068157,
+      "family": "03-agenda",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/03-agenda/a_vibrant_polished_spanish_social_media_template.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "d3dc12981d0083a2b164d2b357ae0a9e6a2681b5bc4d06dbad40fcd36941c5b4",
+      "bytes": 2199605,
+      "family": "03-agenda",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/03-agenda/agenda_semanal_canaria.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "5d9e5f3b76ab74fd504d64cc0c27fbecb98fd1b189a21a97695be3189feaa9ae",
+      "bytes": 1602012,
+      "family": "03-agenda",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/03-agenda/agenda_semanal_de_canariascerca.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "8d56cfc66a0e740bfb38d2a3e5ce2d373dc1f654f6afff7d1cc52f9a7dddd67b",
+      "bytes": 1565448,
+      "family": "03-agenda",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/04-planes/a_vibrant_high_quality_illustrated_graphic_travel.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "1a194f1e783299b94c77d0e5947233a03b80ca83ffb4adf485800530b0a0629c",
+      "bytes": 2558357,
+      "family": "04-planes",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/04-planes/a_vibrant_highly_detailed_polished_editorial_ill.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "68bffac2d34e8ed0b1d678f753c831d06c29b34422bf7149bbdcd72d4c5274b7",
+      "bytes": 3271937,
+      "family": "04-planes",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/04-planes/planes_de_fin_de_semana_en_canarias.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "e20e0fe59266c07d9c0cc96e3cfc4c182a39bf83cd44c8e8259cd6270c0fbe7a",
+      "bytes": 1467819,
+      "family": "04-planes",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/05-mapas-flat/a_clean_editorial_flat_infographic_for_canariasc.png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "e9b0251447aa76b15faa04d57a5e90007821e7901877fa338bd9e19310138724",
+      "bytes": 1484251,
+      "family": "05-mapas-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/05-mapas-flat/a_clean_editorial_flat_vector_infographic_poster.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "48c9f608f0721dbe309071bf48864cf3927cb9d121a35fd78abd9130c302ec5f",
+      "bytes": 1626827,
+      "family": "05-mapas-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/05-mapas-flat/a_clean_editorial_flat_vector_infographic_templat.png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "671020f502c6d80a48e9bf1e2a39fe7fa8a8a144d55892c5a986eabbb88bda0e",
+      "bytes": 1663449,
+      "family": "05-mapas-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/05-mapas-flat/a_clean_flat_vector_infographic_template_for_cana.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "54cd9e4a74966634f3fc790048020acf55b95b74debfc571cba8efdb3807638b",
+      "bytes": 1530298,
+      "family": "05-mapas-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/05-mapas-flat/a_clean_modern_flat_vector_infographic_template_f.png",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "7adc4cf0d50d49e394f431db01c4cf7ad4c516341fb2f19c3f971ea6dbf71027",
+      "bytes": 1612874,
+      "family": "05-mapas-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/05-mapas-flat/a_clean_polished_flat_vector_editorial_infographi.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "2c22d5733c6acc7542c3d9a3ff401e62e57d7f864c6e27ec32d79e12f4f82d19",
+      "bytes": 1629180,
+      "family": "05-mapas-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/05-mapas-flat/mapa_costero_de_canarias_cerca.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "290997f65271ab9bb0c6edf22ed04f2048f6090b8d059f3b7406af11b51f0103",
+      "bytes": 1467145,
+      "family": "05-mapas-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/05-mapas-flat/plantilla_de_mapa_de_canariascerca.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "439158cf18d7b493a82a5e41ad11a0f2205ee478f6d109be31a987614e9ef805",
+      "bytes": 1474577,
+      "family": "05-mapas-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/06-mapas-coloridos/a_bright_polished_colorful_infographic_social_me.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "0776fbf5c8d4850b6b44502857c855f5b4bf23b5088230245085e731ae8841db",
+      "bytes": 2272643,
+      "family": "06-mapas-coloridos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/06-mapas-coloridos/a_colorful_friendly_infographic_style_social_medi.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "18a32ede3cc9b579434e2671182f97b4f782e8b3e6ac51db9cf6c429bffff495",
+      "bytes": 2464289,
+      "family": "06-mapas-coloridos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/06-mapas-coloridos/a_colorful_polished_social_media_infographic_temp.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "9130e94b7221eb6741074d8d38338d7d46e787183e7b23bb0edb4a5f072f2e4b",
+      "bytes": 2721849,
+      "family": "06-mapas-coloridos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/06-mapas-coloridos/a_polished_colorful_flat_vector_illustrated_soci.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "872b454125beb4b5a9624dbb04876a5ace1efb75e4173917ea7a63aa405e7866",
+      "bytes": 2521241,
+      "family": "06-mapas-coloridos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/06-mapas-coloridos/a_polished_colorful_travel_infographic_social_med.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "04079bab21fc5e3e680588a97ea90a216d2f528b49a1c268ebbc61ead2f6c7b0",
+      "bytes": 2504447,
+      "family": "06-mapas-coloridos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/06-mapas-coloridos/a_vibrant_polished_illustrated_infographic_layou.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "4720fb21d829027dde2d47ccb9349d02377c596f0308d408317c2abbace8c5c0",
+      "bytes": 2732544,
+      "family": "06-mapas-coloridos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/07-sabias-que-flat/canariascerca_sabías_que.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "d9e084a7e3d92b08604923f7ea9af87bdba5676e81ca5157cc712576dbc75548",
+      "bytes": 1427042,
+      "family": "07-sabias-que-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/07-sabias-que-flat/el_hierro_en_cifras_y_paisajes.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "3d2c46e1d5af3c8f1ad526b53e2a59030f52cfe09c45711dd982c06efd0b01c4",
+      "bytes": 1486084,
+      "family": "07-sabias-que-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/07-sabias-que-flat/fuerteventura_en_datos_y_colores.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "3f197b22dd23737133249d4027d79c6aa721dd6033f69dc0090a85c0d976e4a8",
+      "bytes": 1570148,
+      "family": "07-sabias-que-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/07-sabias-que-flat/imagegen.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "660bed9cb26c37832d90f3042df21cee49b494ca37893eff568c169870dcaf04",
+      "bytes": 1611794,
+      "family": "07-sabias-que-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/07-sabias-que-flat/infografía_canariascerca_sabías_que.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "978204ae15a7e9161266d7b2f5ca6e820547b6d60c6bb9fadd5f8cfe73f586d3",
+      "bytes": 1394159,
+      "family": "07-sabias-que-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/07-sabias-que-flat/infografía_de_gran_canaria_sabías_que.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "6d44f54f41aed2685f24bb3fbce32b5325c7f1fe41f8bf433b41b4b9d25fbdff",
+      "bytes": 1627259,
+      "family": "07-sabias-que-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/07-sabias-que-flat/infografía_de_la_gomera_naturaleza_y_datos.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "98b460f00d4f06fbbd129e5c81295441286ad6b95354e98aa892ff7d82a5290b",
+      "bytes": 1492026,
+      "family": "07-sabias-que-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/07-sabias-que-flat/infografía_de_la_palma_y_tajinaste.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "bc0e05a24fa93960ea7baa19c6668748670498d7952d42b3da3689128127acbe",
+      "bytes": 1626133,
+      "family": "07-sabias-que-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/07-sabias-que-flat/la_graciosa_en_datos_y_paisajes.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "82f5a61007a01bd85e25122764c8208ade5895ca7099abe059f85fb1f6d84490",
+      "bytes": 1467796,
+      "family": "07-sabias-que-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/07-sabias-que-flat/lanzarote_volcánica_viento_y_lava.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "471b9e097ce0c861502e2678bbbf53994565eab032ecf2d78830efd9367fa176",
+      "bytes": 1531312,
+      "family": "07-sabias-que-flat",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_editorial_trave.png",
+      "width": 940,
+      "height": 1672,
+      "sha256": "937ddbabe9dd6a5c4c2598ea516534044b7c9e99295fe6e9f09fa03b6f850ef3",
+      "bytes": 2616251,
+      "family": "08-sabias-que-vintage",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_poster_templat.png",
+      "width": 941,
+      "height": 1672,
+      "sha256": "9c0768354f27e63c7f5935cc0f51a32bf91fa452c91052f85b8fb2580d2b6695",
+      "bytes": 2859537,
+      "family": "08-sabias-que-vintage",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_travel_infograp.png",
+      "width": 941,
+      "height": 1672,
+      "sha256": "5588f41e704d8612e74b0e0f44b913a33db8ba952549161592e9592c9bed1e5d",
+      "bytes": 2512916,
+      "family": "08-sabias-que-vintage",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/08-sabias-que-vintage/a_vertical_poster_like_travel_fact_template_in.png",
+      "width": 940,
+      "height": 1672,
+      "sha256": "3db7e775b5e8aa9350875f54aff3e16285287f9fab7d3d2110691c4e66dd2926",
+      "bytes": 2900549,
+      "family": "08-sabias-que-vintage",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/08-sabias-que-vintage/collage_vintage_de_el_hierro.png",
+      "width": 941,
+      "height": 1672,
+      "sha256": "fdce61f768ac64a24168503c6a55202252fa2a413c1d792d8939b5ab401e81d3",
+      "bytes": 3018558,
+      "family": "08-sabias-que-vintage",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/08-sabias-que-vintage/la_graciosa_entre_arena_y_mar.png",
+      "width": 941,
+      "height": 1672,
+      "sha256": "108f46b29cf24e2485695c793fb325788fcf683ecd4960f40cdd34aaf27b1227",
+      "bytes": 3136402,
+      "family": "08-sabias-que-vintage",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_clean_editable_flat_vector_infographic_template.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "158868960413de3306d5deaa28c0b4c59b134bd3c759277e44db75f31730fee9",
+      "bytes": 1736995,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_clean_editorial_infographic_weather_card_in_span.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ba50da50aa242d945f76775f1504f660e5f19d9299b7dae74efde42982958299",
+      "bytes": 1966313,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_clean_flat_editorial_infographic_in_the_canari.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "0582814e2e77e45a76d0aba1332b244ae74a8fb63aeab99d1a10d29ab35a2735",
+      "bytes": 2208542,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_clean_flat_editorial_infographic_poster_in_the_c.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "02ad4e3eb56a482e811e453928946e67024365ef7d7272e9c8448e6a890db982",
+      "bytes": 2228277,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_clean_polished_editorial_infographic_infographi.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "14d03c84b356cf6ca297b341001b0a5a40ebcccad11a39ac3bfd3d94bd9771ea",
+      "bytes": 1981236,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_crisp_colorful_editorial_infographic_design_in.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4a4e48d9c5622b5ef0839b8e6d52375f1b64b4641a91f904962c2b12bd169538",
+      "bytes": 2107914,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_detailed_colorful_editorial_infographic_weather.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "20d376ad7f05059d227d1e528a34493f01f7d0e5e68770a452c8d09d34f85e65",
+      "bytes": 2014060,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_detailed_flat_editorial_infographic_travel_wea.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "8f7ae7c6257b84e28ae589f3addba6bddfd7a60d14b58351ed02e6f960e17493",
+      "bytes": 2193496,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_polished_colorful_editorial_infographic_templat.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a57e847e734155f9c7a58f71283ce7640f1085ebbfe839b13080e0862147d9f7",
+      "bytes": 2004961,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_polished_editorial_infographic_template_in_the_c.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c2d9997fa08617e5e92cd009093bc375d48213e0e91b04dfdabf4079b414e26e",
+      "bytes": 2015257,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_polished_spanish_editorial_infographic_template.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "7a9300ec66d773afbb4d5c5db499e8da6a68db75dd4cf7d3b44a70831cc46c2f",
+      "bytes": 1940789,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/09-meteorologia/a_vintage_editorial_illustrated_infographic_poster.png",
+      "width": 1199,
+      "height": 1312,
+      "sha256": "7ff5c909a42b07846c9979a7196c5ab3a89ca9f0dc1544b9af0b7921e1b18490",
+      "bytes": 3297057,
+      "family": "09-meteorologia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/10-calima-sismica-mar/a_polished_colorful_editorial_infographic_in_span.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "276b0f26545b93781f53046385c7d5ab334176d13a266fe228ac429c304acb4c",
+      "bytes": 2075849,
+      "family": "10-calima-sismica-mar",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/10-calima-sismica-mar/a_polished_editorial_infographic_card_in_the_canar.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "04872947ead26a74f06cb02ccfba1a79ae9947855c52f51b9a5176220528c936",
+      "bytes": 1994233,
+      "family": "10-calima-sismica-mar",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/11-observatorio-datos/a_detailed_colorful_infographic_style_social_medi.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ee3ee9d6a9592567b2adb42d2ae0103d4e138a916a3b76689925c9b508720a52",
+      "bytes": 2132282,
+      "family": "11-observatorio-datos",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+      "bytes": 2476895,
+      "family": "12-gastronomia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/12-gastronomia/a_clean_bright_flat_vector_illustration_style_co.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f1f7162479493cb5c263e1e1baeac865206bc858040f0499c4b2d6eabd8ced70",
+      "bytes": 2404031,
+      "family": "12-gastronomia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/12-gastronomia/a_colorful_detailed_editorial_vector_style_illust.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "0ec6c9a067f652482634cecaa4d2824d81b340bd730e37d178c7e9154deebd9d",
+      "bytes": 2781284,
+      "family": "12-gastronomia",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "133ef7e497555318c425b03e58ccdb65a37ff666ec35074324ff50a1feeb0328",
+      "bytes": 2829146,
+      "family": "13-playas-piscinas-rutas-miradores",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_detailed_vector_illustration_st.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "605dee933660dd941fe172cc2b6a6b774ed3751ee71d5da9c6a57caa85249004",
+      "bytes": 2810325,
+      "family": "13-playas-piscinas-rutas-miradores",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_vector_illustration_style_set_of.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b1791df80780f6a8f003e6187a2d90e328391658e4a6bcf969583e8e1fe843bc",
+      "bytes": 2681424,
+      "family": "13-playas-piscinas-rutas-miradores",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/13-playas-piscinas-rutas-miradores/a_vibrant_colorful_travel_guide_style_poster_layo.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "46ec9ba06ffdd84a1da2242644a61ce3319ea78bada20ff0a6fdb7d5bbe52800",
+      "bytes": 2608903,
+      "family": "13-playas-piscinas-rutas-miradores",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/13-playas-piscinas-rutas-miradores/a_vibrant_highly_detailed_colorful_travel_illust.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ac5065ab25ae3fb1efb59686f11329d797e674f7049dd484ba6b62dd79558643",
+      "bytes": 3248302,
+      "family": "13-playas-piscinas-rutas-miradores",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/14-fiestas-carnaval-navidad/a_detailed_cinematic_warmly_lit_christmas_themed.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ac2e0ec68b9696ec4960042821a3d07d2f62bb3371638ed19b02c44147b25a09",
+      "bytes": 2917020,
+      "family": "14-fiestas-carnaval-navidad",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_detailed_vector_illustration_scene_fla.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "db96447a75a138ab126b54fb0e50e522c4dbb0b00bd2b8c0d68407d1f3e7f536",
+      "bytes": 2874950,
+      "family": "14-fiestas-carnaval-navidad",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_high_contrast_highly_detailed_festival.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a5f6fc1c0b3b417b04e4342f208c0fbb94280cbe24e2e6073c632cbe99500d57",
+      "bytes": 2643849,
+      "family": "14-fiestas-carnaval-navidad",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_high_detail_colorful_square_social_med.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5d6e040b03db7e78c97654d185ddfa0cd1219c4caff344b5df28569c018beefc",
+      "bytes": 2723397,
+      "family": "14-fiestas-carnaval-navidad",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_high_saturation_vector_illustration_ill.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f0faf8604c978613c2cd8ef6f1fae6c78b272058eb26e8e448449821fc46baa7",
+      "bytes": 2747046,
+      "family": "14-fiestas-carnaval-navidad",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/15-meses/a_bright_colorful_digital_illustration_collage_in.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "93fccc68cd2c5d2c982ec6fc7ac887bccd9bcdc8a0445a0517b13eb03aaa09c1",
+      "bytes": 3151317,
+      "family": "15-meses",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/15-meses/a_vibrant_colorful_clean_editorial_vector_illust.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a4a43361166e4a6acb6959ad3e15dbd70381fe26bc78dad5c328c6824a56f974",
+      "bytes": 3449348,
+      "family": "15-meses",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/16-universales/a_clean_grid_of_six_modern_template_thumbnails_li.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d31db63f0f43d086987551ab19b3a49dab0c1ccc7436b078b001582eff8a6b94",
+      "bytes": 2207488,
+      "family": "16-universales",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/16-universales/a_clean_high_resolution_collage_grid_of_seven.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "0e6dace46c844e455aaf4a8448e60231e5eede49f16a399bb39aa5381eebdc9d",
+      "bytes": 2230391,
+      "family": "16-universales",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/16-universales/a_clean_minimalist_social_media_template_poster_f.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "9e03c8ab8d44e092959bb5e29615c186914e47d4fb25eaa1bee85f5cc44c5409",
+      "bytes": 2299631,
+      "family": "16-universales",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/16-universales/a_polished_modern_travel_social_media_template_fo.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "98bf6b8f0d2a6e9fee61d7ef5efe026ffbc8d62205b834d2496e643b7417ea37",
+      "bytes": 2412567,
+      "family": "16-universales",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/16-universales/a_vibrant_flat_design_social_media_template_for_ca.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4dfbd94f40360a6433620c9a4a7f1a0be1c45a937f8d9e19a463fd902caf0572",
+      "bytes": 2017057,
+      "family": "16-universales",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/16-universales/a_vibrant_watercolor_watercolor_style_social_media.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "76b4bee3ca3aae115a02d5bd5958cef5e32ea7752382daf48a9b4ebdfb237030",
+      "bytes": 2977894,
+      "family": "16-universales",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/16-universales/a_vintage_travel_poster_style_social_media_templa.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "9d32ab059d5f76cc439a0e9be73a959879e7e08541153d63ba3647f609780a74",
+      "bytes": 3386365,
+      "family": "16-universales",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/17-descubre-la-isla/a_clean_flat_colorful_infographic_poster_templat.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "44ddc41a21869192b780bc18f438ed99725a53eef6bf3f156da1e35c5e2df488",
+      "bytes": 1969199,
+      "family": "17-descubre-la-isla",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/17-descubre-la-isla/a_clean_flat_editorial_infographic_template_in_t.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "efeadb3eca69bbaee85a2f7f68421316b6feea2ae80fd1cd1914ef0124964681",
+      "bytes": 1898263,
+      "family": "17-descubre-la-isla",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/17-descubre-la-isla/a_detailed_polished_editorial_infographic_poster.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "0fe6b1641ee6cf44e36f688c1e8da78d9a91cc20de5fb4d165335ab24d5b415e",
+      "bytes": 2330272,
+      "family": "17-descubre-la-isla",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/17-descubre-la-isla/a_polished_editorial_infographic_infocard_in_the_s.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "2b029331476d65af92217629b7cf684f3bc3d022785a220850d95d36f75a7fd0",
+      "bytes": 2023309,
+      "family": "17-descubre-la-isla",
+      "status": "reference_only"
+    },
+    {
+      "file": "originals/v2/17-descubre-la-isla/a_side_by_side_pair_of_editorial_infographic_poste.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "961ed64b512cbaabb4b6ad4ac6b5fa6086b5a0caa07512928eaef963ec4c5d09",
+      "bytes": 2323657,
+      "family": "17-descubre-la-isla",
+      "status": "reference_only"
     }
   ],
   "assets": [
@@ -956,6 +1834,1258 @@
       "sha256": "75062b7f3f4f295917037125b286d647ac7f3bf2c8599f5251e84aa4db0b064e",
       "style": "editorial",
       "topic": "news"
+    },
+    {
+      "id": "v2-islas-tenerife",
+      "file": "islands/v2/tenerife.png",
+      "label": "Tenerife · V2",
+      "category": "islands",
+      "width": 354,
+      "height": 389,
+      "source": "10-sylwetki-wysp.png",
+      "crop": [
+        22,
+        95,
+        376,
+        484
+      ],
+      "sha256": "8f8d5d8904aa47c064211a475fb95e1eae5126bd0efedcd31e209bff1d093d72",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "db31f06027fc14d2949aa142ec2a183559f8a65bf17e427c321a620de572b696",
+      "island": "tenerife"
+    },
+    {
+      "id": "v2-islas-gran-canaria",
+      "file": "islands/v2/gran-canaria.png",
+      "label": "Gran Canaria · V2",
+      "category": "islands",
+      "width": 349,
+      "height": 389,
+      "source": "10-sylwetki-wysp.png",
+      "crop": [
+        404,
+        95,
+        753,
+        484
+      ],
+      "sha256": "24b02c50fe4993a5f556b50e64ab206e49a5240b010130e2fa20673b90aef9b1",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "db31f06027fc14d2949aa142ec2a183559f8a65bf17e427c321a620de572b696",
+      "island": "gran-canaria"
+    },
+    {
+      "id": "v2-islas-lanzarote",
+      "file": "islands/v2/lanzarote.png",
+      "label": "Lanzarote · V2",
+      "category": "islands",
+      "width": 355,
+      "height": 389,
+      "source": "10-sylwetki-wysp.png",
+      "crop": [
+        785,
+        95,
+        1140,
+        484
+      ],
+      "sha256": "d45430d7a68e86d370d7a3a66e33ab639e38b66deca408902ad0561d7bfd4da1",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "db31f06027fc14d2949aa142ec2a183559f8a65bf17e427c321a620de572b696",
+      "island": "lanzarote"
+    },
+    {
+      "id": "v2-islas-fuerteventura",
+      "file": "islands/v2/fuerteventura.png",
+      "label": "Fuerteventura · V2",
+      "category": "islands",
+      "width": 345,
+      "height": 389,
+      "source": "10-sylwetki-wysp.png",
+      "crop": [
+        1169,
+        95,
+        1514,
+        484
+      ],
+      "sha256": "db05dc8013eb7a219c231e584f205de5703ec1fd92e6d09f08b28da817d645da",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "db31f06027fc14d2949aa142ec2a183559f8a65bf17e427c321a620de572b696",
+      "island": "fuerteventura"
+    },
+    {
+      "id": "v2-islas-la-palma",
+      "file": "islands/v2/la-palma.png",
+      "label": "La Palma · V2",
+      "category": "islands",
+      "width": 354,
+      "height": 405,
+      "source": "10-sylwetki-wysp.png",
+      "crop": [
+        22,
+        545,
+        376,
+        950
+      ],
+      "sha256": "907e8d84a676011c86f715a95c791f2b118d3c06c237c0543621578b3fcd2e6f",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "db31f06027fc14d2949aa142ec2a183559f8a65bf17e427c321a620de572b696",
+      "island": "la-palma"
+    },
+    {
+      "id": "v2-islas-la-gomera",
+      "file": "islands/v2/la-gomera.png",
+      "label": "La Gomera · V2",
+      "category": "islands",
+      "width": 349,
+      "height": 405,
+      "source": "10-sylwetki-wysp.png",
+      "crop": [
+        404,
+        545,
+        753,
+        950
+      ],
+      "sha256": "c8b0ed9cf8de64f501c07cf773f6ecb4fc22d2228db6af4d50b8a4004974a2e5",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "db31f06027fc14d2949aa142ec2a183559f8a65bf17e427c321a620de572b696",
+      "island": "la-gomera"
+    },
+    {
+      "id": "v2-islas-el-hierro",
+      "file": "islands/v2/el-hierro.png",
+      "label": "El Hierro · V2",
+      "category": "islands",
+      "width": 355,
+      "height": 405,
+      "source": "10-sylwetki-wysp.png",
+      "crop": [
+        785,
+        545,
+        1140,
+        950
+      ],
+      "sha256": "ca7337a1c3d04fe8660f582903fd4d081446af7e75b9611dde9a12e67ecfa3f1",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "db31f06027fc14d2949aa142ec2a183559f8a65bf17e427c321a620de572b696",
+      "island": "el-hierro"
+    },
+    {
+      "id": "v2-islas-la-graciosa",
+      "file": "islands/v2/la-graciosa.png",
+      "label": "La Graciosa · V2",
+      "category": "islands",
+      "width": 345,
+      "height": 405,
+      "source": "10-sylwetki-wysp.png",
+      "crop": [
+        1169,
+        545,
+        1514,
+        950
+      ],
+      "sha256": "49ffb7671774358e29aa6976ffecc448ec5c02e370f3092a7757262d78527894",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "db31f06027fc14d2949aa142ec2a183559f8a65bf17e427c321a620de572b696",
+      "island": "la-graciosa"
+    },
+    {
+      "id": "v2-simbolos-teide",
+      "file": "symbols/v2/teide.png",
+      "label": "Teide · V2",
+      "category": "symbols",
+      "width": 378,
+      "height": 394,
+      "source": "11-symbole-kanaryjskie.png",
+      "crop": [
+        8,
+        100,
+        386,
+        494
+      ],
+      "sha256": "27626494d0ce66204c5e03fe6568071994081a86b5b2b2a30da8251041ab638e",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "e9870bde5211b8202e2ff642536d57a6a4c593f91c6e76e8bb8c78b88fc1a451"
+    },
+    {
+      "id": "v2-simbolos-drago",
+      "file": "symbols/v2/drago.png",
+      "label": "Drago · V2",
+      "category": "symbols",
+      "width": 367,
+      "height": 394,
+      "source": "11-symbole-kanaryjskie.png",
+      "crop": [
+        395,
+        100,
+        762,
+        494
+      ],
+      "sha256": "def20a4d32c44bcbcfdb5f90489a3c00e57a78dcc38fc6257ff44963958cf3f6",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "e9870bde5211b8202e2ff642536d57a6a4c593f91c6e76e8bb8c78b88fc1a451"
+    },
+    {
+      "id": "v2-simbolos-ola",
+      "file": "symbols/v2/ola.png",
+      "label": "Ola · V2",
+      "category": "symbols",
+      "width": 371,
+      "height": 394,
+      "source": "11-symbole-kanaryjskie.png",
+      "crop": [
+        773,
+        100,
+        1144,
+        494
+      ],
+      "sha256": "43d46aff744c77bedc277ae8c082f4e094291237711c16756564e6251d8480b5",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "e9870bde5211b8202e2ff642536d57a6a4c593f91c6e76e8bb8c78b88fc1a451"
+    },
+    {
+      "id": "v2-simbolos-palmera",
+      "file": "symbols/v2/palmera.png",
+      "label": "Palmera · V2",
+      "category": "symbols",
+      "width": 376,
+      "height": 394,
+      "source": "11-symbole-kanaryjskie.png",
+      "crop": [
+        1152,
+        100,
+        1528,
+        494
+      ],
+      "sha256": "e6125f736e9fefea5dcc2bf59edf029c8169e315c3b40291d5c7490edc737a50",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "e9870bde5211b8202e2ff642536d57a6a4c593f91c6e76e8bb8c78b88fc1a451"
+    },
+    {
+      "id": "v2-simbolos-volcan",
+      "file": "symbols/v2/volcan.png",
+      "label": "Volcan · V2",
+      "category": "symbols",
+      "width": 378,
+      "height": 407,
+      "source": "11-symbole-kanaryjskie.png",
+      "crop": [
+        8,
+        553,
+        386,
+        960
+      ],
+      "sha256": "e961fd11e8a7de6cec025c185a599ef5efd0ffbb2c2b588a79882aac7e42d5d3",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "e9870bde5211b8202e2ff642536d57a6a4c593f91c6e76e8bb8c78b88fc1a451"
+    },
+    {
+      "id": "v2-simbolos-laurisilva",
+      "file": "symbols/v2/laurisilva.png",
+      "label": "Laurisilva · V2",
+      "category": "symbols",
+      "width": 370,
+      "height": 407,
+      "source": "11-symbole-kanaryjskie.png",
+      "crop": [
+        392,
+        553,
+        762,
+        960
+      ],
+      "sha256": "578e61348d7e7d42a8c41c6943c7c4aca53486e7f51ec1ab8770875fefb5948e",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "e9870bde5211b8202e2ff642536d57a6a4c593f91c6e76e8bb8c78b88fc1a451"
+    },
+    {
+      "id": "v2-simbolos-arquitectura",
+      "file": "symbols/v2/arquitectura.png",
+      "label": "Arquitectura · V2",
+      "category": "symbols",
+      "width": 373,
+      "height": 407,
+      "source": "11-symbole-kanaryjskie.png",
+      "crop": [
+        771,
+        553,
+        1144,
+        960
+      ],
+      "sha256": "a51ec93ee5cb97aa06cb448f926f3799f83ab02018f4682c8509f355516f3c3b",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "e9870bde5211b8202e2ff642536d57a6a4c593f91c6e76e8bb8c78b88fc1a451"
+    },
+    {
+      "id": "v2-simbolos-fiesta",
+      "file": "symbols/v2/fiesta.png",
+      "label": "Fiesta · V2",
+      "category": "symbols",
+      "width": 376,
+      "height": 407,
+      "source": "11-symbole-kanaryjskie.png",
+      "crop": [
+        1152,
+        553,
+        1528,
+        960
+      ],
+      "sha256": "db3b01cef8d01f3efd86bc421e34e4a74ca451fc18def318c9d79e6529e1bb46",
+      "style": "flat",
+      "collection": "v2",
+      "original_sha256": "e9870bde5211b8202e2ff642536d57a6a4c593f91c6e76e8bb8c78b88fc1a451"
+    },
+    {
+      "id": "v2-meses-01-enero",
+      "file": "monthly/v2/01-enero.png",
+      "label": "01 Enero · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_bright_colorful_digital_illustration_collage_in.png",
+      "crop": [
+        9,
+        9,
+        503,
+        503
+      ],
+      "sha256": "96b5a2d460689c716edb1787300d2e5e13b181654361e35c4b0e5db8e9256912",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "93fccc68cd2c5d2c982ec6fc7ac887bccd9bcdc8a0445a0517b13eb03aaa09c1",
+      "month": 1
+    },
+    {
+      "id": "v2-meses-02-febrero",
+      "file": "monthly/v2/02-febrero.png",
+      "label": "02 Febrero · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_bright_colorful_digital_illustration_collage_in.png",
+      "crop": [
+        521,
+        9,
+        1015,
+        503
+      ],
+      "sha256": "c97562f63bd1ba709058522963ef53c7adfbdb1f9a53b518dbc562a822d16cc9",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "93fccc68cd2c5d2c982ec6fc7ac887bccd9bcdc8a0445a0517b13eb03aaa09c1",
+      "month": 2
+    },
+    {
+      "id": "v2-meses-03-marzo",
+      "file": "monthly/v2/03-marzo.png",
+      "label": "03 Marzo · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_bright_colorful_digital_illustration_collage_in.png",
+      "crop": [
+        1033,
+        9,
+        1527,
+        503
+      ],
+      "sha256": "76ac028431942853b7266a5e2a3e7c1fceb36139c165fd47fb18d44373785c5b",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "93fccc68cd2c5d2c982ec6fc7ac887bccd9bcdc8a0445a0517b13eb03aaa09c1",
+      "month": 3
+    },
+    {
+      "id": "v2-meses-04-abril",
+      "file": "monthly/v2/04-abril.png",
+      "label": "04 Abril · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_bright_colorful_digital_illustration_collage_in.png",
+      "crop": [
+        9,
+        521,
+        503,
+        1015
+      ],
+      "sha256": "63fb89f001309be950d77790402c1a4a304c3adb9f40d8524bdc0d764f7e744d",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "93fccc68cd2c5d2c982ec6fc7ac887bccd9bcdc8a0445a0517b13eb03aaa09c1",
+      "month": 4
+    },
+    {
+      "id": "v2-meses-05-mayo",
+      "file": "monthly/v2/05-mayo.png",
+      "label": "05 Mayo · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_bright_colorful_digital_illustration_collage_in.png",
+      "crop": [
+        521,
+        521,
+        1015,
+        1015
+      ],
+      "sha256": "8289908254dd2a3e69443885254aed1557b504e624d7e3063686554536f79624",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "93fccc68cd2c5d2c982ec6fc7ac887bccd9bcdc8a0445a0517b13eb03aaa09c1",
+      "month": 5
+    },
+    {
+      "id": "v2-meses-06-junio",
+      "file": "monthly/v2/06-junio.png",
+      "label": "06 Junio · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_bright_colorful_digital_illustration_collage_in.png",
+      "crop": [
+        1033,
+        521,
+        1527,
+        1015
+      ],
+      "sha256": "96610c4cb9edac228e5423771fd4da2a0b8627e7182bec21c66c89bea1baf467",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "93fccc68cd2c5d2c982ec6fc7ac887bccd9bcdc8a0445a0517b13eb03aaa09c1",
+      "month": 6
+    },
+    {
+      "id": "v2-meses-07-julio",
+      "file": "monthly/v2/07-julio.png",
+      "label": "07 Julio · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_vibrant_colorful_clean_editorial_vector_illust.png",
+      "crop": [
+        9,
+        9,
+        503,
+        503
+      ],
+      "sha256": "ca738db0e440f920cd2212445b5b356f12e93bbc975024a1266cf5b9b172db41",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "a4a43361166e4a6acb6959ad3e15dbd70381fe26bc78dad5c328c6824a56f974",
+      "month": 7
+    },
+    {
+      "id": "v2-meses-08-agosto",
+      "file": "monthly/v2/08-agosto.png",
+      "label": "08 Agosto · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_vibrant_colorful_clean_editorial_vector_illust.png",
+      "crop": [
+        521,
+        9,
+        1015,
+        503
+      ],
+      "sha256": "e4e0f59e71e54fa33d460bd999daa3251f66e457f9cb31badf94f3bea59ab2da",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "a4a43361166e4a6acb6959ad3e15dbd70381fe26bc78dad5c328c6824a56f974",
+      "month": 8
+    },
+    {
+      "id": "v2-meses-09-septiembre",
+      "file": "monthly/v2/09-septiembre.png",
+      "label": "09 Septiembre · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_vibrant_colorful_clean_editorial_vector_illust.png",
+      "crop": [
+        1033,
+        9,
+        1527,
+        503
+      ],
+      "sha256": "8df255a6f3adeb41270f2f04b180dea10743933df29a2c4b37afb561f545ce11",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "a4a43361166e4a6acb6959ad3e15dbd70381fe26bc78dad5c328c6824a56f974",
+      "month": 9
+    },
+    {
+      "id": "v2-meses-10-octubre",
+      "file": "monthly/v2/10-octubre.png",
+      "label": "10 Octubre · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_vibrant_colorful_clean_editorial_vector_illust.png",
+      "crop": [
+        9,
+        521,
+        503,
+        1015
+      ],
+      "sha256": "1e96d54ca548b0b2529482667fbeb5d39782d9db40ae4549acd39bd99294bbde",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "a4a43361166e4a6acb6959ad3e15dbd70381fe26bc78dad5c328c6824a56f974",
+      "month": 10
+    },
+    {
+      "id": "v2-meses-11-noviembre",
+      "file": "monthly/v2/11-noviembre.png",
+      "label": "11 Noviembre · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_vibrant_colorful_clean_editorial_vector_illust.png",
+      "crop": [
+        521,
+        521,
+        1015,
+        1015
+      ],
+      "sha256": "b109e2f329bddfe182732ff8144ea061efb804cc1f92f2795b2a4eeedd234346",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "a4a43361166e4a6acb6959ad3e15dbd70381fe26bc78dad5c328c6824a56f974",
+      "month": 11
+    },
+    {
+      "id": "v2-meses-12-diciembre",
+      "file": "monthly/v2/12-diciembre.png",
+      "label": "12 Diciembre · V2",
+      "category": "monthly",
+      "width": 494,
+      "height": 494,
+      "source": "a_vibrant_colorful_clean_editorial_vector_illust.png",
+      "crop": [
+        1033,
+        521,
+        1527,
+        1015
+      ],
+      "sha256": "ab73a68b2395fe82cf3b0370f61fc4220dd55e6e0c4e74f35cdf965325348417",
+      "style": "editorial",
+      "collection": "v2",
+      "original_sha256": "a4a43361166e4a6acb6959ad3e15dbd70381fe26bc78dad5c328c6824a56f974",
+      "month": 12
+    },
+    {
+      "id": "v2-art-mojos",
+      "file": "derived-v2/mojos.png",
+      "label": "Mojos",
+      "category": "gastronomy",
+      "width": 560,
+      "height": 325,
+      "sha256": "489546094b8787a831fe34fc64b15db386b0ecfa567a5f736afaa0530538b50d",
+      "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+      "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+      "crop": [
+        0,
+        0,
+        560,
+        325
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-gofio",
+      "file": "derived-v2/gofio.png",
+      "label": "Gofio",
+      "category": "gastronomy",
+      "width": 485,
+      "height": 320,
+      "sha256": "d4e7b64aeeb07d38402f3cf9bf9d2c369305342812e979bb5e2dab533cf6bc03",
+      "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+      "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+      "crop": [
+        565,
+        0,
+        1050,
+        320
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-queso",
+      "file": "derived-v2/queso.png",
+      "label": "Queso",
+      "category": "gastronomy",
+      "width": 481,
+      "height": 345,
+      "sha256": "33147f8d80797f7f93fa281f2849fbd6cad1d4cb41178b832f1c4fc6e77337d8",
+      "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+      "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+      "crop": [
+        1055,
+        0,
+        1536,
+        345
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-platano",
+      "file": "derived-v2/platano.png",
+      "label": "Plátano",
+      "category": "gastronomy",
+      "width": 545,
+      "height": 325,
+      "sha256": "544c01f1b6232f6427f8f73c78a58ac291323381745fda2db5581ded8aa3cc8d",
+      "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+      "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+      "crop": [
+        0,
+        340,
+        545,
+        665
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-barraquito",
+      "file": "derived-v2/barraquito.png",
+      "label": "Barraquito",
+      "category": "gastronomy",
+      "width": 460,
+      "height": 340,
+      "sha256": "6700acbc6c4dddc36a36b057421db45b1bc0f91d51e84947c4d0c9bc4bef776a",
+      "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+      "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+      "crop": [
+        555,
+        325,
+        1015,
+        665
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-bienmesabe",
+      "file": "derived-v2/bienmesabe.png",
+      "label": "Bienmesabe",
+      "category": "gastronomy",
+      "width": 516,
+      "height": 315,
+      "sha256": "596319e622a083066bf8f3cf93243477fe2942f6a9bf6b551fbf1eadb1604c7b",
+      "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+      "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+      "crop": [
+        1020,
+        350,
+        1536,
+        665
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-ropa-vieja",
+      "file": "derived-v2/ropa-vieja.png",
+      "label": "Ropa vieja",
+      "category": "gastronomy",
+      "width": 560,
+      "height": 344,
+      "sha256": "96618b6ab46b7ca41016ae59bcc51f5a3a6bdaa8d3273c053a58cfd5a4ca1251",
+      "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+      "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+      "crop": [
+        0,
+        680,
+        560,
+        1024
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-almogrote",
+      "file": "derived-v2/almogrote.png",
+      "label": "Almogrote",
+      "category": "gastronomy",
+      "width": 520,
+      "height": 349,
+      "sha256": "31885732e4f829dbd76890c6344b85277d9f6ac61b21853682f11d871dc29a5f",
+      "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+      "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+      "crop": [
+        570,
+        675,
+        1090,
+        1024
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-miel-palma",
+      "file": "derived-v2/miel-palma.png",
+      "label": "Miel de palma",
+      "category": "gastronomy",
+      "width": 441,
+      "height": 339,
+      "sha256": "06f76068a1a6b610628c3d481c159d00ee44b6fd8f5c980105d49ddfaa08ba29",
+      "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+      "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+      "crop": [
+        1095,
+        685,
+        1536,
+        1024
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-playa-dorada",
+      "file": "derived-v2/playa-dorada.png",
+      "label": "Playa dorada",
+      "category": "tourism",
+      "width": 768,
+      "height": 510,
+      "sha256": "d071580bca32be1caf49d965c1282912e06889efd7d836e64700d11101db635f",
+      "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+      "original_sha256": "133ef7e497555318c425b03e58ccdb65a37ff666ec35074324ff50a1feeb0328",
+      "crop": [
+        0,
+        0,
+        768,
+        510
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-playa-volcanica",
+      "file": "derived-v2/playa-volcanica.png",
+      "label": "Playa volcánica",
+      "category": "tourism",
+      "width": 768,
+      "height": 510,
+      "sha256": "365ce8c3577feb4fc5fe2045e0dbb2f465c2c635aca5af640250a73f4d268d21",
+      "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+      "original_sha256": "133ef7e497555318c425b03e58ccdb65a37ff666ec35074324ff50a1feeb0328",
+      "crop": [
+        768,
+        0,
+        1536,
+        510
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-piscina-natural",
+      "file": "derived-v2/piscina-natural.png",
+      "label": "Piscina natural",
+      "category": "tourism",
+      "width": 512,
+      "height": 514,
+      "sha256": "7307366fbd3f711688300459f1affb9a7f81af374e32009c9c647633a8af0d8d",
+      "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+      "original_sha256": "133ef7e497555318c425b03e58ccdb65a37ff666ec35074324ff50a1feeb0328",
+      "crop": [
+        0,
+        510,
+        512,
+        1024
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-cala",
+      "file": "derived-v2/cala.png",
+      "label": "Cala",
+      "category": "tourism",
+      "width": 512,
+      "height": 514,
+      "sha256": "95f1b295d93616edc877232a70bf3e1236a6d84125e8551a4ef0a04d06b5eae3",
+      "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+      "original_sha256": "133ef7e497555318c425b03e58ccdb65a37ff666ec35074324ff50a1feeb0328",
+      "crop": [
+        512,
+        510,
+        1024,
+        1024
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-oleaje",
+      "file": "derived-v2/oleaje.png",
+      "label": "Oleaje",
+      "category": "tourism",
+      "width": 512,
+      "height": 514,
+      "sha256": "bfb657cb978f2b95149095e4ddcf11d9e32c54722c8ded0380d8d61f5fdff952",
+      "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+      "original_sha256": "133ef7e497555318c425b03e58ccdb65a37ff666ec35074324ff50a1feeb0328",
+      "crop": [
+        1024,
+        510,
+        1536,
+        1024
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-descanso-playa",
+      "file": "derived-v2/descanso-playa.png",
+      "label": "Descanso en la playa",
+      "category": "tourism",
+      "width": 768,
+      "height": 512,
+      "sha256": "cea046e4fd3b1daaa70197fe1e41fa3f99ddde0237583fa8450a54c6c94f0dbe",
+      "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_vector_illustration_style_set_of.png",
+      "original_sha256": "b1791df80780f6a8f003e6187a2d90e328391658e4a6bcf969583e8e1fe843bc",
+      "crop": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-costa-teide",
+      "file": "derived-v2/costa-teide.png",
+      "label": "Costa y Teide",
+      "category": "tourism",
+      "width": 768,
+      "height": 512,
+      "sha256": "4098556cb915e8e026a5a285b428b7b6ce787e47bbd89f869f294d6af686a693",
+      "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_vector_illustration_style_set_of.png",
+      "original_sha256": "b1791df80780f6a8f003e6187a2d90e328391658e4a6bcf969583e8e1fe843bc",
+      "crop": [
+        768,
+        0,
+        1536,
+        512
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-mirador",
+      "file": "derived-v2/mirador.png",
+      "label": "Mirador",
+      "category": "tourism",
+      "width": 768,
+      "height": 512,
+      "sha256": "44549c471e173df38e4278f29aa25690c1eb8803cded70434a7d1571041bb0ca",
+      "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_vector_illustration_style_set_of.png",
+      "original_sha256": "b1791df80780f6a8f003e6187a2d90e328391658e4a6bcf969583e8e1fe843bc",
+      "crop": [
+        0,
+        512,
+        768,
+        1024
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-senderismo",
+      "file": "derived-v2/senderismo.png",
+      "label": "Senderismo",
+      "category": "tourism",
+      "width": 768,
+      "height": 512,
+      "sha256": "26957c01b38c00308407ef78b014e556a34b193db50fb85e48aa631838f353c2",
+      "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_vector_illustration_style_set_of.png",
+      "original_sha256": "b1791df80780f6a8f003e6187a2d90e328391658e4a6bcf969583e8e1fe843bc",
+      "crop": [
+        768,
+        512,
+        1536,
+        1024
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-papas-mojo",
+      "file": "derived-v2/papas-mojo.png",
+      "label": "Papas con mojo",
+      "category": "gastronomy",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "0778e215db3d185cf513d592fb8baf0008a76a6401dc314daaf0b0764e5cc135",
+      "source": "originals/v2/12-gastronomia/a_colorful_detailed_editorial_vector_style_illust.png",
+      "original_sha256": "0ec6c9a067f652482634cecaa4d2824d81b340bd730e37d178c7e9154deebd9d",
+      "crop": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-navidad-escena",
+      "file": "derived-v2/navidad-escena.png",
+      "label": "Navidad · escena",
+      "category": "seasonal",
+      "width": 1254,
+      "height": 694,
+      "sha256": "c4c3cf3bc855a494b2be8f5fdad5f15a762f8418c2a0926930eb7b88d206a05e",
+      "source": "originals/v2/14-fiestas-carnaval-navidad/a_detailed_cinematic_warmly_lit_christmas_themed.png",
+      "original_sha256": "ac2e0ec68b9696ec4960042821a3d07d2f62bb3371638ed19b02c44147b25a09",
+      "crop": [
+        0,
+        560,
+        1254,
+        1254
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "photo"
+    },
+    {
+      "id": "v2-art-romeria",
+      "file": "derived-v2/romeria.png",
+      "label": "Romería",
+      "category": "seasonal",
+      "width": 1254,
+      "height": 864,
+      "sha256": "e90fc6e2f5fe88e775a159b33c03f422dc8c993805c0c64377c4d7687240edc7",
+      "source": "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_detailed_vector_illustration_scene_fla.png",
+      "original_sha256": "db96447a75a138ab126b54fb0e50e522c4dbb0b00bd2b8c0d68407d1f3e7f536",
+      "crop": [
+        0,
+        390,
+        1254,
+        1254
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-fiesta-musica",
+      "file": "derived-v2/fiesta-musica.png",
+      "label": "Música tradicional",
+      "category": "seasonal",
+      "width": 1254,
+      "height": 784,
+      "sha256": "ae50513a8b69a7d3a7684fb074f5eeffe886e67937991a6d4a2f7732b67073a3",
+      "source": "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_high_detail_colorful_square_social_med.png",
+      "original_sha256": "5d6e040b03db7e78c97654d185ddfa0cd1219c4caff344b5df28569c018beefc",
+      "crop": [
+        0,
+        470,
+        1254,
+        1254
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "photo"
+    },
+    {
+      "id": "v2-art-carnaval-mascara",
+      "file": "derived-v2/carnaval-mascara.png",
+      "label": "Carnaval · máscara",
+      "category": "seasonal",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "01200133ac0583f6b5d2c07f78c72b2818c576e322a903f011175060b9b4e375",
+      "source": "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_high_saturation_vector_illustration_ill.png",
+      "original_sha256": "f0faf8604c978613c2cd8ef6f1fae6c78b272058eb26e8e448449821fc46baa7",
+      "crop": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "flat"
+    },
+    {
+      "id": "v2-art-acuarela-costa",
+      "file": "derived-v2/acuarela-costa.png",
+      "label": "Costa en acuarela",
+      "category": "frames",
+      "width": 1254,
+      "height": 539,
+      "sha256": "821758d160f4fe0265ce59e4ef41dbbcd174b28600df4d7ffaca0033b58de90e",
+      "source": "originals/v2/16-universales/a_vibrant_watercolor_watercolor_style_social_media.png",
+      "original_sha256": "76b4bee3ca3aae115a02d5bd5958cef5e32ea7752382daf48a9b4ebdfb237030",
+      "crop": [
+        0,
+        715,
+        1254,
+        1254
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "watercolor"
+    },
+    {
+      "id": "v2-art-acuarela-flores",
+      "file": "derived-v2/acuarela-flores.png",
+      "label": "Flores en acuarela",
+      "category": "decorations",
+      "width": 290,
+      "height": 300,
+      "sha256": "94529bdc2d2f34e4f7d4fa29836dece2bf59fc7d62bc266b5be87379c0a7b2da",
+      "source": "originals/v2/16-universales/a_vibrant_watercolor_watercolor_style_social_media.png",
+      "original_sha256": "76b4bee3ca3aae115a02d5bd5958cef5e32ea7752382daf48a9b4ebdfb237030",
+      "crop": [
+        0,
+        0,
+        290,
+        300
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "watercolor"
+    },
+    {
+      "id": "v2-art-vintage-paisaje",
+      "file": "derived-v2/vintage-paisaje.png",
+      "label": "Paisaje vintage",
+      "category": "frames",
+      "width": 1254,
+      "height": 409,
+      "sha256": "66118ae1bce501913039951424c6b80ad0193793711f1082ad489da1d1b7c36b",
+      "source": "originals/v2/16-universales/a_vintage_travel_poster_style_social_media_templa.png",
+      "original_sha256": "9d32ab059d5f76cc439a0e9be73a959879e7e08541153d63ba3647f609780a74",
+      "crop": [
+        0,
+        845,
+        1254,
+        1254
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "vintage"
+    },
+    {
+      "id": "v2-art-vintage-balcon",
+      "file": "derived-v2/vintage-balcon.png",
+      "label": "Balcón vintage",
+      "category": "decorations",
+      "width": 285,
+      "height": 770,
+      "sha256": "f10c78c405623ee2b9527aab63647c26b67fcf9578d910dde01b2a9301f221d6",
+      "source": "originals/v2/16-universales/a_vintage_travel_poster_style_social_media_templa.png",
+      "original_sha256": "9d32ab059d5f76cc439a0e9be73a959879e7e08541153d63ba3647f609780a74",
+      "crop": [
+        0,
+        180,
+        285,
+        950
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "vintage"
+    },
+    {
+      "id": "v2-art-minimal-drago",
+      "file": "derived-v2/minimal-drago.png",
+      "label": "Drago · minimal",
+      "category": "decorations",
+      "width": 350,
+      "height": 650,
+      "sha256": "43e51e3eb426639b3d3cf25bfcd9e7de4cbb08a3c148770162eb4bd998c94ed4",
+      "source": "originals/v2/16-universales/a_clean_minimalist_social_media_template_poster_f.png",
+      "original_sha256": "9e03c8ab8d44e092959bb5e29615c186914e47d4fb25eaa1bee85f5cc44c5409",
+      "crop": [
+        0,
+        280,
+        350,
+        930
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "minimal"
+    },
+    {
+      "id": "v2-art-teide-editorial",
+      "file": "derived-v2/teide-editorial.png",
+      "label": "Paisaje editorial",
+      "category": "landscapes",
+      "width": 1254,
+      "height": 764,
+      "sha256": "1fd39463e035765cc1cc5c396ba81c31ed2661eaf51f3ec72805a7077ab66b0d",
+      "source": "originals/03-noticias-editorial-03.png",
+      "original_sha256": "a2cbb33210113c1639c589e6a8db0092b4a9d4b219b2a27cf2c59a8a2cf2188f",
+      "crop": [
+        0,
+        490,
+        1254,
+        1254
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "photo"
+    },
+    {
+      "id": "v2-art-vintage-a_vertical_instagram_stories_style_editorial_trave",
+      "file": "derived-v2/vintage-a_vertical_instagram_stories_style_editorial_trave.png",
+      "label": "Vintage · a vertical instagram stories style editorial ",
+      "category": "frames",
+      "width": 940,
+      "height": 418,
+      "sha256": "00d506f282cb350f1bfeda11bf263d69f2f6d79b05719427522802b2d9c63381",
+      "source": "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_editorial_trave.png",
+      "original_sha256": "937ddbabe9dd6a5c4c2598ea516534044b7c9e99295fe6e9f09fa03b6f850ef3",
+      "crop": [
+        0,
+        1254,
+        940,
+        1672
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "vintage"
+    },
+    {
+      "id": "v2-art-vintage-a_vertical_instagram_stories_style_poster_templat",
+      "file": "derived-v2/vintage-a_vertical_instagram_stories_style_poster_templat.png",
+      "label": "Vintage · a vertical instagram stories style poster tem",
+      "category": "frames",
+      "width": 941,
+      "height": 418,
+      "sha256": "e46a755c3e2635c1fe4e753c35871d4be800e0587602decb8091c92395ec390d",
+      "source": "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_poster_templat.png",
+      "original_sha256": "9c0768354f27e63c7f5935cc0f51a32bf91fa452c91052f85b8fb2580d2b6695",
+      "crop": [
+        0,
+        1254,
+        941,
+        1672
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "vintage"
+    },
+    {
+      "id": "v2-art-vintage-a_vertical_instagram_stories_style_travel_infograp",
+      "file": "derived-v2/vintage-a_vertical_instagram_stories_style_travel_infograp.png",
+      "label": "Vintage · a vertical instagram stories style travel inf",
+      "category": "frames",
+      "width": 941,
+      "height": 418,
+      "sha256": "ebfe869e5d214a60663454e98a37d0f88072d01cb1ef4bba2321714903e03c8b",
+      "source": "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_travel_infograp.png",
+      "original_sha256": "5588f41e704d8612e74b0e0f44b913a33db8ba952549161592e9592c9bed1e5d",
+      "crop": [
+        0,
+        1254,
+        941,
+        1672
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "vintage"
+    },
+    {
+      "id": "v2-art-vintage-a_vertical_poster_like_travel_fact_template_in",
+      "file": "derived-v2/vintage-a_vertical_poster_like_travel_fact_template_in.png",
+      "label": "Vintage · a vertical poster like travel fact template i",
+      "category": "frames",
+      "width": 940,
+      "height": 418,
+      "sha256": "da498ca010142d29d49d661fa052d96dc133219f3b600e8a1812438d84f93600",
+      "source": "originals/v2/08-sabias-que-vintage/a_vertical_poster_like_travel_fact_template_in.png",
+      "original_sha256": "3db7e775b5e8aa9350875f54aff3e16285287f9fab7d3d2110691c4e66dd2926",
+      "crop": [
+        0,
+        1254,
+        940,
+        1672
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "vintage"
+    },
+    {
+      "id": "v2-art-vintage-collage_vintage_de_el_hierro",
+      "file": "derived-v2/vintage-collage_vintage_de_el_hierro.png",
+      "label": "Vintage · collage vintage de el hierro",
+      "category": "frames",
+      "width": 941,
+      "height": 418,
+      "sha256": "ff439137703e22d4f21221b8a6b407f05c90226035c305e27dfa3edbd9d8116c",
+      "source": "originals/v2/08-sabias-que-vintage/collage_vintage_de_el_hierro.png",
+      "original_sha256": "fdce61f768ac64a24168503c6a55202252fa2a413c1d792d8939b5ab401e81d3",
+      "crop": [
+        0,
+        1254,
+        941,
+        1672
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "vintage"
+    },
+    {
+      "id": "v2-art-vintage-la_graciosa_entre_arena_y_mar",
+      "file": "derived-v2/vintage-la_graciosa_entre_arena_y_mar.png",
+      "label": "Vintage · la graciosa entre arena y mar",
+      "category": "frames",
+      "width": 941,
+      "height": 418,
+      "sha256": "d91e40d971686f2b0e75ed053aa015c01d5509326f664f763c964f2132e7f1f3",
+      "source": "originals/v2/08-sabias-que-vintage/la_graciosa_entre_arena_y_mar.png",
+      "original_sha256": "108f46b29cf24e2485695c793fb325788fcf683ecd4960f40cdd34aaf27b1227",
+      "crop": [
+        0,
+        1254,
+        941,
+        1672
+      ],
+      "operation": "crop_only",
+      "collection": "v2-extracted",
+      "style": "vintage"
     }
   ]
 }
