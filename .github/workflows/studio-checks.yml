@@ -87,8 +87,9 @@ jobs:
       - run: node --test content-agent-api/tests/graphics-model.test.mjs
       - run: node content-agent-api/tests/graphics.browser.mjs
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: failure()
         with:
+          retention-days: 1
           name: editor-ui-screenshots
           path: |
             test-results/site-editor/
