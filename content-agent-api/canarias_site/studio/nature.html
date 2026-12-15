@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Naturaleza · Studio CanariasCerca</title>
+    <link rel="stylesheet" href="assets/studio.css">
+    <script type="module" src="assets/nature.js"></script>
+  </head>
+  <body>
+    <header><h1>Naturaleza</h1><a href="/site/">Studio CanariasCerca</a></header>
+    <main class="editor-main">
+      <p id="status" role="status" aria-live="polite"></p>
+      <div class="filters">
+        <label>Wyspa<select id="island"></select></label>
+        <label>Katalog<select id="catalog">
+          <option value="natural-spaces">Espacios naturales</option>
+          <option value="fauna">Fauna</option>
+          <option value="flora">Flora</option>
+        </select></label>
+        <label>Szukaj po nazwie lub synonimie<input id="search" type="search"></label>
+        <label>Pasujące karty<select id="card"></select></label>
+        <button id="reload" type="button">Wczytaj ponownie</button>
+      </div>
+      <section id="record" hidden>
+        <h2 id="title"></h2>
+        <p id="identity"></p>
+        <form id="editor">
+          <div id="copy"></div>
+          <fieldset><legend>Źródła</legend><div id="sources"></div></fieldset>
+          <fieldset><legend>Powiązania z dowodami</legend><div id="links"></div></fieldset>
+          <fieldset>
+            <legend>Zdjęcie i licencja</legend>
+            <p id="image-credit"></p>
+            <label id="media-control">Biblioteka zdjęć<select id="media"></select></label>
+            <div id="rights" hidden>
+              <label>Licencja<select id="license"></select></label>
+              <label>Adres dokumentu lub strony potwierdzającej licencję<input id="proof" type="url"></label>
+            </div>
+          </fieldset>
+          <button id="preview-button" type="button">Pokaż podgląd</button>
+          <button id="save" type="submit" class="primary">Zapisz szkic</button>
+        </form>
+        <div id="publish-tools" hidden>
+          <label><input id="confirm" type="checkbox"> Sprawdziłam źródła, licencję i ograniczenia dostępu</label>
+          <button id="publish" type="button" class="primary">Opublikuj zapisaną wersję</button>
+          <button id="history" type="button">Historia</button>
+          <button id="rebase" type="button">Odśwież podstawę szkicu</button>
+          <div id="versions" hidden>
+            <label>Rewizja<select id="revision"></select></label>
+            <button id="restore" type="button">Przywróć jako szkic</button>
+          </div>
+        </div>
+        <section id="preview" hidden aria-label="Prywatny podgląd"></section>
+      </section>
+    </main>
+  </body>
+</html>

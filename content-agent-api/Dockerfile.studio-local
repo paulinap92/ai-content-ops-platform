@@ -1,0 +1,22 @@
+FROM python:3.13-slim-bookworm
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    UV_LINK_MODE=copy \
+    PATH="/app/.venv/bin:$PATH"
+
+COPY --from=ghcr.io/astral-sh/uv:0.13.4 /uv /bin/uv
+COPY pyproject.toml uv.lock ./
+# Install once in the final filesystem. Avoid a compiler layer, retained
+# download cache, or a second copy of the virtual environment.
+RUN uv sync --frozen --no-dev --no-cache --no-build \
+    && python -c "import fastapi, uvicorn, psycopg, geoalchemy2, langgraph, googleapiclient"
+
+COPY . .
+RUN groupadd --gid 10001 editor && useradd --uid 10001 --gid editor --no-create-home editor \
+    && mkdir -p /app/output /app/photo_inbox \
+    && chown editor:editor /app/output /app/photo_inbox
+
+USER 10001:10001
+EXPOSE 8004

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+  <script src="/studio-runtime.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Studio CanariasCerca</title>
+    <link rel="stylesheet" href="assets/studio.css?v=article-photos-20261106-1" />
+    <link rel="stylesheet" href="assets/graphics.css?v=originals-20261201" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <small>CANARIAS CERCA</small>
+        <h1>Studio CanariasCerca</h1>
+      </div>
+      <div>
+        <a href="https://www.canariascerca.es/" target="_blank" rel="noopener"
+          >Otwórz stronę ↗</a
+        ><button id="logout" hidden>Wyloguj</button>
+      </div>
+    </header>
+    <nav class="studio-navigation universal-nav" aria-label="Studio CanariasCerca"><button type="button" class="studio-nav-button" id="open-visual" data-nav-key="preview">Przegląd strony</button><button type="button" class="studio-nav-button" id="open-lugares" data-nav-key="lugares">Miejsca i mapa</button><button type="button" class="studio-nav-button" id="open-nature" hidden>Naturaleza</button><button type="button" class="studio-nav-button" id="open-events" data-nav-key="events">Wydarzenia</button><button type="button" class="studio-nav-button" id="open-calendar" data-nav-key="calendar">Kalendarz</button><button type="button" class="studio-nav-button" id="open-noticias" data-nav-key="noticias">Noticias</button><button type="button" class="studio-nav-button" id="open-articles" data-nav-key="guide">Guía</button><button type="button" class="studio-nav-button" id="open-media" data-nav-key="photos">Zdjęcia</button><button type="button" class="studio-nav-button" id="open-templates" data-nav-key="templates">Plantillas</button><button type="button" class="studio-nav-button" id="open-database" data-nav-key="database">Baza danych</button><button type="button" class="studio-nav-button" id="open-ai" data-nav-key="editor">Asystent AI</button><button type="button" class="studio-nav-button" id="open-social" data-nav-key="social">Social Media</button><button type="button" class="studio-nav-button" id="open-settings" data-nav-key="settings">Ustawienia</button><button type="button" class="studio-nav-button" id="open-monitor" data-nav-key="monitor">Monitor de datos</button></nav>
+    <p id="status" role="status" aria-live="polite">Łączenie…</p>
+    <main id="workspace" class="editor-shell" hidden>
+      <aside class="site-outline">
+        <p class="outline-kicker">TWOJA STRONA</p>
+        <label>Zakres strony<select id="tree-scope"><option value="global">Cała strona</option></select></label>
+        <p id="manifest-source" class="view-help"></p><nav id="visual-tree" aria-label="Automatyczna mapa witryny"></nav>
+        <button id="open-release" type="button">Opisy: 372 opublikowane / 8 wstrzymanych</button><nav id="site-tree" aria-label="Struktura strony"></nav>
+        <a href="https://www.canariascerca.es/" target="_blank" rel="noopener">Otwórz stronę ↗</a>
+      </aside>
+      <section id="visual-preview" hidden><div class="visual-toolbar"><strong id="visual-url">Podgląd strony</strong><button id="visual-reload" type="button">Odśwież stronę</button><button id="visual-draft" type="button">Pokaż szkic</button><button id="visual-close" type="button">Zwiń podgląd</button></div><p id="visual-status" role="status">Wczytuję mapę witryny…</p><iframe id="visual-frame" title="Wizualny edytor CanariasCerca" referrerpolicy="origin" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></section>
+      <div class="editor-main">
+        <div class="context-heading"><div><p id="context-path" class="outline-kicker"></p><h1 id="context-title">Strona startowa</h1></div><div id="context-visibility"></div></div>
+        <div id="catalog-actions" class="catalog-actions" hidden><label>Wyspa nowego wpisu<select id="create-island"></select></label><button id="catalog-new" type="button" class="primary">+ Dodaj wpis</button></div><p id="context-help" class="view-help"></p>
+        <p id="settings-state" class="view-help"></p>
+          <div class="actions">
+            <button id="save-settings">Zapisz teksty i widoczność</button
+            ><button id="preview-settings">Podgląd zmian</button
+            ><button id="publish-settings" class="primary">
+              Opublikuj zmiany strony</button
+            ><button id="settings-history">Historia zmian strony</button>
+          </div>
+
+      <nav aria-label="Widoki Studia" hidden>
+        <button data-view="settings" class="active">Teksty i sekcje strony</button
+        ><button data-view="content">Artykuły i miejsca</button
+        ><button data-view="media">Biblioteka zdjęć</button>
+      </nav>
+      <details id="context-settings" open><summary>Teksty tej części strony</summary>
+      <section id="settings-view">
+        <div class="card">
+          <h2>Teksty i widoczność</h2>
+          <label hidden>Zakres zmiany<select id="scope"><option value="global">Cała strona</option></select></label>
+
+          <form id="settings-form"></form>
+          <div id="settings-history-list"></div>
+        </div>
+      </section>
+      </details>
+      <section id="inspection-view" hidden></section>
+      <section id="content-view" hidden>
+        <section id="calendar-view" hidden><div class="calendar-toolbar"><button id="calendar-prev" type="button">← Poprzedni miesiąc</button><button id="calendar-today" type="button">Bieżący miesiąc</button><button id="calendar-next" type="button">Następny miesiąc →</button></div><p class="view-help">Własne wydarzenie: Dodaj → Zapisz treść roboczą → Podgląd i zmiany → Opublikuj wydarzenie. Import z zakładki Wydarzenia również trafia najpierw do szkicu.</p><div id="calendar-filters" class="inspection-toolbar"><label>Miejscowość<select id="calendar-town"><option value="">Wszystkie</option></select></label><label>Kategoria<select id="calendar-category"><option value="">Wszystkie</option></select></label><label>Stan<select id="calendar-state"><option value="">Wszystkie</option><option value="published">Opublikowane</option><option value="draft">Szkice</option><option value="hidden">Ukryte</option></select></label><label>Od<input id="calendar-from" type="date"></label><label>Do<input id="calendar-to" type="date"></label><button id="calendar-clear" type="button">Wyczyść filtry</button></div><div id="calendar-available-months"></div><div id="calendar-grid"></div></section>
+        <h2>Treści tej części strony</h2>
+        <div class="toolbar card">
+          <label hidden>Wyspa<select id="island"></select></label
+          ><label
+             hidden>Obszar<select id="kind">
+              <option value="guide">Guide — artykuły</option>
+              <option value="explore">Explore — miejsca i trasy</option>
+              <option value="calendar">Kalendarz</option><option value="live-point">Własne punkty Live</option>
+              <option value="news">Aktualności</option>
+            </select></label
+          ><label id="resource-label" hidden
+            >Sekcja<select id="resource"></select
+            ><input id="month" type="month" hidden /></label
+          ><label
+            >Szukaj<input
+              id="search"
+              type="search"
+              placeholder="Tytuł, nazwa, miejscowość…" /></label
+          ><label id="calendar-month-control" hidden>Miesiąc</label><button id="reload">Odśwież</button><button id="new">+ Dodaj</button>
+        </div>
+        <p id="content-location" class="view-help" aria-live="polite"></p>
+        <div class="columns">
+          <aside class="card">
+            <details id="record-chooser"><summary>Przeglądaj wpisy w tej sekcji</summary><div id="record-list"></div>
+            <div class="pagination">
+              <button id="prev">←</button><span id="page"></span
+              ><button id="next">→</button>
+            </div></details>
+          </aside>
+          <section class="card">
+            <h2 id="editor-title">Wybierz treść</h2>
+            <p id="record-status"></p><p id="record-feedback" role="status" aria-live="polite"></p>
+            <nav id="record-tabs" class="record-tabs" aria-label="Edycja wpisu" hidden></nav><form id="record-form"></form>
+            <label id="publication-review-label" hidden><input id="publication-review" type="checkbox">Sprawdziłam tekst, źródła, kategorię i położenie. Zatwierdzam tę wersję do publikacji.</label><div id="edit-actions" class="actions" hidden>
+              <button id="generate-social-graphic" type="button">Generar gráfica</button><button id="improve-ai" type="button">Popraw artykuł z AI</button><button id="save">Zapisz treść roboczą</button
+              ><button id="preview">Podgląd i zmiany</button
+              ><button id="publish" class="primary">Opublikuj treść</button
+              ><button id="history">Historia wersji treści</button>
+              <button id="rebase">Wczytaj aktualną wersję strony do porównania</button>
+            </div>
+            <div id="history-list"></div><details class="article-preview"><summary>Wersja na stronie</summary><article id="published-record-preview"></article></details>
+          </section>
+        </div>
+      </section>
+
+      <section id="templates-view" class="card" hidden>
+        <button id="tpl-back" type="button">← Wróć</button>
+        <p role="status">Wczytuję bibliotekę oryginalnych grafik…</p>
+      </section>
+      <section id="media-view" class="card" hidden>
+        <h2>Zdjęcia strony</h2><label>Wyspa zdjęcia<select id="media-island"></select></label>
+        <p>
+          Wybierz wyspę poniżej. Użyj pliku JPEG, PNG lub WebP do 20 MB; zmniejszymy go przed wysłaniem
+          albo wklej istniejący adres zdjęcia w edytowanym wpisie.
+        </p>
+        <label
+          >Dodaj zdjęcie<input
+            id="upload"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+        /></label>
+        <label>Opis zdjęcia (alt)<input id="media-alt" maxlength="300" placeholder="Co przedstawia zdjęcie?"></label><label>Autor / podpis<input id="media-credit" maxlength="200" value="Canarias Cerca"></label><p id="media-status"></p>
+        <div id="media-list" class="gallery"></div>
+      </section>
+      </div>
+    </main>
+    <dialog id="preview-dialog">
+      <button id="close-preview">Zamknij</button>
+      <article id="preview-content"></article>
+      <h3>Zmiany względem opublikowanej wersji</h3>
+      <div id="change-list"></div>
+    </dialog>
+    <dialog id="history-dialog"><button id="close-history" type="button">Zamknij historię</button><div id="history-dialog-content"></div></dialog>
+    <script type="module" src="assets/studio.js?v=naturaleza-n8"></script>
+  <script type="module" src="/site/assets/monitor-navigation.js"></script></body>
+</html>

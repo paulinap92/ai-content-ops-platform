@@ -19,3 +19,7 @@ Thumbs.db
 
 google-service-account*.json
 credentials*.json
+
+
+node_modules/
+test-results/
