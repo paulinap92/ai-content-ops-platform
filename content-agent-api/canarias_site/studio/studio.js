@@ -824,6 +824,7 @@ async function navigate(section,resource=null,nextScope=state.scope){
 }
 async function init() {
   state.options = await api("/options");
+  $("open-nature").hidden = !state.options.nature_enabled;
   $("workspace").hidden = false;
   $("logout").hidden = false;
   $("island").replaceChildren(
@@ -1140,6 +1141,7 @@ $("open-templates").onclick=()=>task(()=>openTemplates());
 $("generate-social-graphic").onclick=()=>task(()=>openTemplates(true));
 $("tpl-back").onclick=closeTemplates;
 $('open-visual').onclick=()=>{closeTemplates();activeNav('preview');visual.open();};
+$("open-nature").onclick = () => { if (warnUnsaved()) location.assign("/site/naturaleza"); };
 $('open-lugares').onclick=()=>task(async()=>{visual.close();await navigate('explore','places',state.scope==='global'?'tenerife':state.scope);});
 $('open-release').onclick=()=>task(()=>visual.catalog());
 $('open-database').onclick=()=>task(()=>navigate('database'));

@@ -13,7 +13,7 @@ from sqlalchemy import delete, select, text
 
 from canarias_site.models.design_db import ContentItem, CalendarEvent, CalendarEventMonth, NewsItem
 from canarias_site.models.studio import StudioDocument, StudioRevision
-from canarias_site.services import sql_editor
+from canarias_site.services import sql_editor, studio_nature
 from canarias_site.services.admin_editor import EXPLORE_RESOURCES, _key
 from canarias_site.services.content import VALID_SECTIONS
 from canarias_site.services.dynamic_data.mappers import calendar_event_to_payload, news_item_to_payload
@@ -45,6 +45,8 @@ def validate_identity(identity: dict) -> dict:
         raise ValueError("Unknown island")
     elif kind == "live-point" and resource in {"weather", "air-quality", "coastal"}:
         pass
+    elif kind == "nature" and resource in studio_nature.RESOURCES:
+        pass
     elif kind == "guide" and resource in VALID_SECTIONS:
         pass
     elif kind == "explore" and resource in EXPLORE_RESOURCES:
@@ -64,6 +66,8 @@ def validate_payload(identity: dict, payload: dict) -> dict:
         raise ValueError("Content is too large")
     if identity["kind"] == "settings":
         return normalize_settings(value)
+    if identity["kind"] == "nature":
+        return value
     if not str(value.get("name") or value.get("title") or "").strip():
         raise ValueError("Tytuł jest wymagany.")
     for field in ("url", "source_url", "image_url", "image_source_url", "website"):
@@ -113,6 +117,8 @@ def document_query(identity):
 
 async def canonical_items(session, kind, island, resource, *, lock=False):
     validate_identity({"kind": kind, "island": island, "resource": resource, "record_key": "listing" if kind != "settings" else "site"})
+    if kind == "nature":
+        raise ValueError("Otwórz katalog w edytorze Naturaleza.")
     if kind == "settings":
         row = await session.scalar(select(StudioDocument).where(StudioDocument.kind == "settings"))
         return [("site", row.published if row and row.published is not None else empty_settings())]
@@ -146,6 +152,10 @@ async def canonical_items(session, kind, island, resource, *, lock=False):
 
 
 async def canonical_value(session, identity, *, lock=False):
+    if identity["kind"] == "nature":
+        release = await studio_nature.options(identity)
+        row = await session.scalar(document_query(identity))
+        return studio_nature.canonical(release, row.published if row else None)
     values = await canonical_items(session, **{k: identity[k] for k in ("kind", "island", "resource")}, lock=lock)
     return next((payload for key, payload in values if key == identity["record_key"]), None)
 
@@ -182,11 +192,14 @@ async def save_draft(session, identity, payload, expected_version, base_fingerpr
     row = await session.scalar(document_query(identity).with_for_update())
     if row and row.version != expected_version or not row and expected_version != 0:
         raise HTTPException(409, "Treść zmieniła się w innym oknie. Wczytaj nowszą wersję.")
+    is_nature = identity["kind"] == "nature"
+    if is_nature:
+        payload = (await studio_nature.preview(session, identity, payload))["payload"]
     if not row:
         current = json_value(await canonical_value(session, identity))
         if fingerprint(current) != base_fingerprint:
             raise HTTPException(409, "Dane źródłowe zmieniły się. Odśwież wpis przed zapisem.")
-        row = StudioDocument(id=uuid4(), **identity, published=current, draft={}, base_fingerprint=base_fingerprint, version=0, status="draft", updated_at=datetime.now(timezone.utc))
+        row = StudioDocument(id=uuid4(), **identity, published=None if is_nature else current, draft={}, base_fingerprint=base_fingerprint, version=0, status="draft", updated_at=datetime.now(timezone.utc))
         session.add(row)
         await session.flush()
         if current is not None:
@@ -216,11 +229,21 @@ async def publish(session, document_id, expected_version, review_confirmed=False
     if fingerprint(current) != row.base_fingerprint:
         raise HTTPException(409, "Wpis na stronie zmienił się od rozpoczęcia edycji. Wczytaj i porównaj aktualną treść.")
     payload = validate_payload(identity, row.draft)
-    from canarias_site.services.visual_studio import prepare_publication
-    payload = await prepare_publication(session, identity, current, payload, row.version, review_confirmed)
-    public = public_payload(payload)
+    if identity["kind"] == "nature":
+        if not review_confirmed:
+            raise HTTPException(422, "Potwierdź sprawdzenie źródeł, licencji i relacji.")
+        candidate = await studio_nature.preview(session, identity, payload)
+        if not candidate["publication_enabled"]:
+            raise HTTPException(503, "Odczyt publikacji Naturaleza jest wyłączony.")
+        payload = candidate["payload"]
+        public = payload
+        row.draft = payload
+    else:
+        from canarias_site.services.visual_studio import prepare_publication
+        payload = await prepare_publication(session, identity, current, payload, row.version, review_confirmed)
+        public = public_payload(payload)
     kind, island, resource = (identity[k] for k in ("kind", "island", "resource"))
-    if kind == "settings":
+    if kind in {"settings", "nature"}:
         row.published = public
     elif kind == "live-point":
         await session.execute(text("SELECT pg_advisory_xact_lock(hashtextextended('studio-live-points-quota',0))"))
@@ -276,7 +299,8 @@ async def publish(session, document_id, expected_version, review_confirmed=False
         else:
             await sql_editor.update_news(session, row.record_key, public, allow_editorial_fields=True)
     await session.flush()
-    row.published = json_value(await canonical_value(session, identity_of(row)))
+    if kind != "nature":
+        row.published = json_value(await canonical_value(session, identity_of(row)))
     row.base_fingerprint = fingerprint(row.published)
     row.status = "hidden" if public.get("hidden") else "published"
     row.version += 1
@@ -296,7 +320,10 @@ async def restore(session, document_id, version, expected_version):
     revision = await session.scalar(select(StudioRevision).where(StudioRevision.document_id == row.id, StudioRevision.version == version))
     if not revision:
         raise HTTPException(404, "Nie znaleziono wersji.")
-    row.draft = revision.payload
+    if row.kind == "nature":
+        row.draft = (await studio_nature.preview(session, identity_of(row), revision.payload))["payload"]
+    else:
+        row.draft = revision.payload
     row.base_fingerprint = fingerprint(await canonical_value(session, identity_of(row), lock=True))
     row.version += 1
     row.status = "draft"
@@ -309,7 +336,13 @@ async def restore(session, document_id, version, expected_version):
 async def rebase(session, document_id, expected_version):
     row = await _locked_document(session, document_id, expected_version)
     current = json_value(await canonical_value(session, identity_of(row), lock=True))
-    row.published = current
+    if row.kind == "nature":
+        release = await studio_nature.options(identity_of(row))
+        # A changed release requires a fresh review of copy, media and scope.
+        if row.draft.get("basis") != release["payload"]["basis"]:
+            row.draft = current
+    else:
+        row.published = current
     row.base_fingerprint = fingerprint(current)
     row.version += 1
     row.status = "draft"

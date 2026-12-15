@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from canarias_site.models.studio import StudioDocument
-from canarias_site.services import studio as service, studio_media
+from canarias_site.services import studio as service, studio_media, studio_nature
 from canarias_site.services.site_settings import SECTIONS, FEATURES, COPY_DEFAULTS, published_settings
 from canarias_site.services.studio_auth import studio_session
 from canarias_site.utils.islands import VALID_ISLANDS
@@ -64,7 +64,7 @@ async def studio_page():
 
 @router.get("/site/assets/{name}", include_in_schema=False)
 async def studio_asset(name: str):
-    if name not in {"data-monitor.js", "data-monitor.css", "monitor-navigation.js", "studio.js", "studio.css", "lugares.js", "recordPhotos.js", "visualStudio.js", "editorialText.js", "inspector.js", "charts.js", "socialTemplates.js", "originalGraphics.js", "graphicsModel.js", "graphics.css", "social-logo.png", "social-ai-decor.jpg"}:
+    if name not in {"data-monitor.js", "data-monitor.css", "monitor-navigation.js", "studio.js", "studio.css", "nature.js", "lugares.js", "recordPhotos.js", "visualStudio.js", "editorialText.js", "inspector.js", "charts.js", "socialTemplates.js", "originalGraphics.js", "graphicsModel.js", "graphics.css", "social-logo.png", "social-ai-decor.jpg"}:
         raise HTTPException(404)
     return FileResponse(ASSETS / name, headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
@@ -76,7 +76,50 @@ async def studio_asset(name: str):
 @router.get("/site/api/options", include_in_schema=False)
 async def options(session: Session, response: Response):
     response.headers["Cache-Control"] = "no-store"
-    return {"islands": list(VALID_ISLANDS), "sections": SECTIONS, "features": FEATURES, "copy_defaults": COPY_DEFAULTS, "media_upload_enabled": studio_media.enabled()}
+    return {"islands": list(VALID_ISLANDS), "sections": SECTIONS, "features": FEATURES, "copy_defaults": COPY_DEFAULTS, "media_upload_enabled": studio_media.enabled(), "nature_enabled": studio_nature.enabled()}
+
+
+def nature_identity(island, resource, key="listing"):
+    try:
+        return service.validate_identity(
+            dict(kind="nature", island=island, resource=resource, record_key=key)
+        )
+    except ValueError as exc:
+        translate_error(exc)
+
+
+@router.get("/site/naturaleza", include_in_schema=False)
+async def nature_page():
+    if not studio_nature.enabled():
+        raise HTTPException(404)
+    return FileResponse(
+        ASSETS / "nature.html",
+        headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
+    )
+
+
+@router.get("/site/api/naturaleza/{island}/{resource}", include_in_schema=False)
+async def nature_catalog(island: str, resource: str, session: Session):
+    nature_identity(island, resource)
+    return await studio_nature.catalog(island, resource)
+
+
+@router.get("/site/api/naturaleza/{island}/{resource}/{key}", include_in_schema=False)
+async def nature_record(island: str, resource: str, key: str, session: Session):
+    identity = nature_identity(island, resource, key)
+    release = await studio_nature.options(identity)
+    row = await session.scalar(service.document_query(identity))
+    current = studio_nature.canonical(release, row.published if row else None)
+    record = service.document_view(row) if row else {
+        "id": None, "version": 0, "identity": identity, "status": "published",
+        "draft": current, "base_fingerprint": service.fingerprint(current),
+    }
+    return {"record": record, "release": release, "current": current}
+
+
+@router.post("/site/api/naturaleza/{island}/{resource}/{key}/preview", include_in_schema=False)
+async def nature_preview(island: str, resource: str, key: str, payload: dict, session: Session):
+    return await studio_nature.preview(session, nature_identity(island, resource, key), payload)
 
 
 @router.get("/site/api/records", include_in_schema=False)
