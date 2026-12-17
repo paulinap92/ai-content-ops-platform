@@ -1,0 +1,307 @@
+[
+  {
+    "file": "README.md",
+    "bytes": 1671,
+    "sha256": "935c32313dc8a3264f17fe31ced37a9c78062ec3d6f8a7d04c84674e944eb5a7"
+  },
+  {
+    "file": "all-templates.jpg",
+    "bytes": 570569,
+    "sha256": "e5a6b25a91ab7036bc19595cdff742efd100f35748d0305055abbac257cd4e01"
+  },
+  {
+    "file": "baseline-assets.json",
+    "bytes": 20217,
+    "sha256": "c6157a636b1eaa253118c9cbe4332f32b47eb2dd474a913a499f45b766d21019"
+  },
+  {
+    "file": "browser-gallery.json",
+    "bytes": 121,
+    "sha256": "a6d4412a8aa47fa857cbf6b45cacd02b7ce6f598a26c1d802efc474bbef9c958"
+  },
+  {
+    "file": "browser-legacy.json",
+    "bytes": 253,
+    "sha256": "16423460bd46bb5fe6fa05af7e9c6428ec617ccc3c28de8bf433669e9bd43c0f"
+  },
+  {
+    "file": "browser-v2.json",
+    "bytes": 873,
+    "sha256": "0d5e99f91a519fb89c46387e275a4f8c5931de8e345039fd2c829b6c6d37769a"
+  },
+  {
+    "file": "browser-visual.json",
+    "bytes": 103,
+    "sha256": "b61c85cdd390aece20c064b3f7e83fa1ef4354e6e8f09660976b74285047e962"
+  },
+  {
+    "file": "extracted-crops.json",
+    "bytes": 21798,
+    "sha256": "923b3d29dc57d8dab50773cf660b5b8559c62e8b84b89db00f063c60637e9f74"
+  },
+  {
+    "file": "import-applied.json",
+    "bytes": 176,
+    "sha256": "b299776a77c5bd18479dee9edbbb2f9a3e580388d7679b942afbf1c07c60e6b2"
+  },
+  {
+    "file": "import-dry-run.json",
+    "bytes": 176,
+    "sha256": "b299776a77c5bd18479dee9edbbb2f9a3e580388d7679b942afbf1c07c60e6b2"
+  },
+  {
+    "file": "import-idempotent.json",
+    "bytes": 168,
+    "sha256": "c8b73e33f63aa96cf3690658cbcb43524a1b4ac9625c6c8e58a92a71cc43e434"
+  },
+  {
+    "file": "other-studio-browsers.json",
+    "bytes": 792,
+    "sha256": "49cec078439133ec13abc31a63d6fb84e251f54c161d84780d62c24aacca3c0f"
+  },
+  {
+    "file": "previews/editor-desktop.png",
+    "bytes": 468667,
+    "sha256": "2c06d554c8e5e5790d50228f16f306cb58befaacf11851bb578720baef1877cf"
+  },
+  {
+    "file": "previews/editor-mobile.png",
+    "bytes": 229634,
+    "sha256": "115215b544b4c3fed1fc75246f1395ada450de8c71255d6eb7cefaab28e25e57"
+  },
+  {
+    "file": "previews/preview-event-island.png",
+    "bytes": 955979,
+    "sha256": "7d4b92f32244ddcff899e5a8997d667b34477b75332533bf92ab0514d2237831"
+  },
+  {
+    "file": "previews/preview-gastronomy.png",
+    "bytes": 963051,
+    "sha256": "172640314f2a43345476a1132afd8bf665bfe48a577b9894d33238d37be18475"
+  },
+  {
+    "file": "previews/preview-mobile.png",
+    "bytes": 1438604,
+    "sha256": "3fd036b87fbb1a0fc9df78a86d69baf9339517fa1a39bf71e1a1252e0d5c4de6"
+  },
+  {
+    "file": "previews/preview-month-editorial.png",
+    "bytes": 1297774,
+    "sha256": "81f9d4e7635c24898d2709150fd335d8fe466c972b75c5318417e494135b5633"
+  },
+  {
+    "file": "previews/preview-news-editorial.png",
+    "bytes": 1537560,
+    "sha256": "1df786696c7ca1452261cf9a472ae53149408d65cb376f2440b9c3f2fe6b10d6"
+  },
+  {
+    "file": "previews/preview-observatorio-chart-recorded.png",
+    "bytes": 128606,
+    "sha256": "f73b51a8a05532e422e4d70c41e9dc89db30a95e00be3e183bbbfde00c66c1e2"
+  },
+  {
+    "file": "previews/preview-universal-vintage.png",
+    "bytes": 1198123,
+    "sha256": "f05e8dd1255e500681a8f03fd3e89808e42cc3dde6071923ce45f4342f6a8e53"
+  },
+  {
+    "file": "previews/preview-universal-watercolor.png",
+    "bytes": 1438604,
+    "sha256": "3fd036b87fbb1a0fc9df78a86d69baf9339517fa1a39bf71e1a1252e0d5c4de6"
+  },
+  {
+    "file": "previews/preview-watercolor-fb.png",
+    "bytes": 597536,
+    "sha256": "7ac4807e5d7d64fd63e4f731f320aa3586e43bbc419a8663faef4e0f9ddf4738"
+  },
+  {
+    "file": "previews/preview-watercolor-ig.png",
+    "bytes": 1438604,
+    "sha256": "3fd036b87fbb1a0fc9df78a86d69baf9339517fa1a39bf71e1a1252e0d5c4de6"
+  },
+  {
+    "file": "previews/preview-watercolor-story.png",
+    "bytes": 1886048,
+    "sha256": "3a28dc61abaf27a80081edf485313dff27ec1266e76ddeb9e7a7a424cc96bd82"
+  },
+  {
+    "file": "previews/preview-watercolor-wa.png",
+    "bytes": 1162146,
+    "sha256": "2024be32fb84c6c3f04a2068209d7c0364311eff76e625e218e9fd77604b8ba3"
+  },
+  {
+    "file": "previews/preview-weather-card-recorded.png",
+    "bytes": 450622,
+    "sha256": "934054b6f8e165056da14f11d2ef33647fbce8ffa2908b706911fbd69feaefbc"
+  },
+  {
+    "file": "python-integrity-final.txt",
+    "bytes": 99,
+    "sha256": "6f6f0d9aa803e9993168bf5efbe86a9020d10328b610333d0daed3a2b6407647"
+  },
+  {
+    "file": "python-regression.txt",
+    "bytes": 191,
+    "sha256": "e5a13ce9d63ac9be9d3f1d10d9faed8f0ba1b6b381942a34c1f152eadeb31732"
+  },
+  {
+    "file": "templates/agenda-week.png",
+    "bytes": 254205,
+    "sha256": "71a4d9847ff8f5d7dcba7925bdbf266a3b6539b9257886187497f10e74b67ca6"
+  },
+  {
+    "file": "templates/calima-card.png",
+    "bytes": 224467,
+    "sha256": "1fe451e39267bc16ca4e4a9bbd922bf417ee324dc3bf7a521600ece238f64949"
+  },
+  {
+    "file": "templates/discover-island.png",
+    "bytes": 716380,
+    "sha256": "4c0b4ab46078ec1f6d1f7989d12f05d46cc1ba889948e03a59538a00db575da8"
+  },
+  {
+    "file": "templates/event-island.png",
+    "bytes": 751636,
+    "sha256": "160f554496b6b600d25157877ca72833e286dd345f750b6eabe1e4ec85a3b54f"
+  },
+  {
+    "file": "templates/event-minimal.png",
+    "bytes": 169283,
+    "sha256": "0ea531ecb79e9273a4412399eff98ce38dc5c0fa3dea1ac7af08571e9f7aa5b8"
+  },
+  {
+    "file": "templates/fact-flat.png",
+    "bytes": 162680,
+    "sha256": "ad2f61894c080bfb127a7bf8ea2db71455240e7fe794eb497690e2ce80223666"
+  },
+  {
+    "file": "templates/fact-vintage.png",
+    "bytes": 675017,
+    "sha256": "aae06829adafc19e97a37e678e15b60d85e156a66ffa5759ea3fb012dee46ae2"
+  },
+  {
+    "file": "templates/gastronomy.png",
+    "bytes": 683850,
+    "sha256": "159add4071753dd1beb464be821acd3f4a9a6777bbe1b3eccdd85b9049b0edd2"
+  },
+  {
+    "file": "templates/island-symbol.png",
+    "bytes": 354665,
+    "sha256": "6d646225c27f6e3975ef186219a662251efae29567f7842e33424ec2c8cec7df"
+  },
+  {
+    "file": "templates/map-color.png",
+    "bytes": 1022098,
+    "sha256": "ba5be314835cf520ae962819fe23248df97a90af0bbe554391e1edb9612273e8"
+  },
+  {
+    "file": "templates/map-flat.png",
+    "bytes": 831167,
+    "sha256": "72e0fc307fdf253f7873248ec8558f5b9eed486a9ce4e0001e3f45e14f2de470"
+  },
+  {
+    "file": "templates/marine-card.png",
+    "bytes": 773258,
+    "sha256": "14f24b518eaeee49f67ce5e97823dedcb1c16776cfbb56b03b87e8d5b0ac9917"
+  },
+  {
+    "file": "templates/month-editorial.png",
+    "bytes": 1131587,
+    "sha256": "aa55b8210ffdb90f10ce1833d92014aece9a000c005a96dff3022003a9b99018"
+  },
+  {
+    "file": "templates/news-editorial.png",
+    "bytes": 1225492,
+    "sha256": "c4cf0987166332dcf59f9663f3828def48f54d213f1119aa36f7fe62485a122d"
+  },
+  {
+    "file": "templates/news-photo.png",
+    "bytes": 1485092,
+    "sha256": "4ebd8e2232372fd5d2c6d632ce0847d254134959fdb8038b991868676a825a00"
+  },
+  {
+    "file": "templates/observatorio-chart.png",
+    "bytes": 90239,
+    "sha256": "75a950e0db9ccbfe33ea63730fd7691c2806c001ebce9495aa51126f99da9e0e"
+  },
+  {
+    "file": "templates/observatorio-number.png",
+    "bytes": 167350,
+    "sha256": "f694af30f30c6abd4dfd9b7a705889222aabb02fcd984e3db648fe9b4d7349e1"
+  },
+  {
+    "file": "templates/seasonal-festival.png",
+    "bytes": 1558264,
+    "sha256": "205bea5aaa54eb9272a37ce577240acada9ac239cc25d234449714e0e5d877ee"
+  },
+  {
+    "file": "templates/seismic-card.png",
+    "bytes": 847470,
+    "sha256": "3447359bd4483280bafca88f4cf01e35ffa9ba45705ee89c07a55572bd5f5146"
+  },
+  {
+    "file": "templates/tourism-guide.png",
+    "bytes": 1011664,
+    "sha256": "053837dc606527e97e5791cdcf830af6525009043890a1e258d9cfccb95ce0a6"
+  },
+  {
+    "file": "templates/universal-ai-generic.png",
+    "bytes": 975581,
+    "sha256": "93fd8e7d223f21921f53b98abdd77897ccc41de83fc0df17b02e01b620691c4b"
+  },
+  {
+    "file": "templates/universal-data.png",
+    "bytes": 81657,
+    "sha256": "143049f742a03a51e036ccfc80040e305144afb003737501d5831ccf440634aa"
+  },
+  {
+    "file": "templates/universal-flat.png",
+    "bytes": 736934,
+    "sha256": "419974f45ee49aae6a10b52bd037f480297013fe05102918dd6f7bde93015ace"
+  },
+  {
+    "file": "templates/universal-minimal.png",
+    "bytes": 530108,
+    "sha256": "bac7e203b7feefcce2e090c0e13757e265b7dc233f3006d4233786d53dad7ccf"
+  },
+  {
+    "file": "templates/universal-photo.png",
+    "bytes": 1484436,
+    "sha256": "7332137536ba0c16e6845afb7ae10aec56ea955dc104bce078f75d586d2b4d0f"
+  },
+  {
+    "file": "templates/universal-vintage.png",
+    "bytes": 1019687,
+    "sha256": "ebff67e3b8d3e0f23815f6f2de62d0b0e0322e2595bd552ff46dad3acd814cac"
+  },
+  {
+    "file": "templates/universal-watercolor.png",
+    "bytes": 1152206,
+    "sha256": "d75bd4660f6b0e9c24589983ec15d88faf19866e33c7a6b9f967f174ab5000df"
+  },
+  {
+    "file": "templates/weather-card.png",
+    "bytes": 350087,
+    "sha256": "fb9cd6b1bcd27bcdc597c5390897a8b06ea6ae6c381f4dc0929434eb32b5e6f9"
+  },
+  {
+    "file": "templates/weather-landscape.png",
+    "bytes": 427499,
+    "sha256": "bb4d0f0bf1e254dbb596de130e09fb892a64178cae0a9e99bed0e466fc3e97dc"
+  },
+  {
+    "file": "templates/weekend-plans.png",
+    "bytes": 468173,
+    "sha256": "5002d502e52f87f6e274a526fcbc7fcd277bf7ffb4a0729f94011000d69d81a8"
+  },
+  {
+    "file": "templates.json",
+    "bytes": 7211,
+    "sha256": "227fa3f310566e233c2c4f0d12b2c09269b4fc52904e66dd5abc345e6bb89782"
+  },
+  {
+    "file": "visual-review.jpg",
+    "bytes": 330389,
+    "sha256": "d93ad24bd67eafd3a3739f8d9a3f6620c6e29666248c86b4a0282acf5d3bc37a"
+  }
+]

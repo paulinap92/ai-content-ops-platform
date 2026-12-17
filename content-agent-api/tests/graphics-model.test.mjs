@@ -22,3 +22,6 @@ test('numeric exports require real value/date/source; editorial text stays indep
  layers.find(l=>l.id==='value').text='0';layers.find(l=>l.id==='date').text='2026-11-26';layers.find(l=>l.id==='source').text='AEMET';assert.equal(exportReady(layers,'weather'),'');
  assert.equal(exportReady(makeLayers({title:'Noticias'}),'news'),'');assert.equal(contentLayers({draft:{name:'<b>Lugar</b>',summary:'Resumen'}}).title,'Lugar');
 });
+test('visual weather cards and model range retain the same point, source values and missing-data semantics',()=>{
+ const row=captured.weather.data.items[0],c=productChoices(captured.weather,'weather').find(c=>c.field==='temperature');assert.equal(c.value2,String(row.humidity));assert.equal(c.unit2,'%');assert.equal(c.value3,String(row.wind_speed));assert.equal(c.unit3,'km/h');assert.deepEqual(c.chart.map(x=>x.value),[row.temperature,row.forecast_context.temperature_min,row.forecast_context.temperature_max]);const x=productChoices({data:{items:[{temperature:1,humidity:null,wind_speed:'3',forecast_context:{temperature_min:null,temperature_max:false}}]}},'weather')[0];assert.equal(x.value2,undefined);assert.deepEqual(x.chart,[{label:'Actual',value:1}]);
+});

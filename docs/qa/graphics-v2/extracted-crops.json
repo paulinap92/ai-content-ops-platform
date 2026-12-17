@@ -1,0 +1,702 @@
+[
+  {
+    "id": "v2-art-mojos",
+    "file": "derived-v2/mojos.png",
+    "label": "Mojos",
+    "category": "gastronomy",
+    "width": 560,
+    "height": 325,
+    "sha256": "489546094b8787a831fe34fc64b15db386b0ecfa567a5f736afaa0530538b50d",
+    "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+    "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+    "crop": [
+      0,
+      0,
+      560,
+      325
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-gofio",
+    "file": "derived-v2/gofio.png",
+    "label": "Gofio",
+    "category": "gastronomy",
+    "width": 485,
+    "height": 320,
+    "sha256": "d4e7b64aeeb07d38402f3cf9bf9d2c369305342812e979bb5e2dab533cf6bc03",
+    "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+    "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+    "crop": [
+      565,
+      0,
+      1050,
+      320
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-queso",
+    "file": "derived-v2/queso.png",
+    "label": "Queso",
+    "category": "gastronomy",
+    "width": 481,
+    "height": 345,
+    "sha256": "33147f8d80797f7f93fa281f2849fbd6cad1d4cb41178b832f1c4fc6e77337d8",
+    "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+    "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+    "crop": [
+      1055,
+      0,
+      1536,
+      345
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-platano",
+    "file": "derived-v2/platano.png",
+    "label": "Plátano",
+    "category": "gastronomy",
+    "width": 545,
+    "height": 325,
+    "sha256": "544c01f1b6232f6427f8f73c78a58ac291323381745fda2db5581ded8aa3cc8d",
+    "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+    "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+    "crop": [
+      0,
+      340,
+      545,
+      665
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-barraquito",
+    "file": "derived-v2/barraquito.png",
+    "label": "Barraquito",
+    "category": "gastronomy",
+    "width": 460,
+    "height": 340,
+    "sha256": "6700acbc6c4dddc36a36b057421db45b1bc0f91d51e84947c4d0c9bc4bef776a",
+    "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+    "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+    "crop": [
+      555,
+      325,
+      1015,
+      665
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-bienmesabe",
+    "file": "derived-v2/bienmesabe.png",
+    "label": "Bienmesabe",
+    "category": "gastronomy",
+    "width": 516,
+    "height": 315,
+    "sha256": "596319e622a083066bf8f3cf93243477fe2942f6a9bf6b551fbf1eadb1604c7b",
+    "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+    "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+    "crop": [
+      1020,
+      350,
+      1536,
+      665
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-ropa-vieja",
+    "file": "derived-v2/ropa-vieja.png",
+    "label": "Ropa vieja",
+    "category": "gastronomy",
+    "width": 560,
+    "height": 344,
+    "sha256": "96618b6ab46b7ca41016ae59bcc51f5a3a6bdaa8d3273c053a58cfd5a4ca1251",
+    "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+    "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+    "crop": [
+      0,
+      680,
+      560,
+      1024
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-almogrote",
+    "file": "derived-v2/almogrote.png",
+    "label": "Almogrote",
+    "category": "gastronomy",
+    "width": 520,
+    "height": 349,
+    "sha256": "31885732e4f829dbd76890c6344b85277d9f6ac61b21853682f11d871dc29a5f",
+    "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+    "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+    "crop": [
+      570,
+      675,
+      1090,
+      1024
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-miel-palma",
+    "file": "derived-v2/miel-palma.png",
+    "label": "Miel de palma",
+    "category": "gastronomy",
+    "width": 441,
+    "height": 339,
+    "sha256": "06f76068a1a6b610628c3d481c159d00ee44b6fd8f5c980105d49ddfaa08ba29",
+    "source": "originals/v2/12-gastronomia/a_bright_clean_vector_flat_illustration_collage.png",
+    "original_sha256": "7f4160b82081b61b6a164a7cb7190d56f6198dca905b4d6e03e4bf8c3252f474",
+    "crop": [
+      1095,
+      685,
+      1536,
+      1024
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-playa-dorada",
+    "file": "derived-v2/playa-dorada.png",
+    "label": "Playa dorada",
+    "category": "tourism",
+    "width": 768,
+    "height": 510,
+    "sha256": "d071580bca32be1caf49d965c1282912e06889efd7d836e64700d11101db635f",
+    "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+    "original_sha256": "133ef7e497555318c425b03e58ccdb65a37ff666ec35074324ff50a1feeb0328",
+    "crop": [
+      0,
+      0,
+      768,
+      510
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-playa-volcanica",
+    "file": "derived-v2/playa-volcanica.png",
+    "label": "Playa volcánica",
+    "category": "tourism",
+    "width": 768,
+    "height": 510,
+    "sha256": "365ce8c3577feb4fc5fe2045e0dbb2f465c2c635aca5af640250a73f4d268d21",
+    "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+    "original_sha256": "133ef7e497555318c425b03e58ccdb65a37ff666ec35074324ff50a1feeb0328",
+    "crop": [
+      768,
+      0,
+      1536,
+      510
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-piscina-natural",
+    "file": "derived-v2/piscina-natural.png",
+    "label": "Piscina natural",
+    "category": "tourism",
+    "width": 512,
+    "height": 514,
+    "sha256": "7307366fbd3f711688300459f1affb9a7f81af374e32009c9c647633a8af0d8d",
+    "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+    "original_sha256": "133ef7e497555318c425b03e58ccdb65a37ff666ec35074324ff50a1feeb0328",
+    "crop": [
+      0,
+      510,
+      512,
+      1024
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-cala",
+    "file": "derived-v2/cala.png",
+    "label": "Cala",
+    "category": "tourism",
+    "width": 512,
+    "height": 514,
+    "sha256": "95f1b295d93616edc877232a70bf3e1236a6d84125e8551a4ef0a04d06b5eae3",
+    "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+    "original_sha256": "133ef7e497555318c425b03e58ccdb65a37ff666ec35074324ff50a1feeb0328",
+    "crop": [
+      512,
+      510,
+      1024,
+      1024
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-oleaje",
+    "file": "derived-v2/oleaje.png",
+    "label": "Oleaje",
+    "category": "tourism",
+    "width": 512,
+    "height": 514,
+    "sha256": "bfb657cb978f2b95149095e4ddcf11d9e32c54722c8ded0380d8d61f5fdff952",
+    "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_bright_colorful_illustration_collage_of_five_se.png",
+    "original_sha256": "133ef7e497555318c425b03e58ccdb65a37ff666ec35074324ff50a1feeb0328",
+    "crop": [
+      1024,
+      510,
+      1536,
+      1024
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-descanso-playa",
+    "file": "derived-v2/descanso-playa.png",
+    "label": "Descanso en la playa",
+    "category": "tourism",
+    "width": 768,
+    "height": 512,
+    "sha256": "cea046e4fd3b1daaa70197fe1e41fa3f99ddde0237583fa8450a54c6c94f0dbe",
+    "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_vector_illustration_style_set_of.png",
+    "original_sha256": "b1791df80780f6a8f003e6187a2d90e328391658e4a6bcf969583e8e1fe843bc",
+    "crop": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-costa-teide",
+    "file": "derived-v2/costa-teide.png",
+    "label": "Costa y Teide",
+    "category": "tourism",
+    "width": 768,
+    "height": 512,
+    "sha256": "4098556cb915e8e026a5a285b428b7b6ce787e47bbd89f869f294d6af686a693",
+    "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_vector_illustration_style_set_of.png",
+    "original_sha256": "b1791df80780f6a8f003e6187a2d90e328391658e4a6bcf969583e8e1fe843bc",
+    "crop": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-mirador",
+    "file": "derived-v2/mirador.png",
+    "label": "Mirador",
+    "category": "tourism",
+    "width": 768,
+    "height": 512,
+    "sha256": "44549c471e173df38e4278f29aa25690c1eb8803cded70434a7d1571041bb0ca",
+    "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_vector_illustration_style_set_of.png",
+    "original_sha256": "b1791df80780f6a8f003e6187a2d90e328391658e4a6bcf969583e8e1fe843bc",
+    "crop": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-senderismo",
+    "file": "derived-v2/senderismo.png",
+    "label": "Senderismo",
+    "category": "tourism",
+    "width": 768,
+    "height": 512,
+    "sha256": "26957c01b38c00308407ef78b014e556a34b193db50fb85e48aa631838f353c2",
+    "source": "originals/v2/13-playas-piscinas-rutas-miradores/a_clean_colorful_vector_illustration_style_set_of.png",
+    "original_sha256": "b1791df80780f6a8f003e6187a2d90e328391658e4a6bcf969583e8e1fe843bc",
+    "crop": [
+      768,
+      512,
+      1536,
+      1024
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-papas-mojo",
+    "file": "derived-v2/papas-mojo.png",
+    "label": "Papas con mojo",
+    "category": "gastronomy",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "0778e215db3d185cf513d592fb8baf0008a76a6401dc314daaf0b0764e5cc135",
+    "source": "originals/v2/12-gastronomia/a_colorful_detailed_editorial_vector_style_illust.png",
+    "original_sha256": "0ec6c9a067f652482634cecaa4d2824d81b340bd730e37d178c7e9154deebd9d",
+    "crop": [
+      0,
+      0,
+      1536,
+      1024
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-navidad-escena",
+    "file": "derived-v2/navidad-escena.png",
+    "label": "Navidad · escena",
+    "category": "seasonal",
+    "width": 1254,
+    "height": 694,
+    "sha256": "c4c3cf3bc855a494b2be8f5fdad5f15a762f8418c2a0926930eb7b88d206a05e",
+    "source": "originals/v2/14-fiestas-carnaval-navidad/a_detailed_cinematic_warmly_lit_christmas_themed.png",
+    "original_sha256": "ac2e0ec68b9696ec4960042821a3d07d2f62bb3371638ed19b02c44147b25a09",
+    "crop": [
+      0,
+      560,
+      1254,
+      1254
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "photo"
+  },
+  {
+    "id": "v2-art-romeria",
+    "file": "derived-v2/romeria.png",
+    "label": "Romería",
+    "category": "seasonal",
+    "width": 1254,
+    "height": 864,
+    "sha256": "e90fc6e2f5fe88e775a159b33c03f422dc8c993805c0c64377c4d7687240edc7",
+    "source": "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_detailed_vector_illustration_scene_fla.png",
+    "original_sha256": "db96447a75a138ab126b54fb0e50e522c4dbb0b00bd2b8c0d68407d1f3e7f536",
+    "crop": [
+      0,
+      390,
+      1254,
+      1254
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-fiesta-musica",
+    "file": "derived-v2/fiesta-musica.png",
+    "label": "Música tradicional",
+    "category": "seasonal",
+    "width": 1254,
+    "height": 784,
+    "sha256": "ae50513a8b69a7d3a7684fb074f5eeffe886e67937991a6d4a2f7732b67073a3",
+    "source": "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_high_detail_colorful_square_social_med.png",
+    "original_sha256": "5d6e040b03db7e78c97654d185ddfa0cd1219c4caff344b5df28569c018beefc",
+    "crop": [
+      0,
+      470,
+      1254,
+      1254
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "photo"
+  },
+  {
+    "id": "v2-art-carnaval-mascara",
+    "file": "derived-v2/carnaval-mascara.png",
+    "label": "Carnaval · máscara",
+    "category": "seasonal",
+    "width": 1254,
+    "height": 1254,
+    "sha256": "01200133ac0583f6b5d2c07f78c72b2818c576e322a903f011175060b9b4e375",
+    "source": "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_high_saturation_vector_illustration_ill.png",
+    "original_sha256": "f0faf8604c978613c2cd8ef6f1fae6c78b272058eb26e8e448449821fc46baa7",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "flat"
+  },
+  {
+    "id": "v2-art-acuarela-costa",
+    "file": "derived-v2/acuarela-costa.png",
+    "label": "Costa en acuarela",
+    "category": "frames",
+    "width": 1254,
+    "height": 539,
+    "sha256": "821758d160f4fe0265ce59e4ef41dbbcd174b28600df4d7ffaca0033b58de90e",
+    "source": "originals/v2/16-universales/a_vibrant_watercolor_watercolor_style_social_media.png",
+    "original_sha256": "76b4bee3ca3aae115a02d5bd5958cef5e32ea7752382daf48a9b4ebdfb237030",
+    "crop": [
+      0,
+      715,
+      1254,
+      1254
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "watercolor"
+  },
+  {
+    "id": "v2-art-acuarela-flores",
+    "file": "derived-v2/acuarela-flores.png",
+    "label": "Flores en acuarela",
+    "category": "decorations",
+    "width": 290,
+    "height": 300,
+    "sha256": "94529bdc2d2f34e4f7d4fa29836dece2bf59fc7d62bc266b5be87379c0a7b2da",
+    "source": "originals/v2/16-universales/a_vibrant_watercolor_watercolor_style_social_media.png",
+    "original_sha256": "76b4bee3ca3aae115a02d5bd5958cef5e32ea7752382daf48a9b4ebdfb237030",
+    "crop": [
+      0,
+      0,
+      290,
+      300
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "watercolor"
+  },
+  {
+    "id": "v2-art-vintage-paisaje",
+    "file": "derived-v2/vintage-paisaje.png",
+    "label": "Paisaje vintage",
+    "category": "frames",
+    "width": 1254,
+    "height": 409,
+    "sha256": "66118ae1bce501913039951424c6b80ad0193793711f1082ad489da1d1b7c36b",
+    "source": "originals/v2/16-universales/a_vintage_travel_poster_style_social_media_templa.png",
+    "original_sha256": "9d32ab059d5f76cc439a0e9be73a959879e7e08541153d63ba3647f609780a74",
+    "crop": [
+      0,
+      845,
+      1254,
+      1254
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "vintage"
+  },
+  {
+    "id": "v2-art-vintage-balcon",
+    "file": "derived-v2/vintage-balcon.png",
+    "label": "Balcón vintage",
+    "category": "decorations",
+    "width": 285,
+    "height": 770,
+    "sha256": "f10c78c405623ee2b9527aab63647c26b67fcf9578d910dde01b2a9301f221d6",
+    "source": "originals/v2/16-universales/a_vintage_travel_poster_style_social_media_templa.png",
+    "original_sha256": "9d32ab059d5f76cc439a0e9be73a959879e7e08541153d63ba3647f609780a74",
+    "crop": [
+      0,
+      180,
+      285,
+      950
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "vintage"
+  },
+  {
+    "id": "v2-art-minimal-drago",
+    "file": "derived-v2/minimal-drago.png",
+    "label": "Drago · minimal",
+    "category": "decorations",
+    "width": 350,
+    "height": 650,
+    "sha256": "43e51e3eb426639b3d3cf25bfcd9e7de4cbb08a3c148770162eb4bd998c94ed4",
+    "source": "originals/v2/16-universales/a_clean_minimalist_social_media_template_poster_f.png",
+    "original_sha256": "9e03c8ab8d44e092959bb5e29615c186914e47d4fb25eaa1bee85f5cc44c5409",
+    "crop": [
+      0,
+      280,
+      350,
+      930
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "minimal"
+  },
+  {
+    "id": "v2-art-teide-editorial",
+    "file": "derived-v2/teide-editorial.png",
+    "label": "Paisaje editorial",
+    "category": "landscapes",
+    "width": 1254,
+    "height": 764,
+    "sha256": "1fd39463e035765cc1cc5c396ba81c31ed2661eaf51f3ec72805a7077ab66b0d",
+    "source": "originals/03-noticias-editorial-03.png",
+    "original_sha256": "a2cbb33210113c1639c589e6a8db0092b4a9d4b219b2a27cf2c59a8a2cf2188f",
+    "crop": [
+      0,
+      490,
+      1254,
+      1254
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "photo"
+  },
+  {
+    "id": "v2-art-vintage-a_vertical_instagram_stories_style_editorial_trave",
+    "file": "derived-v2/vintage-a_vertical_instagram_stories_style_editorial_trave.png",
+    "label": "Vintage · a vertical instagram stories style editorial ",
+    "category": "frames",
+    "width": 940,
+    "height": 418,
+    "sha256": "00d506f282cb350f1bfeda11bf263d69f2f6d79b05719427522802b2d9c63381",
+    "source": "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_editorial_trave.png",
+    "original_sha256": "937ddbabe9dd6a5c4c2598ea516534044b7c9e99295fe6e9f09fa03b6f850ef3",
+    "crop": [
+      0,
+      1254,
+      940,
+      1672
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "vintage"
+  },
+  {
+    "id": "v2-art-vintage-a_vertical_instagram_stories_style_poster_templat",
+    "file": "derived-v2/vintage-a_vertical_instagram_stories_style_poster_templat.png",
+    "label": "Vintage · a vertical instagram stories style poster tem",
+    "category": "frames",
+    "width": 941,
+    "height": 418,
+    "sha256": "e46a755c3e2635c1fe4e753c35871d4be800e0587602decb8091c92395ec390d",
+    "source": "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_poster_templat.png",
+    "original_sha256": "9c0768354f27e63c7f5935cc0f51a32bf91fa452c91052f85b8fb2580d2b6695",
+    "crop": [
+      0,
+      1254,
+      941,
+      1672
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "vintage"
+  },
+  {
+    "id": "v2-art-vintage-a_vertical_instagram_stories_style_travel_infograp",
+    "file": "derived-v2/vintage-a_vertical_instagram_stories_style_travel_infograp.png",
+    "label": "Vintage · a vertical instagram stories style travel inf",
+    "category": "frames",
+    "width": 941,
+    "height": 418,
+    "sha256": "ebfe869e5d214a60663454e98a37d0f88072d01cb1ef4bba2321714903e03c8b",
+    "source": "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_travel_infograp.png",
+    "original_sha256": "5588f41e704d8612e74b0e0f44b913a33db8ba952549161592e9592c9bed1e5d",
+    "crop": [
+      0,
+      1254,
+      941,
+      1672
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "vintage"
+  },
+  {
+    "id": "v2-art-vintage-a_vertical_poster_like_travel_fact_template_in",
+    "file": "derived-v2/vintage-a_vertical_poster_like_travel_fact_template_in.png",
+    "label": "Vintage · a vertical poster like travel fact template i",
+    "category": "frames",
+    "width": 940,
+    "height": 418,
+    "sha256": "da498ca010142d29d49d661fa052d96dc133219f3b600e8a1812438d84f93600",
+    "source": "originals/v2/08-sabias-que-vintage/a_vertical_poster_like_travel_fact_template_in.png",
+    "original_sha256": "3db7e775b5e8aa9350875f54aff3e16285287f9fab7d3d2110691c4e66dd2926",
+    "crop": [
+      0,
+      1254,
+      940,
+      1672
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "vintage"
+  },
+  {
+    "id": "v2-art-vintage-collage_vintage_de_el_hierro",
+    "file": "derived-v2/vintage-collage_vintage_de_el_hierro.png",
+    "label": "Vintage · collage vintage de el hierro",
+    "category": "frames",
+    "width": 941,
+    "height": 418,
+    "sha256": "ff439137703e22d4f21221b8a6b407f05c90226035c305e27dfa3edbd9d8116c",
+    "source": "originals/v2/08-sabias-que-vintage/collage_vintage_de_el_hierro.png",
+    "original_sha256": "fdce61f768ac64a24168503c6a55202252fa2a413c1d792d8939b5ab401e81d3",
+    "crop": [
+      0,
+      1254,
+      941,
+      1672
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "vintage"
+  },
+  {
+    "id": "v2-art-vintage-la_graciosa_entre_arena_y_mar",
+    "file": "derived-v2/vintage-la_graciosa_entre_arena_y_mar.png",
+    "label": "Vintage · la graciosa entre arena y mar",
+    "category": "frames",
+    "width": 941,
+    "height": 418,
+    "sha256": "d91e40d971686f2b0e75ed053aa015c01d5509326f664f763c964f2132e7f1f3",
+    "source": "originals/v2/08-sabias-que-vintage/la_graciosa_entre_arena_y_mar.png",
+    "original_sha256": "108f46b29cf24e2485695c793fb325788fcf683ecd4960f40cdd34aaf27b1227",
+    "crop": [
+      0,
+      1254,
+      941,
+      1672
+    ],
+    "operation": "crop_only",
+    "collection": "v2-extracted",
+    "style": "vintage"
+  }
+]

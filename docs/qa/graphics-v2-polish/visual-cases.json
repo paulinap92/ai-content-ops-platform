@@ -1,0 +1,654 @@
+[
+  {
+    "id": "news-editorial",
+    "fields": {
+      "kicker": "Noticias",
+      "link": "canariascerca.es",
+      "title": "Noticias de Canarias",
+      "detail": "La actualidad de nuestras islas, con información y fuentes verificables.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "news-photo",
+    "fields": {
+      "kicker": "Noticias",
+      "link": "canariascerca.es",
+      "title": "Historias de nuestras islas",
+      "detail": "Paisajes, cultura y vida entre el Atlántico y los volcanes.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "event-island",
+    "fields": {
+      "kicker": "Evento",
+      "link": "canariascerca.es",
+      "title": "Cultura entre islas",
+      "detail": "Selecciona un evento para completar su fecha, lugar y descripción.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "event-minimal",
+    "fields": {
+      "kicker": "Evento",
+      "link": "canariascerca.es",
+      "title": "Un encuentro en Canarias",
+      "detail": "Cultura, tradiciones y experiencias para compartir.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "agenda-week",
+    "fields": {
+      "kicker": "Agenda",
+      "link": "canariascerca.es",
+      "title": "Agenda semanal",
+      "detail": "Evento seleccionado\nFecha y lugar\n\nSiguiente evento\nFecha y lugar",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "weekend-plans",
+    "fields": {
+      "kicker": "Planes",
+      "link": "canariascerca.es",
+      "title": "Planes de fin de semana",
+      "detail": "Descubre la costa\n\nRecorre los senderos\n\nConoce la gastronomía",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "fact-flat",
+    "fields": {
+      "kicker": "¿Sabías que…?",
+      "link": "canariascerca.es",
+      "label2": "Periodo",
+      "value2": "2025",
+      "unit2": "",
+      "label3": "Territorio",
+      "value3": "tenerife",
+      "unit3": "",
+      "id": "0:value",
+      "title": "Población",
+      "value": "18469",
+      "unit": "PERSONAS",
+      "date": "2025",
+      "place": "tenerife",
+      "source": "ISTAC",
+      "detail": "Estadística oficial · Mujeres · 5–9 años",
+      "field": "value",
+      "label": "tenerife · Población · 18469 PERSONAS · 2025 · Mujeres · 5–9 años",
+      "map": null,
+      "provenance": {
+        "product_id": "cc:product:E30243A_000001",
+        "identity": "cc:statistical:8ef847993ae9712583c37d3c1b329cfb07accf5ce81f3b21c5007e7eac650b03",
+        "source_type": "official_statistic",
+        "quality_notes": ""
+      },
+      "chart": [
+        {
+          "label": "2025",
+          "value": 18469
+        }
+      ]
+    },
+    "kind": "observatorio"
+  },
+  {
+    "id": "fact-vintage",
+    "fields": {
+      "kicker": "¿Sabías que…?",
+      "link": "canariascerca.es",
+      "label2": "Periodo",
+      "value2": "2025",
+      "unit2": "",
+      "label3": "Territorio",
+      "value3": "tenerife",
+      "unit3": "",
+      "id": "0:value",
+      "title": "Población",
+      "value": "18469",
+      "unit": "PERSONAS",
+      "date": "2025",
+      "place": "tenerife",
+      "source": "ISTAC",
+      "detail": "Estadística oficial · Mujeres · 5–9 años",
+      "field": "value",
+      "label": "tenerife · Población · 18469 PERSONAS · 2025 · Mujeres · 5–9 años",
+      "map": null,
+      "provenance": {
+        "product_id": "cc:product:E30243A_000001",
+        "identity": "cc:statistical:8ef847993ae9712583c37d3c1b329cfb07accf5ce81f3b21c5007e7eac650b03",
+        "source_type": "official_statistic",
+        "quality_notes": ""
+      },
+      "chart": [
+        {
+          "label": "2025",
+          "value": 18469
+        }
+      ]
+    },
+    "kind": "observatorio"
+  },
+  {
+    "id": "weather-card",
+    "fields": {
+      "kicker": "Meteorología",
+      "link": "canariascerca.es",
+      "label2": "Humedad",
+      "value2": "67",
+      "unit2": "%",
+      "label3": "Viento",
+      "value3": "4.8",
+      "unit3": "km/h",
+      "chart": [
+        {
+          "label": "Actual",
+          "value": 21.8
+        },
+        {
+          "label": "Mín. modelo",
+          "value": 18.8
+        },
+        {
+          "label": "Máx. modelo",
+          "value": 23.1
+        }
+      ],
+      "id": "0:temperature",
+      "title": "Temperatura",
+      "value": "21.8",
+      "unit": "°C",
+      "date": "2026-11-26T17:30:00+00:00",
+      "place": "Costa Adeje",
+      "source": "Open-Meteo",
+      "detail": "Modelo meteorológico",
+      "field": "temperature",
+      "label": "Costa Adeje · Temperatura · 21.8 °C · 2026-11-26T17:30:00+00:00",
+      "map": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "Costa Adeje"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -16.7359,
+                28.0867
+              ]
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "product_id": "cc:product:weather.model.current",
+        "point_id": "costa-adeje",
+        "source_type": "model_current",
+        "quality_notes": ""
+      }
+    },
+    "kind": "weather"
+  },
+  {
+    "id": "weather-landscape",
+    "fields": {
+      "kicker": "Meteorología",
+      "link": "canariascerca.es",
+      "label2": "Humedad",
+      "value2": "67",
+      "unit2": "%",
+      "label3": "Viento",
+      "value3": "4.8",
+      "unit3": "km/h",
+      "chart": [
+        {
+          "label": "Actual",
+          "value": 21.8
+        },
+        {
+          "label": "Mín. modelo",
+          "value": 18.8
+        },
+        {
+          "label": "Máx. modelo",
+          "value": 23.1
+        }
+      ],
+      "id": "0:temperature",
+      "title": "Temperatura",
+      "value": "21.8",
+      "unit": "°C",
+      "date": "2026-11-26T17:30:00+00:00",
+      "place": "Costa Adeje",
+      "source": "Open-Meteo",
+      "detail": "Modelo meteorológico",
+      "field": "temperature",
+      "label": "Costa Adeje · Temperatura · 21.8 °C · 2026-11-26T17:30:00+00:00",
+      "map": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "Costa Adeje"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -16.7359,
+                28.0867
+              ]
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "product_id": "cc:product:weather.model.current",
+        "point_id": "costa-adeje",
+        "source_type": "model_current",
+        "quality_notes": ""
+      }
+    },
+    "kind": "weather"
+  },
+  {
+    "id": "seismic-card",
+    "fields": {
+      "kicker": "Actividad sísmica",
+      "link": "canariascerca.es",
+      "label2": "Profundidad",
+      "value2": "21",
+      "unit2": "km",
+      "id": "0:magnitude",
+      "title": "Magnitud",
+      "value": "1.5",
+      "unit": "",
+      "date": "2026-11-26T13:10:47+00:00",
+      "place": "ATLÁNTICO-CANARIAS",
+      "source": "IGN",
+      "detail": "",
+      "field": "magnitude",
+      "label": "ATLÁNTICO-CANARIAS · Magnitud · 1.5 · 2026-11-26T13:10:47+00:00",
+      "map": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "name": ""
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -16.2131,
+                28.1383
+              ]
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "identity": "cc:event:es2026xefyt",
+        "source_type": "",
+        "quality_notes": ""
+      },
+      "chart": [
+        {
+          "label": "2026-11-26T13:10:47+00:00",
+          "value": 1.5
+        }
+      ]
+    },
+    "kind": "seismic"
+  },
+  {
+    "id": "marine-card",
+    "fields": {
+      "kicker": "Estado del mar",
+      "link": "canariascerca.es",
+      "title": "Estado del mar",
+      "detail": "Vista de plantilla · introduce valores con fecha y fuente.",
+      "source": "",
+      "value": "",
+      "unit": "m",
+      "label2": "Agua",
+      "value2": "",
+      "unit2": "°C",
+      "label3": "Viento",
+      "value3": "",
+      "unit3": "km/h"
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "observatorio-chart",
+    "fields": {
+      "kicker": "Canarias en cifras",
+      "link": "canariascerca.es",
+      "label2": "Periodo",
+      "value2": "2025",
+      "unit2": "",
+      "label3": "Territorio",
+      "value3": "tenerife",
+      "unit3": "",
+      "id": "0:value",
+      "title": "Población",
+      "value": "18469",
+      "unit": "PERSONAS",
+      "date": "2025",
+      "place": "tenerife",
+      "source": "ISTAC",
+      "detail": "Estadística oficial · Mujeres · 5–9 años",
+      "field": "value",
+      "label": "tenerife · Población · 18469 PERSONAS · 2025 · Mujeres · 5–9 años",
+      "map": null,
+      "provenance": {
+        "product_id": "cc:product:E30243A_000001",
+        "identity": "cc:statistical:8ef847993ae9712583c37d3c1b329cfb07accf5ce81f3b21c5007e7eac650b03",
+        "source_type": "official_statistic",
+        "quality_notes": ""
+      },
+      "chart": [
+        {
+          "label": "2025",
+          "value": 18469
+        }
+      ]
+    },
+    "kind": "observatorio"
+  },
+  {
+    "id": "observatorio-number",
+    "fields": {
+      "kicker": "Canarias en cifras",
+      "link": "canariascerca.es",
+      "label2": "Periodo",
+      "value2": "2025",
+      "unit2": "",
+      "label3": "Territorio",
+      "value3": "tenerife",
+      "unit3": "",
+      "id": "0:value",
+      "title": "Población",
+      "value": "18469",
+      "unit": "PERSONAS",
+      "date": "2025",
+      "place": "tenerife",
+      "source": "ISTAC",
+      "detail": "Estadística oficial · Mujeres · 5–9 años",
+      "field": "value",
+      "label": "tenerife · Población · 18469 PERSONAS · 2025 · Mujeres · 5–9 años",
+      "map": null,
+      "provenance": {
+        "product_id": "cc:product:E30243A_000001",
+        "identity": "cc:statistical:8ef847993ae9712583c37d3c1b329cfb07accf5ce81f3b21c5007e7eac650b03",
+        "source_type": "official_statistic",
+        "quality_notes": ""
+      },
+      "chart": [
+        {
+          "label": "2025",
+          "value": 18469
+        }
+      ]
+    },
+    "kind": "observatorio"
+  },
+  {
+    "id": "gastronomy",
+    "fields": {
+      "kicker": "Gastronomía",
+      "link": "canariascerca.es",
+      "title": "Sabores de Canarias",
+      "detail": "Papas, mojos y productos de las islas.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "tourism-guide",
+    "fields": {
+      "kicker": "Descubre",
+      "link": "canariascerca.es",
+      "title": "Rincones de Tenerife",
+      "detail": "Playas, senderos y miradores para descubrir.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "seasonal-festival",
+    "fields": {
+      "kicker": "Fiestas",
+      "link": "canariascerca.es",
+      "title": "Carnaval en Canarias",
+      "detail": "Color, música y cultura entre islas.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "universal-minimal",
+    "fields": {
+      "kicker": "Descubre",
+      "link": "canariascerca.es",
+      "title": "Canarias, más cerca",
+      "detail": "Historias y lugares que conectan nuestras ocho islas.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "universal-flat",
+    "fields": {
+      "kicker": "Descubre",
+      "link": "canariascerca.es",
+      "title": "Descubre nuestras islas",
+      "detail": "Un paisaje, una historia y un mundo por descubrir.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "universal-vintage",
+    "fields": {
+      "kicker": "Descubre",
+      "link": "canariascerca.es",
+      "title": "Viaje entre islas",
+      "detail": "Miradores, senderos y pueblos entre el Atlántico y los volcanes.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "universal-photo",
+    "fields": {
+      "kicker": "Descubre",
+      "link": "canariascerca.es",
+      "title": "La mirada de Canarias",
+      "detail": "Una historia contada desde nuestras islas.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "universal-watercolor",
+    "fields": {
+      "kicker": "Descubre",
+      "link": "canariascerca.es",
+      "title": "Ocho islas, un océano",
+      "detail": "Paisajes, cultura y caminos para descubrir.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "universal-data",
+    "fields": {
+      "kicker": "Descubre",
+      "link": "canariascerca.es",
+      "label2": "Periodo",
+      "value2": "2025",
+      "unit2": "",
+      "label3": "Territorio",
+      "value3": "tenerife",
+      "unit3": "",
+      "id": "0:value",
+      "title": "Población",
+      "value": "18469",
+      "unit": "PERSONAS",
+      "date": "2025",
+      "place": "tenerife",
+      "source": "ISTAC",
+      "detail": "Estadística oficial · Mujeres · 5–9 años",
+      "field": "value",
+      "label": "tenerife · Población · 18469 PERSONAS · 2025 · Mujeres · 5–9 años",
+      "map": null,
+      "provenance": {
+        "product_id": "cc:product:E30243A_000001",
+        "identity": "cc:statistical:8ef847993ae9712583c37d3c1b329cfb07accf5ce81f3b21c5007e7eac650b03",
+        "source_type": "official_statistic",
+        "quality_notes": ""
+      },
+      "chart": [
+        {
+          "label": "2025",
+          "value": 18469
+        }
+      ]
+    },
+    "kind": "observatorio"
+  },
+  {
+    "id": "universal-ai-generic",
+    "fields": {
+      "kicker": "Descubre",
+      "link": "canariascerca.es",
+      "title": "Entre el mar y los volcanes",
+      "detail": "Ilustración original de nuestra biblioteca.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "discover-island",
+    "fields": {
+      "kicker": "Descubre",
+      "link": "canariascerca.es",
+      "title": "Descubre Tenerife",
+      "detail": "Naturaleza, cultura y paisajes que merecen una mirada más cercana.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "island-symbol",
+    "fields": {
+      "kicker": "Descubre",
+      "link": "canariascerca.es",
+      "title": "Nuestras islas",
+      "detail": "Ocho siluetas y una identidad compartida.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "calima-card",
+    "fields": {
+      "kicker": "Calima",
+      "link": "canariascerca.es",
+      "label2": "PM2.5",
+      "value2": "8.6",
+      "unit2": "µg/m³",
+      "label3": "Polvo",
+      "value3": "0",
+      "unit3": "µg/m³",
+      "id": "0:pm10",
+      "title": "PM10",
+      "value": "14.3",
+      "unit": "µg/m³",
+      "date": "2026-11-26T17:00:00+00:00",
+      "place": "Adeje",
+      "source": "Open-Meteo / CAMS",
+      "detail": "Modelo meteorológico",
+      "field": "pm10",
+      "label": "Adeje · PM10 · 14.3 µg/m³ · 2026-11-26T17:00:00+00:00",
+      "map": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "Adeje"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -16.726,
+                28.1227
+              ]
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "product_id": "cc:product:air.model.cams",
+        "point_id": "adeje",
+        "source_type": "model_current",
+        "quality_notes": ""
+      },
+      "chart": [
+        {
+          "label": "2026-11-26T17:00:00+00:00",
+          "value": 14.3
+        }
+      ]
+    },
+    "kind": "calima"
+  },
+  {
+    "id": "month-editorial",
+    "fields": {
+      "kicker": "Calendario",
+      "link": "canariascerca.es",
+      "title": "Diciembre en Canarias",
+      "detail": "Tradiciones, costa y paisajes de invierno.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "map-flat",
+    "fields": {
+      "kicker": "Mapa",
+      "link": "canariascerca.es",
+      "title": "Tenerife",
+      "detail": "Selecciona un lugar para mostrar su ubicación, sus datos y su fuente.",
+      "source": ""
+    },
+    "kind": "editorial"
+  },
+  {
+    "id": "map-color",
+    "fields": {
+      "kicker": "Descubre",
+      "link": "canariascerca.es",
+      "title": "Descubre Tenerife",
+      "detail": "Paisajes, municipios y lugares de nuestra isla.",
+      "source": ""
+    },
+    "kind": "editorial"
+  }
+]

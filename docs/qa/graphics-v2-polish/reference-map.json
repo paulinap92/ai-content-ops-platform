@@ -1,0 +1,254 @@
+[
+  {
+    "template": "news-editorial",
+    "original": "originals/01-noticias-editorial-01.png",
+    "original_sha256": "bb8e6d0472c2132c1033295e74ef8dc23d54838731a5b326cc94d562ba89ed41",
+    "reference_index": 0,
+    "features": "Paisaje editorial, titular alto y composición a sangre",
+    "frame": "visual-v3/frame-news-editorial.png"
+  },
+  {
+    "template": "news-photo",
+    "original": "originals/v2/01-noticias/a_crisp_colorful_modern_editorial_social_media_t.png",
+    "original_sha256": "12f714dc9c76d26fbfd9f700173f95b7980ef4d21cccb0e1e6c9a6fb1e80103b",
+    "reference_index": 11,
+    "features": "Marco floral y fotografía destacada",
+    "frame": "visual-v3/frame-news-photo.png"
+  },
+  {
+    "template": "event-island",
+    "original": "originals/v2/02-eventos/cartel_canariascerca_evento_en_tenerife.png",
+    "original_sha256": "26a2c5216c281e05e741180e307ab877a434e08611c050ea70853420f90f7197",
+    "reference_index": 20,
+    "features": "Banderines, silueta grande, tarjetas de fecha y lugar",
+    "frame": "visual-v3/frame-event-island.png"
+  },
+  {
+    "template": "event-minimal",
+    "original": "originals/v2/02-eventos/cartel_de_evento_canario_minimalista.png",
+    "original_sha256": "110a3302d21900c45afaa7a93ed126a462aa355007c9a2d9e3e7d0eb999d0e61",
+    "reference_index": 21,
+    "features": "Invitación con palmera y arquitectura en los bordes",
+    "frame": "visual-v3/frame-event-minimal.png"
+  },
+  {
+    "template": "agenda-week",
+    "original": "originals/v2/03-agenda/agenda_semanal_canaria.png",
+    "original_sha256": "5d9e5f3b76ab74fd504d64cc0c27fbecb98fd1b189a21a97695be3189feaa9ae",
+    "reference_index": 31,
+    "features": "Agenda vertical, siete líneas y motivos insulares",
+    "frame": "visual-v3/frame-agenda-week.png"
+  },
+  {
+    "template": "weekend-plans",
+    "original": "originals/v2/04-planes/planes_de_fin_de_semana_en_canarias.png",
+    "original_sha256": "e20e0fe59266c07d9c0cc96e3cfc4c182a39bf83cd44c8e8259cd6270c0fbe7a",
+    "reference_index": 35,
+    "features": "Tres propuestas, ilustraciones y tarjetas separadas",
+    "frame": "visual-v3/frame-weekend-plans.png"
+  },
+  {
+    "template": "map-flat",
+    "original": "originals/v2/05-mapas-flat/a_clean_modern_flat_vector_infographic_template_f.png",
+    "original_sha256": "7adc4cf0d50d49e394f431db01c4cf7ad4c516341fb2f19c3f971ea6dbf71027",
+    "reference_index": 40,
+    "features": "Mapa con ficha lateral y zócalo de paisaje",
+    "frame": "visual-v3/frame-map-flat.png"
+  },
+  {
+    "template": "map-color",
+    "original": "originals/v2/06-mapas-coloridos/a_polished_colorful_flat_vector_illustrated_soci.png",
+    "original_sha256": "872b454125beb4b5a9624dbb04876a5ace1efb75e4173917ea7a63aa405e7866",
+    "reference_index": 47,
+    "features": "Atlas colorido, mar de fondo y tarjetas de datos",
+    "frame": "visual-v3/frame-map-color.png"
+  },
+  {
+    "template": "fact-flat",
+    "original": "originals/v2/07-sabias-que-flat/imagegen.png",
+    "original_sha256": "660bed9cb26c37832d90f3042df21cee49b494ca37893eff568c169870dcaf04",
+    "reference_index": 53,
+    "features": "Silueta central, cifra protagonista y acento amarillo",
+    "frame": "visual-v3/frame-fact-flat.png"
+  },
+  {
+    "template": "fact-vintage",
+    "original": "originals/v2/08-sabias-que-vintage/a_vertical_instagram_stories_style_editorial_trave.png",
+    "original_sha256": "937ddbabe9dd6a5c4c2598ea516534044b7c9e99295fe6e9f09fa03b6f850ef3",
+    "reference_index": 60,
+    "features": "Papel cálido, tipografía editorial y paisaje completo",
+    "frame": "visual-v3/frame-fact-vintage.png"
+  },
+  {
+    "template": "weather-card",
+    "original": "originals/v2/09-meteorologia/a_polished_colorful_editorial_infographic_templat.png",
+    "original_sha256": "a57e847e734155f9c7a58f71283ce7640f1085ebbfe839b13080e0862147d9f7",
+    "reference_index": 74,
+    "features": "Botánica en esquinas, iconos y tarjetas meteorológicas",
+    "frame": "visual-v3/frame-weather-card.png"
+  },
+  {
+    "template": "weather-landscape",
+    "original": "originals/v2/09-meteorologia/a_vintage_editorial_illustrated_infographic_poster.png",
+    "original_sha256": "7ff5c909a42b07846c9979a7196c5ab3a89ca9f0dc1544b9af0b7921e1b18490",
+    "reference_index": 77,
+    "features": "Meteorología vintage y datos junto a la isla",
+    "frame": "visual-v3/frame-weather-landscape.png"
+  },
+  {
+    "template": "calima-card",
+    "original": "originals/06-gastronomia-fiesta-calima-datos.png",
+    "original_sha256": "4d1d57357e0296e795b737cad181d2da0c691dc4643ad17a735766d664ac97ff",
+    "reference_index": 5,
+    "features": "Paisaje cálido de calima y tarjetas de lectura · fragmento central de la plancha original",
+    "frame": "visual-v3/frame-calima-card.png",
+    "reference_crop_px": [
+      483,
+      362,
+      965,
+      724
+    ]
+  },
+  {
+    "template": "seismic-card",
+    "original": "originals/v2/10-calima-sismica-mar/a_polished_editorial_infographic_card_in_the_canar.png",
+    "original_sha256": "04872947ead26a74f06cb02ccfba1a79ae9947855c52f51b9a5176220528c936",
+    "reference_index": 79,
+    "features": "Mapa, tarjetas de magnitud y paisaje volcánico",
+    "frame": "visual-v3/frame-seismic-card.png"
+  },
+  {
+    "template": "marine-card",
+    "original": "originals/v2/10-calima-sismica-mar/a_polished_colorful_editorial_infographic_in_span.png",
+    "original_sha256": "276b0f26545b93781f53046385c7d5ab334176d13a266fe228ac429c304acb4c",
+    "reference_index": 78,
+    "features": "Oleaje, temperatura y viento; costa y faro",
+    "frame": "visual-v3/frame-marine-card.png"
+  },
+  {
+    "template": "observatorio-chart",
+    "original": "originals/v2/11-observatorio-datos/a_detailed_colorful_infographic_style_social_medi.png",
+    "original_sha256": "ee3ee9d6a9592567b2adb42d2ae0103d4e138a916a3b76689925c9b508720a52",
+    "reference_index": 80,
+    "features": "Cabecera ilustrada, tarjetas y gráfico legible",
+    "frame": "visual-v3/frame-observatorio-chart.png"
+  },
+  {
+    "template": "observatorio-number",
+    "original": "originals/09-observatorio-statystyki-03.png",
+    "original_sha256": "9b9fbb8f8abeb149259c7bd203f5fed54eaab2b53b7ef606ebb4b960c4dd42a5",
+    "reference_index": 8,
+    "features": "Composición estadística y paisaje integrado",
+    "frame": "visual-v3/frame-observatorio-number.png"
+  },
+  {
+    "template": "gastronomy",
+    "original": "originals/v2/12-gastronomia/a_colorful_detailed_editorial_vector_style_illust.png",
+    "original_sha256": "0ec6c9a067f652482634cecaa4d2824d81b340bd730e37d178c7e9154deebd9d",
+    "reference_index": 83,
+    "features": "Gastronomía protagonista, composición sin recortes en bandas",
+    "frame": "visual-v3/frame-gastronomy.png"
+  },
+  {
+    "template": "tourism-guide",
+    "original": "originals/v2/13-playas-piscinas-rutas-miradores/a_vibrant_colorful_travel_guide_style_poster_layo.png",
+    "original_sha256": "46ec9ba06ffdd84a1da2242644a61ce3319ea78bada20ff0a6fdb7d5bbe52800",
+    "reference_index": 87,
+    "features": "Costa y excursiones integradas en la ficha",
+    "frame": "visual-v3/frame-tourism-guide.png"
+  },
+  {
+    "template": "seasonal-festival",
+    "original": "originals/v2/14-fiestas-carnaval-navidad/a_vibrant_high_contrast_highly_detailed_festival.png",
+    "original_sha256": "a5f6fc1c0b3b417b04e4342f208c0fbb94280cbe24e2e6073c632cbe99500d57",
+    "reference_index": 91,
+    "features": "Carnaval, color y retrato a sangre",
+    "frame": "visual-v3/frame-seasonal-festival.png"
+  },
+  {
+    "template": "month-editorial",
+    "original": "originals/v2/15-meses/a_vibrant_colorful_clean_editorial_vector_illust.png",
+    "original_sha256": "a4a43361166e4a6acb6959ad3e15dbd70381fe26bc78dad5c328c6824a56f974",
+    "reference_index": 95,
+    "features": "Diciembre: ilustración original del mes en la plancha estacional",
+    "frame": "visual-v3/frame-month-editorial.png",
+    "reference_crop_px": [
+      1033,
+      521,
+      1527,
+      1015
+    ]
+  },
+  {
+    "template": "universal-minimal",
+    "original": "originals/v2/16-universales/a_clean_minimalist_social_media_template_poster_f.png",
+    "original_sha256": "9e03c8ab8d44e092959bb5e29615c186914e47d4fb25eaa1bee85f5cc44c5409",
+    "reference_index": 98,
+    "features": "Drago en el lateral y texto con espacio equilibrado",
+    "frame": "visual-v3/frame-universal-minimal.png"
+  },
+  {
+    "template": "universal-flat",
+    "original": "originals/v2/16-universales/a_vibrant_flat_design_social_media_template_for_ca.png",
+    "original_sha256": "4dfbd94f40360a6433620c9a4a7f1a0be1c45a937f8d9e19a463fd902caf0572",
+    "reference_index": 100,
+    "features": "Sol, mar, flores y tarjeta central de pincel",
+    "frame": "visual-v3/frame-universal-flat.png"
+  },
+  {
+    "template": "universal-vintage",
+    "original": "originals/v2/16-universales/a_vintage_travel_poster_style_social_media_templa.png",
+    "original_sha256": "9d32ab059d5f76cc439a0e9be73a959879e7e08541153d63ba3647f609780a74",
+    "reference_index": 102,
+    "features": "Balcón, marco antiguo y paisaje volcánico",
+    "frame": "visual-v3/frame-universal-vintage.png"
+  },
+  {
+    "template": "universal-photo",
+    "original": "originals/v2/16-universales/a_polished_modern_travel_social_media_template_fo.png",
+    "original_sha256": "98bf6b8f0d2a6e9fee61d7ef5efe026ffbc8d62205b834d2496e643b7417ea37",
+    "reference_index": 99,
+    "features": "Fotografía con marco y titular editorial al pie",
+    "frame": "visual-v3/frame-universal-photo.png"
+  },
+  {
+    "template": "universal-watercolor",
+    "original": "originals/v2/16-universales/a_vibrant_watercolor_watercolor_style_social_media.png",
+    "original_sha256": "76b4bee3ca3aae115a02d5bd5958cef5e32ea7752382daf48a9b4ebdfb237030",
+    "reference_index": 101,
+    "features": "Marco acuarela, flores, palmas y costa continua",
+    "frame": "visual-v3/frame-universal-watercolor.png"
+  },
+  {
+    "template": "universal-data",
+    "original": "originals/08-observatorio-statystyki-02.png",
+    "original_sha256": "8dc5ea87886a815e3d5997a976efee8a1777f7d0694da19572e43e438fc8f3df",
+    "reference_index": 7,
+    "features": "Gráfico grande y lenguaje gráfico atlántico",
+    "frame": "visual-v3/frame-universal-data.png"
+  },
+  {
+    "template": "universal-ai-generic",
+    "original": "originals/v2/01-noticias/a_vibrant_detailed_detailed_editorial_illustrati.png",
+    "original_sha256": "1674825f17e7b739776f46d05c34a95bc511126d811b567246aa64851a322126",
+    "reference_index": 12,
+    "features": "Collage original de viaje, sin nueva generación",
+    "frame": "visual-v3/frame-universal-ai-generic.png"
+  },
+  {
+    "template": "discover-island",
+    "original": "originals/v2/17-descubre-la-isla/a_detailed_polished_editorial_infographic_poster.png",
+    "original_sha256": "0fe6b1641ee6cf44e36f688c1e8da78d9a91cc20de5fb4d165335ab24d5b415e",
+    "reference_index": 105,
+    "features": "Ficha insular, silueta y paisaje botánico",
+    "frame": "visual-v3/frame-discover-island.png"
+  },
+  {
+    "template": "island-symbol",
+    "original": "originals/10-sylwetki-wysp.png",
+    "original_sha256": "db31f06027fc14d2949aa142ec2a183559f8a65bf17e427c321a620de572b696",
+    "reference_index": 9,
+    "features": "Siluetas cromáticas originales y símbolos independientes",
+    "frame": "visual-v3/frame-island-symbol.png"
+  }
+]
