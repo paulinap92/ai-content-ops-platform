@@ -1,7 +1,7 @@
-import {EDITORIAL_PACK} from './graphicsVisualV3.js';
+import {EDITORIAL_PACK,PHOTOGRAPHY_PACK} from './graphicsVisualV3.js';
 // Composition recipes reference original artwork. No replacement SVGs or generated decorations.
 export const STYLES={minimal:'Minimal',flat:'Flat',vintage:'Vintage',photo:'Photo',watercolor:'Watercolor',data:'Data','ai-generic':'AI Generic'};
-export const FAMILIES={news:'Noticias',events:'Eventos',agenda:'Agenda',plans:'Planes',maps:'Mapas flat','color-maps':'Mapas coloridos',facts:'¿Sabías que? flat','vintage-facts':'¿Sabías que? vintage',weather:'Meteorología',environment:'Calima · sismicidad · mar',observatorio:'Observatorio',food:'Gastronomía',tourism:'Playas · piscinas · rutas · miradores',seasonal:'Fiestas · Carnaval · Navidad',monthly:'Meses',universal:'Universales',discover:'Descubre la isla',symbols:'Siluetas y símbolos'};
+export const FAMILIES={news:'Noticias',events:'Eventos',agenda:'Agenda',plans:'Planes',maps:'Mapas flat','color-maps':'Mapas coloridos',facts:'¿Sabías que? flat','vintage-facts':'¿Sabías que? vintage',weather:'Meteorología',environment:'Calima · sismicidad · mar',observatorio:'Observatorio',food:'Gastronomía',tourism:'Playas · piscinas · rutas · miradores',seasonal:'Fiestas · Carnaval · Navidad',monthly:'Meses',universal:'Universales',discover:'Descubre la isla',symbols:'Siluetas y símbolos',photography:'Photography · Tus fotos'};
 const t=(id,label,family,composition,style,art,extra={})=>({id,label,family,composition,style,art,...extra});
 export const TEMPLATES=[
  t('news-editorial','Noticias · paisaje editorial','news','editorial','photo','v2-art-teide-editorial'),
@@ -35,6 +35,7 @@ export const TEMPLATES=[
  t('discover-island','Descubre la isla · ficha editorial','discover','discover','flat','v2-art-mirador'),
  t('island-symbol','Isla y símbolo · colección original','symbols','island','minimal','v2-simbolos-teide'),
  ...EDITORIAL_PACK,
+ ...PHOTOGRAPHY_PACK,
 ];
 export const metricTemplate=t=>['facts','vintage-facts','weather','environment','observatorio'].includes(t.family)||t.id==='universal-data';
 export {visualLayers as templateLayers} from './graphicsVisualV3.js';
