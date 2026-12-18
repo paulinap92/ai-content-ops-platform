@@ -65,6 +65,13 @@ def require_editor(request):
 
 async def authentication(request, call_next):
     public = request.url.path in {"/login", "/auth/login", "/health/live", "/health/ready", "/robots.txt"}
+    # Only the public installation metadata and brand icons bypass authentication.
+    public = public or (request.method in {"GET", "HEAD"} and request.url.path in {
+        "/static/studio.webmanifest",
+        "/static/studio-icon-180.png",
+        "/static/studio-icon-192.png",
+        "/static/studio-icon-512.png",
+    })
     if not public:
         try:
             require_editor(request)
