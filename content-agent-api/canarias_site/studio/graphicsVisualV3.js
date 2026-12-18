@@ -1,3 +1,4 @@
+import {applyEditorialLayout} from './graphicsEditorialPack.js';
 // Positions follow the approved original boards; all editorial values remain independent layers.
 export const VISUAL_PALETTES={minimal:{paper:'#fff8eb',ink:'#092c43',accent:'#e5b343',card:'#edf4ef'},flat:{paper:'#fff7e7',ink:'#062f47',accent:'#ffbd22',card:'#d6eeeb'},vintage:{paper:'#f4dfbb',ink:'#572b2c',accent:'#b76439',card:'#ead1ae'},photo:{paper:'#f8f4eb',ink:'#082f49',accent:'#edb445',card:'#fffaf0'},watercolor:{paper:'#fffcf3',ink:'#164455',accent:'#efb840',card:'#ffffff'},data:{paper:'#fff9ef',ink:'#092f4c',accent:'#0e9fa8',card:'#dff1ed'},'ai-generic':{paper:'#e6f4f4',ink:'#063b57',accent:'#fac13d',card:'#ffffff'}};
 const B=(x,y,w,h,size=36)=>({x,y,w,h,size});
@@ -47,5 +48,6 @@ export function visualLayers(t,fields={},format='ig',style=t.style){
  if(format==='fb'){for(const l of layers.filter(l=>l.type==='text')){l.size*=.68;l.x=.055;l.w=.42;l.y=({kicker:.16,title:.24,detail:.46,value:.64,unit:.70,date:.84,place:.89,source:.94,link:.975})[l.id]??.70;l.h=({kicker:.045,title:.19,detail:.16,value:.14,unit:.06})[l.id]??.035;if(l.id==='unit'){l.x=.35;l.w=.14;}if(l.id==='source'||l.id==='link'){l.w=.86;l.size=14;}if(l.id==='link'){l.y=.97;l.h=.025;}if(l.id.match(/[23]$/))l.visible=false;}
   for(const l of layers.filter(l=>l.type!=='text'))Object.assign(l,{x:.52,y:.10,w:.44,h:.78});Object.assign(layers.find(l=>l.id==='frame'),{x:.49,y:0,w:.51,h:1});Object.assign(layers.find(l=>l.id==='island'),{x:.73,y:.16,w:.20,h:.24});}
  for(const l of layers.filter(l=>l.id==='icon2'||l.id==='icon3'))if(['chart','map-metric'].includes(t.composition))l.visible=false;
- return layers;
+ return applyEditorialLayout(layers,t,format);
 }
+
