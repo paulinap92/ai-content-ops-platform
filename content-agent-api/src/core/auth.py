@@ -26,8 +26,8 @@ def configured_token():
     if not token:
         from src.core.config import settings
         token = settings.editor_token.get_secret_value() if settings.editor_token else ""
-    if len(token) < 32:
-        raise HTTPException(503, "Skonfiguruj prywatny EDITOR_TOKEN (minimum 32 znaki).")
+    if len(token) < 16:
+        raise HTTPException(503, "Skonfiguruj prywatny EDITOR_TOKEN (minimum 16 znaków).")
     return token
 
 
