@@ -120,6 +120,50 @@ export function visualLayers(t,fields={},format='ig',style=t.style){
  if(format==='fb'){for(const l of layers.filter(l=>l.type==='text')){l.size*=.68;l.x=.055;l.w=.42;l.y=({kicker:.16,title:.24,detail:.46,value:.64,unit:.70,date:.84,place:.89,source:.94,link:.975})[l.id]??.70;l.h=({kicker:.045,title:.19,detail:.16,value:.14,unit:.06})[l.id]??.035;if(l.id==='unit'){l.x=.35;l.w=.14;}if(l.id==='source'||l.id==='link'){l.w=.86;l.size=14;}if(l.id==='link'){l.y=.97;l.h=.025;}if(l.id.match(/[23]$/))l.visible=false;}
   for(const l of layers.filter(l=>l.type!=='text'))Object.assign(l,{x:.52,y:.10,w:.44,h:.78});Object.assign(layers.find(l=>l.id==='frame'),{x:.49,y:0,w:.51,h:1});Object.assign(layers.find(l=>l.id==='island'),{x:.73,y:.16,w:.20,h:.24});}
  for(const l of layers.filter(l=>l.id==='icon2'||l.id==='icon3'))if(['chart','map-metric'].includes(t.composition))l.visible=false;
- return applyEditorialLayout(layers,t,format);
+ return applyPhotographyLayout(applyEditorialLayout(layers,t,format),t,format);
 }
 
+
+// Photography recipes: the source pixels are supplied by the editor, never baked into the template.
+export const PHOTOGRAPHY_PACK = [
+ {id:'cc-photo-full',label:'Full Photo · Horizonte',style:'photo',composition:'photo',art:'v2-art-costa-teide',photoSlots:1,photoBackground:'#102a32',photoOverlay:true},
+ {id:'cc-photo-magazine',label:'Travel Magazine · Reportaje',style:'minimal',composition:'editorial',art:'v2-art-teide-editorial',photoSlots:1,photoBackground:'#f7f1e7'},
+ {id:'cc-photo-postcard',label:'Vintage Postcard · Recuerdos',style:'vintage',composition:'vintage',art:'v2-art-vintage-paisaje',photoSlots:1,photoBackground:'#f0dfc0'},
+ {id:'cc-photo-collage',label:'Photo Collage · Tres miradas',style:'flat',composition:'travel',art:'v2-art-mirador',photoSlots:3,photoBackground:'#fffdf8'},
+ {id:'cc-photo-nature',label:'Nature Focus · Vida insular',style:'minimal',composition:'minimal',art:'v2-art-minimal-drago',photoSlots:1,photoBackground:'#e9eee2'},
+ {id:'cc-photo-place',label:'Descubre este lugar · Guía',style:'data',composition:'travel',art:'v2-art-costa-teide',photoSlots:1,photoBackground:'#edf5f2'},
+].map(t=>({...t,family:'photography',metaPanel:false,thumbnail:'photography/'+t.id+'.webp'}));
+
+const phText=(x,y,w,h,size,font='Arial',color='#17333a',weight=400,align='left')=>b(x,y,w,h,size,{font,fontStyle:'normal',weight,color,align});
+const phImg=(x,y,w,h)=>b(x,y,w,h,36,{fit:'cover',cropX:.5,cropY:.5});
+const phFooter={date:phText(.065,.914,.36,.027,23),place:phText(.52,.914,.415,.027,23,'Arial','#17333a',400,'right'),source:phText(.065,.947,.60,.023,19),link:phText(.64,.947,.295,.023,19,'Arial','#17333a',400,'right')};
+const phPortrait={
+ 'cc-photo-full':{photo:phImg(0,0,1,1),kicker:phText(.065,.62,.87,.038,30,'Arial','#fff4d8',700),title:phText(.065,.675,.87,.155,104,'CC Archivo','#ffffff',400),detail:phText(.07,.84,.86,.065,35,'Arial','#ffffff'),place:phText(.07,.93,.48,.03,24,'Arial','#ffffff'),date:phText(.55,.93,.38,.03,24,'Arial','#fff4d8',400,'right'),source:phText(.07,.965,.52,.025,19,'Arial','#ffffff'),link:phText(.60,.965,.33,.025,19,'Arial','#ffffff',400,'right')},
+ 'cc-photo-magazine':{kicker:phText(.065,.13,.87,.035,26,'Arial','#a05237',700),title:phText(.06,.18,.88,.17,100,'Georgia','#17333a',700),photo:phImg(.065,.375,.87,.40),detail:phText(.065,.795,.87,.10,35,'Georgia'),...phFooter},
+ 'cc-photo-postcard':{kicker:phText(.10,.145,.80,.04,26,'Arial','#9a4f38',700,'center'),photo:phImg(.085,.205,.83,.43),title:phText(.09,.66,.82,.13,90,'CC Satisfy','#7e392c',400,'center'),detail:phText(.13,.80,.74,.075,33,'Georgia','#7e392c',400,'center'),...phFooter},
+ 'cc-photo-collage':{kicker:phText(.065,.13,.87,.035,27,'Arial','#087c77',700),title:phText(.065,.18,.87,.12,78,'CC Archivo'),photo:phImg(.065,.32,.52,.45),photo2:phImg(.60,.32,.335,.217),photo3:phImg(.60,.552,.335,.218),detail:phText(.065,.79,.87,.10,34,'Arial'),...phFooter},
+ 'cc-photo-nature':{photo:phImg(.065,.17,.48,.68),kicker:phText(.575,.21,.36,.05,25,'Arial','#55734e',700),title:phText(.575,.30,.36,.19,80,'Georgia','#254635',700),detail:phText(.575,.53,.36,.25,34,'Arial','#254635'),...phFooter},
+ 'cc-photo-place':{kicker:phText(.065,.13,.87,.034,26,'Arial','#087c77',700),photo:phImg(.065,.18,.87,.39),title:phText(.065,.595,.87,.10,68,'CC Archivo','#133c46'),detail:phText(.065,.71,.87,.13,33,'Arial','#133c46'),...phFooter},
+};
+const phWide={
+ 'cc-photo-full':{photo:phImg(0,0,1,1),kicker:phText(.065,.35,.60,.055,24,'Arial','#fff4d8',700),title:phText(.065,.43,.70,.29,75,'CC Archivo','#ffffff'),detail:phText(.065,.74,.72,.10,26,'Arial','#ffffff'),place:phText(.065,.90,.38,.045,20,'Arial','#ffffff'),date:phText(.52,.90,.415,.045,20,'Arial','#ffffff',400,'right'),source:phText(.065,.955,.55,.033,15,'Arial','#ffffff'),link:phText(.64,.955,.295,.033,15,'Arial','#ffffff',400,'right')},
+ 'cc-photo-magazine':{kicker:phText(.065,.19,.40,.05,23,'Arial','#a05237',700),title:phText(.065,.28,.40,.33,68,'Georgia','#17333a',700),detail:phText(.065,.64,.40,.17,26,'Georgia'),photo:phImg(.49,.16,.445,.69)},
+ 'cc-photo-postcard':{photo:phImg(.065,.20,.49,.63),kicker:phText(.59,.22,.345,.06,22,'Arial','#9a4f38',700),title:phText(.59,.31,.345,.28,60,'CC Satisfy','#7e392c'),detail:phText(.59,.63,.345,.17,25,'Georgia','#7e392c')},
+ 'cc-photo-collage':{kicker:phText(.065,.18,.35,.05,22,'Arial','#087c77',700),title:phText(.065,.27,.35,.30,58,'CC Archivo'),detail:phText(.065,.60,.35,.20,25,'Arial'),photo:phImg(.44,.16,.30,.69),photo2:phImg(.755,.16,.18,.335),photo3:phImg(.755,.515,.18,.335)},
+ 'cc-photo-nature':{photo:phImg(.065,.18,.42,.67),kicker:phText(.52,.20,.415,.06,24,'Arial','#55734e',700),title:phText(.52,.29,.415,.28,70,'Georgia','#254635',700),detail:phText(.52,.60,.415,.20,26,'Arial','#254635')},
+ 'cc-photo-place':{photo:phImg(.065,.18,.49,.67),kicker:phText(.59,.19,.345,.05,22,'Arial','#087c77',700),title:phText(.59,.27,.345,.25,52,'CC Archivo','#133c46'),detail:phText(.59,.56,.345,.24,25,'Arial','#133c46')},
+};
+export function applyPhotographyLayout(layers,t,format){
+ if(!t.photoSlots)return layers;
+ const wide=format==='fb',square=format==='wa',story=format==='story';
+ const spec=wide?{date:phText(.065,.89,.38,.038,18),place:phText(.52,.89,.415,.038,18,'Arial','#17333a',400,'right'),source:phText(.065,.945,.55,.035,15),link:phText(.64,.945,.295,.035,15,'Arial','#17333a',400,'right'),...phWide[t.id]}:phPortrait[t.id];
+ const photo=layers.find(l=>l.id==='photo');
+ for(let i=2;i<=t.photoSlots;i++)layers.push({...photo,id:'photo'+i,label:'Fotografía '+i});
+ for(const l of layers){
+  const pos=spec[l.id];l.visible=Boolean(pos);l.panel=null;
+  if(pos)Object.assign(l,pos);
+  if(square&&pos&&l.type==='text')l.size=Math.round(l.size*.82);
+  if(story&&pos&&!(t.photoOverlay&&l.id==='photo')){l.y=.07+l.y*.88;l.h*=.88;}
+ }
+ return layers;
+}

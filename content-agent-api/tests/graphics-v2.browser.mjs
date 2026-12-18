@@ -40,11 +40,39 @@ const hashCanvas=()=>page.locator('.graphics-preview canvas').evaluate(async c=>
 const results={templates:[],originals:0,assets:catalog.assets.length,formats:4,previewExportPixelMatches:0,styles:7,errors,network:'loopback fixtures only',productionWrites:0,paidAI:0};
 async function pixelExport(name,save=false){await readyToExport();const before=await hashCanvas();const wait=page.waitForEvent('download');await button().click();const d=await wait,buffer=await readFile(await d.path());const actual=await page.evaluate(async src=>{const im=new Image();im.src=src;await im.decode();const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);const data=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data))).map(n=>n.toString(16).padStart(2,'0')).join('');},'data:image/png;base64,'+buffer.toString('base64'));assert.equal(actual,before,name);results.previewExportPixelMatches++;if(save)await writeFile(resolve(output,name),buffer);}
 try{
- await page.goto(origin+'/site/?view=templates');await page.locator('[data-graphic-id]').first().waitFor();assert.equal(await page.locator('[data-template-id]').count(),36);assert.equal(await page.locator('[data-graphic-id]').count(),114);await page.waitForFunction(()=>[...document.querySelectorAll('[data-template-id] img')].every(i=>i.src.includes('.webp')));await page.screenshot({path:resolve(output,'library-desktop.png'),fullPage:true});
+ await page.goto(origin+'/site/?view=templates');await page.locator('[data-graphic-id]').first().waitFor();assert.equal(await page.locator('[data-template-id]').count(),42);assert.equal(await page.locator('[data-graphic-id]').count(),114);await page.waitForFunction(()=>[...document.querySelectorAll('[data-template-id] img')].every(i=>i.src.includes('.webp')));await page.screenshot({path:resolve(output,'library-desktop.png'),fullPage:true});
  for(const row of catalog.originals){const dim=await page.evaluate(async src=>{const im=new Image();im.src=src;await im.decode();return [im.naturalWidth,im.naturalHeight];},origin+'/site/assets/graphics/'+row.file);assert.deepEqual(dim,[row.width,row.height]);results.originals++;}
  await page.locator('[data-template-id="news-editorial"]').click();await readyToExport();
  const stat=productChoices(recorded.observatorio,'observatorio')[0];
- for(const t of TEMPLATES){await byLabel('Szablon').selectOption(t.id);await chooseLayer('value',stat.value);await chooseLayer('unit',stat.unit);await chooseLayer('date',stat.date);await chooseLayer('source',stat.source);await readyToExport();await chooseLayer('title',t.label);await chooseLayer('detail','Las ocho islas, más cerca.');for(const f of ['ig','fb','wa','story']){await byLabel('Format').selectOption(f);await pixelExport(t.id+'-'+f+'.png',f==='wa'||t.id==='universal-watercolor');}results.templates.push(t.id);}
+ for(const t of TEMPLATES.filter(t=>!t.photoSlots)){await byLabel('Szablon').selectOption(t.id);await chooseLayer('value',stat.value);await chooseLayer('unit',stat.unit);await chooseLayer('date',stat.date);await chooseLayer('source',stat.source);await readyToExport();await chooseLayer('title',t.label);await chooseLayer('detail','Las ocho islas, más cerca.');for(const f of ['ig','fb','wa','story']){await byLabel('Format').selectOption(f);await pixelExport(t.id+'-'+f+'.png',f==='wa'||t.id==='universal-watercolor');}results.templates.push(t.id);}
+
+ // Photography opens with empty upload slots; verify independent replacement and reflow/export.
+ await byLabel('Treść').selectOption('news');
+ const ownPhoto=resolve(assets,'graphics/tourism/tenerife.png'),ownPhoto2=resolve(assets,'graphics/tourism/lanzarote.png'),ownPhoto3=resolve(assets,'graphics/tourism/playas.png');
+ for(const t of TEMPLATES.filter(t=>t.photoSlots)){
+  await byLabel('Szablon').selectOption(t.id);
+  await page.getByRole('button',{name:'Usuń zdjęcie 1',exact:true}).click();
+  assert.equal(await button().isDisabled(),true);
+  await byLabel('Własne zdjęcie').setInputFiles(ownPhoto);
+  await status().filter({hasText:'Obraz dodany'}).waitFor();
+  if(t.photoSlots===3){
+   assert.equal(await button().isDisabled(),true);
+   await byLabel('Własne zdjęcie 2').setInputFiles(ownPhoto2);
+   await status().filter({hasText:'Obraz dodany'}).waitFor();
+   await byLabel('Własne zdjęcie 3').setInputFiles(ownPhoto3);
+   await readyToExport();
+   await byLabel('Warstwa tekstowa').selectOption('photo2');
+   const prior=await hashCanvas();await byLabel('Kadr poziomo %').press('Home');assert.notEqual(await hashCanvas(),prior);
+   await byLabel('Format').selectOption('ig');
+   assert.equal(await byLabel('Kadr poziomo %').inputValue(),'0');
+   await page.getByRole('button',{name:'Usuń zdjęcie 3',exact:true}).click();assert.equal(await button().isDisabled(),true);
+   await byLabel('Własne zdjęcie 3').setInputFiles(ownPhoto3);
+  }
+  await chooseLayer('title','Canarias en imágenes');await chooseLayer('detail','Un paisaje para descubrir.');
+  for(const f of ['ig','fb','wa','story']){await byLabel('Format').selectOption(f);await pixelExport(t.id+'-'+f+'.png',f==='wa');}
+  results.templates.push(t.id);
+ }
+ await page.getByRole('button',{name:'Usuń zdjęcie 1',exact:true}).click();
  await byLabel('Treść').selectOption('events');await byLabel('Treść').selectOption('news');await byLabel('Szablon').selectOption('universal-watercolor');await readyToExport();
  for(const style of ['minimal','flat','vintage','photo','watercolor','data','ai-generic']){await byLabel('Kompozycja').selectOption(style);await pixelExport('style-'+style+'.png');}
  await byLabel('Kompozycja').selectOption('vintage');await byLabel('Ilustracja').selectOption('v2-art-barraquito');await readyToExport();await byLabel('Dekoracja').selectOption('v2-art-mojos');await byLabel('Kategoria').selectOption('food');assert.equal(await byLabel('Szablon').inputValue(),'universal-watercolor');assert.equal(await byLabel('Kompozycja').inputValue(),'vintage');
