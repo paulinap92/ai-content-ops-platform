@@ -1,3 +1,4 @@
+import {EDITORIAL_PACK} from './graphicsVisualV3.js';
 // Composition recipes reference original artwork. No replacement SVGs or generated decorations.
 export const STYLES={minimal:'Minimal',flat:'Flat',vintage:'Vintage',photo:'Photo',watercolor:'Watercolor',data:'Data','ai-generic':'AI Generic'};
 export const FAMILIES={news:'Noticias',events:'Eventos',agenda:'Agenda',plans:'Planes',maps:'Mapas flat','color-maps':'Mapas coloridos',facts:'¿Sabías que? flat','vintage-facts':'¿Sabías que? vintage',weather:'Meteorología',environment:'Calima · sismicidad · mar',observatorio:'Observatorio',food:'Gastronomía',tourism:'Playas · piscinas · rutas · miradores',seasonal:'Fiestas · Carnaval · Navidad',monthly:'Meses',universal:'Universales',discover:'Descubre la isla',symbols:'Siluetas y símbolos'};
@@ -33,6 +34,7 @@ export const TEMPLATES=[
  t('universal-ai-generic','Universal · AI Generic (ilustración existente)','universal','split','ai-generic','v2-art-playa-dorada'),
  t('discover-island','Descubre la isla · ficha editorial','discover','discover','flat','v2-art-mirador'),
  t('island-symbol','Isla y símbolo · colección original','symbols','island','minimal','v2-simbolos-teide'),
+ ...EDITORIAL_PACK,
 ];
 export const metricTemplate=t=>['facts','vintage-facts','weather','environment','observatorio'].includes(t.family)||t.id==='universal-data';
 export {visualLayers as templateLayers} from './graphicsVisualV3.js';
@@ -46,3 +48,4 @@ export function validateMap(text){
  function position(p){if(!Array.isArray(p)||p.length<2||p.length>3||p.some(v=>typeof v!=='number'||!Number.isFinite(v))||Math.abs(p[0])>180||Math.abs(p[1])>90)throw Error('Mapa: coordenadas inválidas.');if(++n>2048)throw Error('Mapa: máximo 2048 coordenadas.');}
  for(const f of g.features){const m=f.geometry;if(!m||!['Point','LineString','Polygon'].includes(m.type))throw Error('Mapa: Point, LineString o Polygon.');if(m.type==='Point')position(m.coordinates);else if(m.type==='LineString'){if(!Array.isArray(m.coordinates)||m.coordinates.length<2)throw Error('Ruta incompleta.');m.coordinates.forEach(position);}else{if(!Array.isArray(m.coordinates)||!m.coordinates.length)throw Error('Polígono vacío.');for(const ring of m.coordinates){if(!Array.isArray(ring)||ring.length<4||JSON.stringify(ring[0])!==JSON.stringify(ring.at(-1)))throw Error('Anillo abierto.');ring.forEach(position);}}}return g;
 }
+
