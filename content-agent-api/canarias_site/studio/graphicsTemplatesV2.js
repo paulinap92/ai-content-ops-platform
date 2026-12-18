@@ -1,4 +1,4 @@
-import {EDITORIAL_PACK} from './graphicsEditorialPack.js';
+import {EDITORIAL_PACK} from './graphicsVisualV3.js';
 // Composition recipes reference original artwork. No replacement SVGs or generated decorations.
 export const STYLES={minimal:'Minimal',flat:'Flat',vintage:'Vintage',photo:'Photo',watercolor:'Watercolor',data:'Data','ai-generic':'AI Generic'};
 export const FAMILIES={news:'Noticias',events:'Eventos',agenda:'Agenda',plans:'Planes',maps:'Mapas flat','color-maps':'Mapas coloridos',facts:'¿Sabías que? flat','vintage-facts':'¿Sabías que? vintage',weather:'Meteorología',environment:'Calima · sismicidad · mar',observatorio:'Observatorio',food:'Gastronomía',tourism:'Playas · piscinas · rutas · miradores',seasonal:'Fiestas · Carnaval · Navidad',monthly:'Meses',universal:'Universales',discover:'Descubre la isla',symbols:'Siluetas y símbolos'};
