@@ -4,9 +4,10 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
 from uuid import UUID, uuid4
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit, parse_qsl, urlencode
 from xml.etree import ElementTree as ET
 
 import httpx
@@ -119,24 +120,116 @@ async def save_source(session, name, url, island, active=True, expected_version=
     return {'id':key,**row.draft,'version':row.version}
 
 
-async def discover(url='', query='', island='canarias', limit=10):
+# Editorial discovery presets. One bounded provider request per click.
+NEWS_SEARCH_TOPICS = {
+    'interesting': 'novedades de interés para residentes y visitantes, cultura, naturaleza, ciencia, gastronomía, patrimonio, movilidad y apertura de lugares',
+    'culture': 'cultura exposiciones teatro música fiestas patrimonio tradiciones',
+    'food': 'gastronomía mercados productos locales restaurantes ferias gastronómicas',
+    'nature': 'naturaleza biodiversidad volcanes senderos parques medio ambiente',
+    'transport': 'transporte movilidad nuevas rutas vuelos ferris carreteras',
+    'discovery': 'ciencia descubrimientos arqueología astronomía investigación',
+    'tourism': 'turismo novedades lugares apertura museos actividades',
+    'life': 'vida local servicios públicos cambios prácticos vivienda economía local',
+}
+REGIONAL_MEDIA = ('rtvc.es', 'eldiario.es', 'cadenaser.com')
+ISLAND_MEDIA = {
+    'tenerife': ('diariodeavisos.elespanol.com',),
+    'gran-canaria': ('laprovincia.es',),
+    'lanzarote': ('lancelotdigital.com',),
+    'fuerteventura': ('noticiasfuerteventura.com',),
+    'la-palma': ('elapuron.com',),
+    'la-gomera': ('gomeranoticias.com',),
+    'el-hierro': ('gacetadelmeridiano.com',),
+    'la-graciosa': ('lancelotdigital.com',),
+}
+SEARCH_DAYS = (1, 3, 7)
+GENERIC_NEWS_PATHS = {'noticias', 'actualidad', 'portada', 'inicio', 'news', 'home', 'canarias', 'ultimas-noticias'}
+
+
+def search_parameters(query, island, limit, days, topic, source_scope):
+    scope(island)
+    if days not in SEARCH_DAYS or topic not in NEWS_SEARCH_TOPICS or source_scope not in {'all', 'media'}:
+        raise ValueError('Nieprawidłowe filtry wyszukiwania.')
+    geography = 'Islas Canarias' if island == 'canarias' else ISLANDS[island] + ', Islas Canarias'
+    phrase = f'{query.strip()[:160] or NEWS_SEARCH_TOPICS[topic]}. {geography}'
+    if query.strip() and topic != 'interesting':
+        phrase += '. ' + NEWS_SEARCH_TOPICS[topic]
+    phrase += '. Noticias recientes, artículos concretos, no portadas ni listados.'
+    params = {'query': phrase, 'topic': 'news', 'days': days, 'max_results': limit,
+              'search_depth': 'basic', 'include_answer': False, 'include_raw_content': False}
+    if source_scope == 'media':
+        domains = list(REGIONAL_MEDIA)
+        if island == 'canarias':
+            domains.extend(domain for group in ISLAND_MEDIA.values() for domain in group)
+        else:
+            domains.extend(ISLAND_MEDIA[island])
+        params['include_domains'] = list(dict.fromkeys(domains))
+    return params
+
+
+def search_results(rows, limit, days):
+    """Deduplicate review leads, never infer dates or an article's confirmed island."""
+    items, seen_urls, seen_titles = [], set(), set()
+    now = datetime.now(timezone.utc)
+    for row in rows:
+        try:
+            url = public_url(row.get('url', ''))
+        except (ValueError, AttributeError):
+            continue
+        parsed = urlsplit(url)
+        path = parsed.path.strip('/').casefold()
+        title = plain(row.get('title'), 250)
+        if not path or path in GENERIC_NEWS_PATHS or len(title) < 10:
+            continue
+        if path.split('/')[0] in {'tag', 'tags', 'category', 'categories', 'author', 'search', 'busqueda'}:
+            continue
+        title_key = ' '.join(re.findall(r'\w+', title.casefold()))
+        # Tracking parameters and fragments do not make a new candidate.
+        query = urlencode([(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+                           if not k.casefold().startswith('utm_') and k.casefold() not in {'fbclid', 'gclid'}])
+        url_key = (parsed.hostname.removeprefix('www.'), parsed.path.rstrip('/'), query)
+        if url_key in seen_urls or title_key in seen_titles:
+            continue
+        published = None
+        raw_date = row.get('published_date') or row.get('published_at')
+        if raw_date:
+            try:
+                dt = datetime.fromisoformat(str(raw_date).replace('Z', '+00:00'))
+            except ValueError:
+                try:
+                    dt = parsedate_to_datetime(str(raw_date))
+                except (ValueError, TypeError, OverflowError):
+                    dt = None
+            if dt is not None:
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                dt = dt.astimezone(timezone.utc)
+                # Compare calendar days; providers may give dates without a time.
+                if dt.date() < (now - timedelta(days=days)).date() or dt.date() > now.date():
+                    continue
+                published = dt.date().isoformat()
+        seen_urls.add(url_key)
+        seen_titles.add(title_key)
+        items.append({'title': title, 'source_url': url, 'excerpt': plain(row.get('content'), 1200),
+                      'source': parsed.hostname, 'published_at': published})
+        if len(items) >= limit:
+            break
+    return items
+
+
+async def discover(url='', query='', island='canarias', limit=10, days=3, topic='interesting', source_scope='all'):
     scope(island)
     if url:
         try:return {'items':candidates(await asyncio.to_thread(fetch_page,public_url(url)),limit),'method':'source'}
         except ET.ParseError as exc:raise ValueError('Nie można odczytać kanału RSS/Atom.') from exc
-    if not query.strip():raise ValueError('Podaj temat albo link źródła.')
+    params = search_parameters(query, island, limit, days, topic, source_scope)
     if not settings.tavily_api_key:raise HTTPException(503,'Wyszukiwanie internetowe wymaga skonfigurowanego Tavily. Dodawanie ręczne i pobieranie z linku działają niezależnie.')
     async with httpx.AsyncClient(timeout=25) as client:
         try:
-            response=await client.post('https://api.tavily.com/search',headers={'Authorization':'Bearer '+settings.tavily_api_key.get_secret_value()},json={'query':query+' '+ISLANDS[island],'max_results':limit,'search_depth':'basic','include_raw_content':False})
+            response=await client.post('https://api.tavily.com/search',headers={'Authorization':'Bearer '+settings.tavily_api_key.get_secret_value()},json=params)
             response.raise_for_status();result=response.json()
         except (httpx.HTTPError,ValueError) as exc:raise HTTPException(502,'Wyszukiwanie nie powiodło się. Spróbuj ponownie albo podaj link.') from exc
-    items=[]
-    for row in result.get('results',[])[:limit]:
-        try:url=public_url(row.get('url',''))
-        except ValueError:continue
-        items.append({'title':plain(row.get('title'),250),'source_url':url,'excerpt':plain(row.get('content'),1200)})
-    return {'items':items,'method':'search'}
+    return {'items': search_results(result.get('results', []), limit, days), 'method': 'search'}
 
 
 async def create_draft(session, *, title, description, summary, source_url, island, category, request_id):

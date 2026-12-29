@@ -148,3 +148,55 @@ def test_simple_news_generation_keeps_publication_review_but_skips_outline_revie
     snapshot=graph.get_state(config)
     assert snapshot.values['status']==expected
     assert bool(snapshot.next)==(expected=='awaiting_review')
+
+
+def test_news_search_presets_scope_and_cost():
+    params = desk.search_parameters('', 'la-graciosa', 20, 7, 'food', 'media')
+    assert params['topic'] == 'news' and params['days'] == 7
+    assert params['search_depth'] == 'basic' and params['max_results'] == 20
+    assert 'gastronomía' in params['query'] and 'La Graciosa' in params['query']
+    assert 'lancelotdigital.com' in params['include_domains']
+    for island in desk.VALID_ISLANDS:
+        assert desk.ISLAND_MEDIA[island]
+        assert desk.ISLANDS[island] in desk.search_parameters('', island, 10, 3, 'culture', 'all')['query']
+    assert 'include_domains' not in desk.search_parameters('carnaval', 'canarias', 10, 1, 'interesting', 'all')
+    with pytest.raises(ValueError):
+        desk.search_parameters('', 'canarias', 10, 99, 'interesting', 'all')
+
+
+def test_search_results_reject_homepages_old_and_duplicate_candidates():
+    from datetime import datetime, timezone, timedelta
+    today = datetime.now(timezone.utc).date().isoformat()
+    old = (datetime.now(timezone.utc) - timedelta(days=30)).date().isoformat()
+    rows = [
+        {'url':'https://example.com/', 'title':'Últimas noticias Canarias'},
+        {'url':'https://example.com/category/cultura', 'title':'Cultura de Canarias'},
+        {'url':'https://example.com/old-story', 'title':'Una noticia antigua', 'published_date':old},
+        {'url':'http://127.0.0.1/story', 'title':'This is not a public source'},
+        {'url':'https://example.com/new-story?utm_source=x', 'title':'Nueva exposición en la isla', 'published_date':today},
+        {'url':'https://example.com/new-story?utm_source=y', 'title':'Otro titular del mismo artículo'},
+        {'url':'https://other.example/story', 'title':'Nueva exposición en la isla'},
+        {'url':'https://example.com/no-date', 'title':'Una noticia sin fecha detectable'},
+    ]
+    result = desk.search_results(rows, 20, 3)
+    assert len(result) == 2
+    assert result[0]['published_at'] == today and result[0]['source'] == 'example.com'
+    assert result[1]['published_at'] is None
+
+
+@pytest.mark.asyncio
+async def test_tavily_discover_one_request_with_filters(monkeypatch):
+    calls = []
+    class Client:
+        def __init__(self, **kw): pass
+        async def __aenter__(self): return self
+        async def __aexit__(self, *args): pass
+        async def post(self, url, **kw):
+            calls.append(kw['json'])
+            return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {'results': []})
+    monkeypatch.setattr(desk.httpx, 'AsyncClient', Client)
+    monkeypatch.setattr(desk, 'settings', SimpleNamespace(tavily_api_key=SimpleNamespace(get_secret_value=lambda: 'test')))
+    assert (await desk.discover(island='el-hierro', topic='nature', days=1, source_scope='media'))['items'] == []
+    assert len(calls) == 1
+    assert calls[0]['days'] == 1 and 'El Hierro' in calls[0]['query']
+    assert 'gacetadelmeridiano.com' in calls[0]['include_domains']
