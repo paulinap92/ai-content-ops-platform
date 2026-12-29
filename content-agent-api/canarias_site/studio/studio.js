@@ -1,7 +1,7 @@
 import {createVisualStudio} from './visualStudio.js';
 import {createInspector,renderMonth} from "./inspector.js";
 import {renderEditorialText} from "./editorialText.js";
-import {recordPhotoControls, imageKeys, preparePhoto} from "./recordPhotos.js";
+import {recordPhotoControls, imageKeys, preparePhoto, recordImagePatch} from "./recordPhotos.js";
 import {createSocialTemplates} from "./socialTemplates.js";
 const $ = (id) => document.getElementById(id);
 const base = location.pathname.replace(/\/$/, "");
@@ -55,6 +55,10 @@ const labels = {
   image_credit: "Autor / prawa do zdjęcia",
   image_license:"Licencja / zgoda autora",
   image_source_url: "Źródło zdjęcia",
+  image_license_url: "Adres warunków licencji / zgody",
+  image_title: "Tytuł oryginalnego zdjęcia",
+  image_rights_status: "Weryfikacja praw do tego zdjęcia",
+  image_changes: "Modyfikacje zdjęcia",
   source_url: "Źródło informacji",
   url: "Adres strony",
   website: "Strona internetowa",
@@ -1064,7 +1068,7 @@ for(const [id,delta] of [["calendar-prev",-1],["calendar-next",1],["calendar-tod
 function applyRecordImage(image, expectedIdentity) {
   if (!state.record || expectedIdentity && JSON.stringify(state.record.identity) !== expectedIdentity)
     throw new Error('Wybrany wpis zmienił się. Zdjęcie pozostało w bibliotece; wybierz je ponownie do właściwego wpisu.');
-  state.record.draft = {...recordPayload(), image_url: image.url, image_alt: image.alt || '', image_credit: image.credit || '', image_source_url: image.source_url || '', image_origin:image.url?'studio-library':'', image_removed:!image.url, image_license:image.license||recordPayload().image_license||''};
+  state.record.draft = {...recordPayload(), ...recordImagePatch(image)};
   renderRecord(); state.dirty = true;
   $("record-status").textContent = 'Niezapisane zmiany · zdjęcie jest przypisane do szkicu';
 }
