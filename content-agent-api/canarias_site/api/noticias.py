@@ -1,6 +1,7 @@
 """Authenticated Noticias acquisition and private drafts in the existing Studio."""
 import asyncio
 from uuid import UUID
+from typing import Literal
 
 from fastapi import APIRouter, Query
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -27,9 +28,12 @@ class Discover(Input):
     query:str=Field(default='',max_length=300)
     island:str='canarias'
     limit:int=Field(default=10,ge=1,le=20)
+    days:Literal[1,3,7]=3
+    topic:Literal['interesting','culture','food','nature','transport','discovery','tourism','life']='interesting'
+    source_scope:Literal['all','media']='all'
     @model_validator(mode='after')
     def one_input(self):
-        if bool(self.url)==bool(self.query.strip()):raise ValueError('Podaj temat albo jeden adres źródła.')
+        if self.url and self.query.strip():raise ValueError('Podaj temat albo jeden adres źródła.')
         return self
 
 class Extract(Input):

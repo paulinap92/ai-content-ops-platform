@@ -45,7 +45,12 @@ await page.route('**/*',async route=>{
 });
 try{
  await page.goto(EDITOR+'/?view=noticias');await page.getByText('Wybierz materiał albo napisz własną wiadomość.',{exact:true}).waitFor();
- await page.locator('#noticias-island').selectOption('tenerife');await page.locator('#noticias-discover').click();
+ await page.locator('#noticias-island').selectOption('tenerife');
+ await page.locator('#noticias-topic').selectOption('food');await page.locator('#noticias-days').selectOption('7');
+ await page.locator('#noticias-source-scope').selectOption('media');await page.locator('#noticias-search').click();
+ await page.getByRole('button',{name:'Przygotuj wiadomość na podstawie materiału'}).waitFor();
+ assert.deepEqual(writes.find(w=>w.path==='/site/api/noticias/discover').body,{query:'',island:'tenerife',limit:20,topic:'food',days:7,source_scope:'media'});
+ await page.locator('#noticias-discover').click();
  await page.getByRole('button',{name:'Przygotuj wiadomość na podstawie materiału'}).waitFor();
  assert.equal(await page.locator('#noticias-results img').count(),0,'source titles enter the DOM as text');
  await page.getByRole('button',{name:'Przygotuj wiadomość na podstawie materiału'}).click();
