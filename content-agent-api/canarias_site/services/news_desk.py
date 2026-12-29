@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import re
+import unicodedata
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from uuid import UUID, uuid4
@@ -24,6 +25,18 @@ from src.core.config import settings
 CATEGORIES = {'transport':'Transport','environment':'Środowisko','culture':'Kultura','science':'Nauka','tourism':'Turystyka','society':'Społeczeństwo','other':'Inne'}
 ISLANDS = {'canarias':'Całe Kanary','tenerife':'Tenerife','gran-canaria':'Gran Canaria','lanzarote':'Lanzarote','fuerteventura':'Fuerteventura','la-palma':'La Palma','la-gomera':'La Gomera','el-hierro':'El Hierro','la-graciosa':'La Graciosa'}
 BUILTINS = [
+    ('Instituto de Astrofísica de Canarias','canarias','https://www.iac.es/es/divulgacion/noticias?mode=news_list_simple'),
+    ('Universidad de La Laguna','tenerife','https://www.ull.es/portal/noticias/feed/'),
+    ('Diario de Tenerife · Cabildo','tenerife','https://www.diariodetenerife.info/feed/'),
+    ('Escuela de Ingeniería ULPGC','gran-canaria','https://eiic.ulpgc.es/feed/'),
+    ('Ayuntamiento de Teguise','canarias','https://teguise.es/feed/'),
+    ('Lancelot Digital','lanzarote','https://www.lancelotdigital.com/lanzarote?format=feed&type=rss'),
+    ('Canarias Ahora','canarias','https://www.eldiario.es/rss/canariasahora/'),
+    ('Noticias Fuerteventura','fuerteventura','https://www.noticiasfuerteventura.com/fuerteventura'),
+    ('El Apurón','la-palma','https://elapuron.com/feed/'),
+    ('Gomera Noticias','la-gomera','https://www.gomeranoticias.com/feed/'),
+    ('Gaceta del Meridiano','el-hierro','https://gacetadelmeridiano.com/feed/'),
+    ('Diario de Avisos','tenerife','https://diariodeavisos.elespanol.com/feed/'),
     ('Gobierno de Canarias','canarias','https://www3.gobiernodecanarias.org/noticias/feed'),
     ('Webtenerife','tenerife','https://www.webtenerife.com/blogcorporativo/'),
     ('Turismo de Gran Canaria','gran-canaria','https://www.grancanaria.com/turismo/es/area-profesional/noticias/'),
@@ -78,23 +91,37 @@ def candidates(page, limit=10):
             url = link.get('href') or link.text if link is not None else ''
             title = values.get('title')
             excerpt = next((values[k].text for k in ('description','summary','content') if k in values), '')
-            items.append({'title':plain(title.text if title is not None else '',250),'source_url':urljoin(page['url'],url or ''),'excerpt':plain(excerpt,1200)})
+            items.append({'title':plain(title.text if title is not None else '',250),'source_url':urljoin(page['url'],url or ''),'excerpt':plain(excerpt,1200),'published_at':next((values[k].text for k in ('pubDate','published','date') if k in values),None)})
     else:
         soup = BeautifulSoup(raw,'html.parser')
+        if (urlsplit(page['url']).hostname or '').removeprefix('www.') == 'iac.es':
+            for tr in soup.select('tbody tr'):
+                anchor = tr.select_one('.views-field-title a[href]')
+                stamp = tr.select_one('time[datetime]')
+                if anchor and stamp:
+                    items.append({'title':plain(anchor.get_text(),250),'source_url':urljoin(page['url'],anchor['href']),'excerpt':'','published_at':stamp['datetime']})
+            return items[:limit]
         article = soup.find('article')
         if article and article.find('h1'):
             material = extract(page)
             items.append({'title':material['title'],'source_url':page['url'],'excerpt':material['material'][:1200]})
-        for tag in soup(['nav','header','footer','aside','script','style']):tag.decompose()
-        for anchor in soup.select('h2 a[href],h3 a[href],article a[href]'):
+        for tag in soup(['nav','footer','aside','script','style']):tag.decompose()
+        for header in soup.find_all('header'):
+            if not header.find_parent('article'): header.decompose()
+        for anchor in soup.select('h2 a[href],h3 a[href]'):
             url = urljoin(page['url'],anchor.get('href',''))
             if urlsplit(url).hostname != urlsplit(page['url']).hostname:continue
+            if urlsplit(url).path.rstrip('/') == urlsplit(page['url']).path.rstrip('/'):continue
             title = plain(anchor.get_text(),250)
-            if len(title)>=10:items.append({'title':title,'source_url':url,'excerpt':''})
+            card = anchor.find_parent(['article','li'])
+            stamp = card.select_one('time[datetime]:not([itemprop="dateModified"]):not([itemprop="startDate"]):not([itemprop="endDate"]):not(.updated)') if card and len(card.select('h2,h3')) == 1 else None
+            paragraph = card.find('p') if card else None
+            if len(title)>=10:items.append({'title':title,'source_url':url,'excerpt':plain(paragraph.get_text(),400) if paragraph else '', 'published_at':stamp['datetime'] if stamp else None})
     unique = {}
     for item in items:
         try: item['source_url']=public_url(item['source_url'])
         except ValueError:continue
+        if item.get('published_at') is None: item.pop('published_at',None)
         if item['title']:unique.setdefault(item['source_url'],item)
     return list(unique.values())[:limit]
 
@@ -181,7 +208,7 @@ def search_results(rows, limit, days):
         title = plain(row.get('title'), 250)
         if not path or path in GENERIC_NEWS_PATHS or len(title) < 10:
             continue
-        if path.split('/')[0] in {'tag', 'tags', 'category', 'categories', 'author', 'search', 'busqueda'}:
+        if set(path.split('/')) & {'tag', 'tags', 'category', 'categories', 'categoria', 'categorias', 'author', 'search', 'busqueda', 'etiqueta', 'etiquetas'}:
             continue
         title_key = ' '.join(re.findall(r'\w+', title.casefold()))
         # Tracking parameters and fragments do not make a new candidate.
@@ -211,10 +238,98 @@ def search_results(rows, limit, days):
         seen_urls.add(url_key)
         seen_titles.add(title_key)
         items.append({'title': title, 'source_url': url, 'excerpt': plain(row.get('content'), 1200),
-                      'source': parsed.hostname, 'published_at': published})
+                      'source': row.get('source') or parsed.hostname, 'published_at': published})
         if len(items) >= limit:
             break
     return items
+
+
+
+def _fold(value):
+    return ''.join(c for c in unicodedata.normalize('NFKD', str(value).casefold()) if not unicodedata.combining(c))
+
+
+_TOPIC_WORDS = {
+    'culture': 'cultur exposicion teatro musica fiesta patrimonio tradicion carnaval concierto opera museo festival'.split(),
+    'food': 'gastronom mercado restaurante feria producto cocina queso vino'.split(),
+    'nature': 'naturaleza biodivers volc sender parques medio ambiente fauna flora cetace'.split(),
+    'transport': 'transporte movilidad ruta vuelo ferry ferri carretera guagua aeropuerto puerto'.split(),
+    'discovery': 'ciencia descubr arqueolog astronom investig universidad espacio telescop'.split(),
+    'tourism': 'turismo apertura museo actividad visitante playa sender'.split(),
+    'life': 'servicio vivienda economia local salud educacion comercio'.split(),
+}
+_GEOGRAPHY = {'tenerife': ('tenerife','tinerfen','la laguna'), 'gran-canaria': ('gran canaria','grancanaria','las palmas de gran canaria'), 'lanzarote': ('lanzarote','conejero','teguise'), 'fuerteventura': ('fuerteventura','majorero'), 'la-palma': ('la palma','palmero'), 'la-gomera': ('la gomera','gomero'), 'el-hierro': ('el hierro','herreno'), 'la-graciosa': ('la graciosa',)}
+
+
+def _local_rank(items, query, topic, limit):
+    terms = [t for t in re.findall(r'\w+', _fold(query)) if len(t) > 2 and t not in {'los','las','del','para','con','una','que'}]
+    words = _TOPIC_WORDS.get(topic, [word for key, group in _TOPIC_WORDS.items() if key != 'life' for word in group])
+    scored = []
+    for item in items:
+        title = _fold(item['title'])
+        material = title + ' ' + _fold(item.get('excerpt',''))
+        matches = sum(term in material for term in terms)
+        hits = sum(word in material for word in words)
+        if terms and not matches:
+            continue
+        if not terms and topic != 'interesting' and not hits:
+            continue
+        if not terms and topic == 'interesting' and not hits:
+            continue
+        routine = sum(word in title for word in ('licitacion','subvencion','convocatoria de empleo','pleno ordinario','adjudicacion'))
+        score = 8 * matches + 3 * hits - 3 * routine
+        scored.append((bool(item.get('published_at')), score, item.get('published_at') or '', item))
+    scored.sort(key=lambda row: row[:3], reverse=True)
+    selected, leftovers, counts = [], [], {}
+    for _, _, _, item in scored:
+        host = urlsplit(item['source_url']).hostname
+        if counts.get(host, 0) >= max(2,limit//3):
+            leftovers.append(item)
+        else:
+            selected.append(item)
+            counts[host] = counts.get(host,0) + 1
+    return (selected + leftovers)[:limit]
+
+
+async def discover_sources(session, query='', island='canarias', limit=10, days=3, topic='interesting', source_scope='all'):
+    search_parameters(query,island,limit,days,topic,source_scope)
+    registry = (await sources(session))['items']
+    domains = set(REGIONAL_MEDIA + tuple(domain for group in ISLAND_MEDIA.values() for domain in group))
+    def is_media(url):
+        host = (urlsplit(url).hostname or '').removeprefix('www.')
+        return any(host == d or host.endswith('.'+d) for d in domains)
+    selected = [s for s in registry if s['active'] and (island == 'canarias' or s['island'] in (island,'canarias') or (island == 'la-graciosa' and s['island'] == 'lanzarote')) and (source_scope == 'all' or is_media(s['url']))][:24]
+    gate = asyncio.Semaphore(8)
+
+    async def collect(source):
+        async with gate:
+            page = await asyncio.to_thread(fetch_page,public_url(source['url']))
+            rows = []
+            for item in candidates(page, 40):
+                if island != 'canarias' and source['island'] != island:
+                    if not any(term in _fold(item['title']+' '+item.get('excerpt','')) for term in _GEOGRAPHY[island]):
+                        continue
+                rows.append({'url':item['source_url'],'title':item['title'],'content':item.get('excerpt',''),'published_at':item.get('published_at'),'source':source['name']})
+            return rows
+
+    tasks = {asyncio.create_task(collect(s)):s for s in selected}
+    done, pending = await asyncio.wait(tasks,timeout=22) if tasks else (set(),set())
+    rows, report = [], []
+    for task, source in tasks.items():
+        if task in pending:
+            task.cancel()
+            report.append({'name':source['name'],'ok':False,'count':0})
+            continue
+        try:
+            found = task.result()
+            rows.extend(found)
+            report.append({'name':source['name'],'ok':True,'count':len(found)})
+        except Exception:
+            report.append({'name':source['name'],'ok':False,'count':0})
+    if pending:
+        await asyncio.gather(*pending,return_exceptions=True)
+    items = _local_rank(search_results(rows,len(rows),days),query,topic,limit)
+    return {'items':items,'method':'sources','sources':report}
 
 
 async def discover(url='', query='', island='canarias', limit=10, days=3, topic='interesting', source_scope='all'):
