@@ -30,7 +30,7 @@ BUILTINS = [
     ('Diario de Tenerife · Cabildo','tenerife','https://www.diariodetenerife.info/feed/'),
     ('Escuela de Ingeniería ULPGC','gran-canaria','https://eiic.ulpgc.es/feed/'),
     ('Ayuntamiento de Teguise','canarias','https://teguise.es/feed/'),
-    ('Lancelot Digital','canarias','https://www.lancelotdigital.com/lanzarote?format=feed&type=rss'),
+    ('Lancelot Digital','lanzarote','https://www.lancelotdigital.com/lanzarote?format=feed&type=rss'),
     ('Canarias Ahora','canarias','https://www.eldiario.es/rss/canariasahora/'),
     ('Noticias Fuerteventura','fuerteventura','https://www.noticiasfuerteventura.com/fuerteventura'),
     ('El Apurón','la-palma','https://elapuron.com/feed/'),
@@ -105,14 +105,18 @@ def candidates(page, limit=10):
         if article and article.find('h1'):
             material = extract(page)
             items.append({'title':material['title'],'source_url':page['url'],'excerpt':material['material'][:1200]})
-        for tag in soup(['nav','header','footer','aside','script','style']):tag.decompose()
-        for anchor in soup.select('h2 a[href],h3 a[href],article a[href]'):
+        for tag in soup(['nav','footer','aside','script','style']):tag.decompose()
+        for header in soup.find_all('header'):
+            if not header.find_parent('article'): header.decompose()
+        for anchor in soup.select('h2 a[href],h3 a[href]'):
             url = urljoin(page['url'],anchor.get('href',''))
             if urlsplit(url).hostname != urlsplit(page['url']).hostname:continue
+            if urlsplit(url).path.rstrip('/') == urlsplit(page['url']).path.rstrip('/'):continue
             title = plain(anchor.get_text(),250)
             card = anchor.find_parent(['article','li'])
             stamp = card.select_one('time[datetime]:not([itemprop="dateModified"]):not([itemprop="startDate"]):not([itemprop="endDate"]):not(.updated)') if card and len(card.select('h2,h3')) == 1 else None
-            if len(title)>=10:items.append({'title':title,'source_url':url,'excerpt':'','published_at':stamp['datetime'] if stamp else None})
+            paragraph = card.find('p') if card else None
+            if len(title)>=10:items.append({'title':title,'source_url':url,'excerpt':plain(paragraph.get_text(),400) if paragraph else '', 'published_at':stamp['datetime'] if stamp else None})
     unique = {}
     for item in items:
         try: item['source_url']=public_url(item['source_url'])
@@ -294,7 +298,7 @@ async def discover_sources(session, query='', island='canarias', limit=10, days=
     def is_media(url):
         host = (urlsplit(url).hostname or '').removeprefix('www.')
         return any(host == d or host.endswith('.'+d) for d in domains)
-    selected = [s for s in registry if s['active'] and (island == 'canarias' or s['island'] in (island,'canarias')) and (source_scope == 'all' or is_media(s['url']))][:24]
+    selected = [s for s in registry if s['active'] and (island == 'canarias' or s['island'] in (island,'canarias') or (island == 'la-graciosa' and s['island'] == 'lanzarote')) and (source_scope == 'all' or is_media(s['url']))][:24]
     gate = asyncio.Semaphore(8)
 
     async def collect(source):
@@ -302,7 +306,7 @@ async def discover_sources(session, query='', island='canarias', limit=10, days=
             page = await asyncio.to_thread(fetch_page,public_url(source['url']))
             rows = []
             for item in candidates(page, 40):
-                if island != 'canarias' and source['island'] == 'canarias':
+                if island != 'canarias' and source['island'] != island:
                     if not any(term in _fold(item['title']+' '+item.get('excerpt','')) for term in _GEOGRAPHY[island]):
                         continue
                 rows.append({'url':item['source_url'],'title':item['title'],'content':item.get('excerpt',''),'published_at':item.get('published_at'),'source':source['name']})

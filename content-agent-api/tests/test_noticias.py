@@ -238,3 +238,11 @@ def test_iac_discovery_takes_dates_from_table():
     result = desk.candidates(page)
     assert result[0]['published_at'] == '2024-12-01T10:00:00Z'
     assert result[0]['source_url'].endswith('/ciencia')
+
+
+def test_article_header_in_news_listing_is_preserved():
+    page = {'url':'https://example.com/fuerteventura','content_type':'text/html',
+            'html':'<header><h2><a href="/home">Navigate elsewhere</a></h2></header><article><header><h2><a href="/fuerteventura/concierto">Concierto en Fuerteventura</a></h2></header><p>Música y cultura</p><time datetime="2024-12-01T10:00:00Z">01/12/2024</time></article>'}
+    results = desk.candidates(page)
+    assert len(results) == 1
+    assert results[0]['published_at'] == '2024-12-01T10:00:00Z'
