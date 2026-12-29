@@ -200,3 +200,41 @@ async def test_tavily_discover_one_request_with_filters(monkeypatch):
     assert len(calls) == 1
     assert calls[0]['days'] == 1 and 'El Hierro' in calls[0]['query']
     assert 'gacetadelmeridiano.com' in calls[0]['include_domains']
+
+
+@pytest.mark.asyncio
+async def test_local_discovery_filters_date_topic_island_and_isolates_failures(monkeypatch):
+    from datetime import datetime, timezone, timedelta
+    today = datetime.now(timezone.utc).isoformat()
+    old = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
+
+    async def sources(session):
+        return {'items':[
+            {'name':'Regional','island':'canarias','url':'https://example.com/feed','active':True},
+            {'name':'Broken','island':'tenerife','url':'https://broken.example/feed','active':True},
+            {'name':'Disabled','island':'tenerife','url':'https://disabled.example/feed','active':False},
+        ]}
+    def fetch(url):
+        if 'broken' in url:
+            raise OSError('network')
+        assert 'disabled' not in url
+        xml = f"""<rss><channel>
+        <item><title>Nueva exposición en Tenerife</title><link>https://example.com/story</link><pubDate>{today}</pubDate></item>
+        <item><title>Festival antiguo en Tenerife</title><link>https://example.com/old</link><pubDate>{old}</pubDate></item>
+        <item><title>Concierto en La Palma</title><link>https://example.com/palma</link><pubDate>{today}</pubDate></item>
+        <item><title>Carretera de Tenerife</title><link>https://example.com/road</link><pubDate>{today}</pubDate></item>
+        </channel></rss>"""
+        return {'url':url,'html':xml,'content_type':'application/rss+xml'}
+    monkeypatch.setattr(desk,'sources',sources)
+    monkeypatch.setattr(desk,'fetch_page',fetch)
+    result = await desk.discover_sources(None,island='tenerife',topic='culture')
+    assert [r['title'] for r in result['items']] == ['Nueva exposición en Tenerife']
+    assert result['items'][0]['published_at'] == today[:10]
+    assert [s['ok'] for s in result['sources']] == [True,False]
+
+
+def test_iac_discovery_takes_dates_from_table():
+    page = {'url':'https://www.iac.es/es/divulgacion/noticias?mode=news_list_simple','content_type':'text/html','html':'<table><tbody><tr><td class="views-field-title"><a href="/es/divulgacion/noticias/ciencia">Nuevo descubrimiento astronómico</a></td><td><time datetime="2024-12-01T10:00:00Z">01/12/2024</time></td></tr></tbody></table>'}
+    result = desk.candidates(page)
+    assert result[0]['published_at'] == '2024-12-01T10:00:00Z'
+    assert result[0]['source_url'].endswith('/ciencia')

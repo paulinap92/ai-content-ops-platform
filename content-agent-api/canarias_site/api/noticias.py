@@ -30,6 +30,7 @@ class Discover(Input):
     limit:int=Field(default=10,ge=1,le=20)
     days:Literal[1,3,7]=3
     topic:Literal['interesting','culture','food','nature','transport','discovery','tourism','life']='interesting'
+    method:Literal['search','sources']='search'
     source_scope:Literal['all','media']='all'
     @model_validator(mode='after')
     def one_input(self):
@@ -63,7 +64,12 @@ async def source(payload:Source,session:Session):
 
 @router.post('/discover')
 async def discover(payload:Discover,session:Session):
-    try:return await service.discover(**payload.model_dump())
+    try:
+        params=payload.model_dump(exclude={'method'})
+        if not payload.url and (payload.method == 'sources' or not settings.tavily_api_key):
+            params.pop('url')
+            return await service.discover_sources(session,**params)
+        return await service.discover(**params)
     except Exception as exc:translate_error(exc)
 
 @router.post('/extract')
