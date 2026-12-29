@@ -66,7 +66,7 @@ def validate_payload(identity: dict, payload: dict) -> dict:
         return normalize_settings(value)
     if not str(value.get("name") or value.get("title") or "").strip():
         raise ValueError("Tytuł jest wymagany.")
-    for field in ("url", "source_url", "image_url", "image_source_url", "website"):
+    for field in ("url", "source_url", "image_url", "image_source_url", "image_license_url", "website"):
         url = value.get(field)
         if url and (not isinstance(url, str) or not re.match(r"^https?://[^\s]+$", url)):
             raise ValueError(f"{field}: wymagany pełny adres https:// lub http://")

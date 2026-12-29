@@ -207,6 +207,8 @@ try{
  await page.getByRole('button',{name:'Zdjęcia i galeria',exact:true}).click();
  await page.locator('[data-key="image_alt"]').fill('Vista del Teide');
  await page.locator('[data-key="image_credit"]').fill('Paulina');
+ await page.locator('[data-key="image_license"]').fill('CC BY-SA 4.0');
+ await page.locator('[data-key="image_rights_status"]').selectOption('verified');
  const photosBefore=uploaded.length,writesBefore=writes.length;
  await page.getByRole('button',{name:'Wybierz zdjęcie z biblioteki',exact:true}).click();
  await page.getByRole('dialog',{name:'Wybierz zdjęcie do wpisu'}).waitFor();
@@ -221,7 +223,9 @@ try{
  assert.equal(uploaded.length,photosBefore+1);assert.equal(writes.at(-1).path,'/site/api/media');
  assert.equal(writes.at(-1).body.alt,'Vista del Teide');assert.equal(writes.at(-1).body.credit,'Paulina');
  assert.equal(await page.locator('[data-key="description"]').inputValue(),'Mi texto sin guardar.','upload keeps entered article text');
- assert.equal(await page.locator('[data-key="image_credit"]').inputValue(),'Paulina','entered credit survives reuse of a deduplicated library file');
+ assert.equal(await page.locator('[data-key="image_credit"]').inputValue(),'','a new upload must not inherit previous file credit');
+ assert.equal(await page.locator('[data-key="image_license"]').inputValue(),'','a new upload must not inherit previous licence');
+ assert.equal(await page.locator('[data-key="image_rights_status"]').inputValue(),'unverified','new image needs its own rights review');
  await page.locator('[data-key="image_credit"]').fill('Paulina');
  await page.locator('#preview').click();await page.locator('#preview-dialog[open]').waitFor();
  assert.match(await page.locator('#preview-content').innerText(),/Mi texto sin guardar/);assert.match(await page.locator('#preview-content').innerText(),/Paulina/);

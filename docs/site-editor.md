@@ -40,11 +40,11 @@ The canonical model was extracted from backend commit
 ## Dodawanie zdjęcia do artykułu, miejsca lub wydarzenia
 
 1. Otwórz **Edycja strony**, wybierz wyspę, sekcję i wpis (lub **+ Dodaj**).
-2. W formularzu znajdź **Zdjęcie wpisu**. Wpisz opis alternatywny i autora/prawa.
+2. W formularzu znajdź **Zdjęcie wpisu**.
 3. Kliknij **Wgraj zdjęcie z komputera** albo **Wybierz zdjęcie z biblioteki**.
    Wybór z biblioteki otwiera miniatury bez opuszczania wpisu. Możesz wyszukać
    nazwę, miejsce lub folder i przełączyć wybraną wyspę na wszystkie wyspy.
-4. Sprawdź zdjęcie w formularzu. Następnie **Zapisz treść roboczą** →
+4. Sprawdź zdjęcie w formularzu. Dla wybranego pliku uzupełnij alt, autora, źródło, licencję i jej adres; zaznacz zweryfikowane wyłącznie po sprawdzeniu podstawy do publikacji. Podmiana/usunięcie nie zachowuje praw poprzedniego zdjęcia; kadrowanie wymaga ponownego potwierdzenia warunków. Następnie **Zapisz treść roboczą** →
    **Podgląd i zmiany** → **Opublikuj treść** (dla kalendarza: **Opublikuj wydarzenie**).
 
 Wybór lub wgranie nie zapisuje i nie publikuje wpisu automatycznie. Zachowuje
@@ -89,7 +89,7 @@ katalogu Drive, nie jest drugim obowiązkowym etapem dodawania zdjęcia do wpisu
 - Transport ma osobną pozycję Transporte: lotniska, porty, promy, przystanki i linie TITSA oraz TILP.
 - Calendario filtruje miesięczne wpisy po miejscowości, kategorii, publikacji, datach i tekście. Ręczne `Dodaj` oraz `Wydarzenia → Do wersji roboczej strony` zapisują szkic. Dopiero `Opublikuj wydarzenie` udostępnia treść na stronie; importowany szkic otwiera się po swoim kluczu, a nie jako przypadkowy pierwszy wpis.
 - Clima udostępnia wykresy: punkt / miejscowość, pogoda lub jakość powietrza, wielkość, zakres dat i przedział. Dodatkowo dostępne są tabela wykresu i CSV. Geología pokazuje zdarzenia sejsmiczne. Turismo udostępnia miesięczny wykres pasażerów i podział lotów według zapisanych serii; dane dotyczą wyspy, a nie miasta. Braki w szeregu nie są interpolowane. Domyślnie agregacja oznacza średnią zapisanych wartości w dniu UTC, nie nowy oficjalny wskaźnik meteorologiczny.
-- Jedyna zakładka Zdjęcia otwiera katalog folderów: indeks Google Drive / źródła oraz trwałe pliki przesłane do biblioteki strony. Oryginały Drive pozostają na Drive. Użycie zdjęcia Drive we wpisie kopiuje wybrany plik do publicznej biblioteki po wyraźnym kliknięciu, nie przenosi oryginału. Katalog metadanych nie oznacza, że źródło jest połączone; stan połączenia jest wyświetlany. JPEG/PNG/WebP do 20 MB są w przeglądarce zmniejszane do maks. 1920 px i JPEG, a wynik ma limit 5 MB. Podpis autora i alt można wpisać przed wgraniem. Wybór zdjęcia przypisuje je do otwartego formularza, wymagającego osobnego zapisu i publikacji.
+- Jedyna zakładka Zdjęcia otwiera katalog folderów: indeks Google Drive / źródła oraz trwałe pliki przesłane do biblioteki strony. Oryginały Drive pozostają na Drive. Użycie zdjęcia Drive we wpisie kopiuje wybrany plik do publicznej biblioteki po wyraźnym kliknięciu, nie przenosi oryginału. Katalog metadanych nie oznacza, że źródło jest połączone; stan połączenia jest wyświetlany. JPEG/PNG/WebP do 20 MB są w przeglądarce zmniejszane do maks. 1920 px i JPEG, a wynik ma limit 5 MB. Podpis autora i alt wpisz po wybraniu/wgraniu konkretnego pliku; weryfikacja praw nie przechodzi automatycznie na nowe zdjęcie. Wybór zdjęcia przypisuje je do otwartego formularza, wymagającego osobnego zapisu i publikacji.
 - Gdy R2 nie jest skonfigurowane, biblioteka korzysta z addytywnej tabeli `design.cc_studio_assets` w istniejącej bazie. Limit tej biblioteki to 100 MB, pliki są deduplikowane według SHA256. Publiczny backend udostępnia wyłącznie konkretne obrazy pod `/api/media/{sha256}`; administracja wymaga dotychczasowej sesji. Przesłanie do biblioteki udostępnia sam plik pod publicznym adresem, co jest opisane przy wgrywaniu. Nie tworzy nowej płatnej usługi.
 - Dodawanie punktów jest częścią Live: wybierz wyspę i źródło, kliknij `Dodaj punkt`, wpisz dane i `Zapisz i włącz punkt`. Osobna pozycja Własne punkty Live została usunięta. Koordynator korzysta wyłącznie z opublikowanej konfiguracji, a wyniki zapisuje dotychczasowym mechanizmem z blokadą lidera. Edycja szkicu nie zmienia aktywnego punktu. Ukrycie i publikacja wyłączają punkt w następnym cyklu; dotychczasowe pomiary pozostają. Limit 30 własnych punktów obejmuje całą bibliotekę konfiguracji. Pomiar modelowy pojawi się po udanym odświeżeniu, nie natychmiast po zapisaniu punktu. Ten formularz nie tworzy stacji IGN ani danych sejsmicznych.
 

@@ -1,5 +1,21 @@
 // Contextual photo controls reuse the same protected library and upload API.
-const imageKeys = new Set(['image_url', 'image_alt', 'image_credit', 'image_source_url','image_license']);
+const imageKeys = new Set(['image_url', 'image_alt', 'image_credit', 'image_source_url','image_license', 'image_license_url', 'image_rights_status', 'image_title', 'image_changes', 'image_author']);
+/** A replacement never inherits the previous file's ownership or verification. */
+export function recordImagePatch(image) {
+  const url = image.url || '';
+  return {
+    image_url: url, image_alt: url ? image.alt || '' : '',
+    image_credit: url ? image.credit || '' : '',
+    image_source_url: url ? image.source_url || '' : '',
+    image_license: url ? image.license || '' : '',
+    image_license_url: url ? image.license_url || '' : '',
+    image_title: url ? image.title || '' : '',
+    image_changes: url ? image.changes || '' : '',
+    image_author: '', image_rights_status: url ? 'unverified' : '',
+    image_origin: url ? 'studio-library' : '', image_removed: !url,
+    image_temporary: false, image_resolved_from_source: false
+  };
+}
 export {imageKeys};
 const slug = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll(' ', '-');
 const publicImage = value => /^https?:\/\//i.test(value || '');
@@ -73,7 +89,7 @@ export function recordPhotoControls({item, node, field, api, payload, apply, mes
     const draft=payload(),r=await photoRequest('/site/api/media/file?'+new URLSearchParams({url:draft.image_url}));
     const blob=await r.blob(),prepared=await preparePhoto(new File([blob],'kadrowane.jpg',{type:blob.type}),{ratio:cropSelect.value,x:Number(cropX.value),y:Number(cropY.value)});
     const saved=await api('/media',{method:'POST',body:JSON.stringify({island:item.identity.island,...prepared,alt:draft.image_alt||'',credit:draft.image_credit||''})});
-    apply({...saved,license:draft.image_license||''},JSON.stringify(item.identity));message('Dodano wykadrowaną kopię do szkicu. Oryginał pozostaje w bibliotece.');
+    apply({...saved,alt:draft.image_alt||'',credit:draft.image_credit||'',source_url:draft.image_source_url||'',license:draft.image_license||'',license_url:draft.image_license_url||'',title:draft.image_title||'',changes:[draft.image_changes,'Kadrowanie i konwersja JPEG'].filter(Boolean).join(' · ')},JSON.stringify(item.identity));message('Dodano wykadrowaną kopię do szkicu. Sprawdź warunki licencji ponownie.');
   }catch(e){message(e.message,true);}};
   actions.append(uploadButton, choose, remove, upload);
   const cropOptions=node('details',undefined,{class:'photo-crop-options'});cropOptions.append(node('summary','Kadrowanie (opcjonalne)'));
@@ -81,10 +97,27 @@ export function recordPhotoControls({item, node, field, api, payload, apply, mes
   cropOptions.append(crop);
   panel.append(actions, node('p', 'Wgranie dodaje publiczny plik do biblioteki strony i przypisuje go do tego szkicu. Wpis zmieni się dopiero po zapisaniu i publikacji.', {class: 'view-help'}));
   const metadata = node('div', undefined, {class: 'photo-metadata'});
-  for (const key of ['image_alt', 'image_credit', 'image_license']) metadata.append(field(key, item.draft[key] || ''));
+  for (const key of ['image_alt', 'image_credit', 'image_license', 'image_title', 'image_changes']) metadata.append(field(key, item.draft[key] || ''));
+  const rightsLabel = field('image_rights_status', item.draft.image_rights_status || '');
+  const oldRightsInput = rightsLabel.querySelector('input');
+  const rights = node('select', undefined, {'data-key':'image_rights_status','data-value-type':'string'});
+  if (!item.draft.image_rights_status) rights.append(new Option('Brak statusu (dotychczasowe)', ''));
+  rights.append(new Option('Niezweryfikowane', 'unverified'), new Option('Zweryfikowane – mam podstawę do publikacji', 'verified'));
+  rights.value = item.draft.image_rights_status === 'verified' ? 'verified' : item.draft.image_rights_status ? 'unverified' : '';
+  rights.oninput = oldRightsInput.oninput;
+  oldRightsInput.replaceWith(rights);
+  metadata.append(rightsLabel);
+  metadata.append(node('p','Uzupełnij autora, źródło i link do warunków licencji. Weryfikuj konkretny plik, nie cały folder.', {class:'view-help'}));
   const addresses = node('details');
   addresses.append(node('summary', 'Adres i źródło zdjęcia'));
-  for (const key of ['image_url', 'image_source_url']) addresses.append(field(key, item.draft[key] || ''));
+  for (const key of ['image_url', 'image_source_url', 'image_license_url']) addresses.append(field(key, item.draft[key] || ''));
+  const address = addresses.querySelector('[data-key="image_url"]');
+  address.addEventListener('change', () => {
+    if (address.value !== (item.draft.image_url || '')) {
+      apply({url:address.value}, JSON.stringify(item.identity));
+      message('Zmieniono plik. Uzupełnij i zweryfikuj jego prawa od nowa.');
+    }
+  });
   const full = node('button', 'Otwórz pełną bibliotekę zdjęć', {type: 'button'});
   full.onclick = openFullLibrary;
   addresses.append(full);
@@ -101,8 +134,8 @@ export function recordPhotoControls({item, node, field, api, payload, apply, mes
     document.body.append(dialog); dialog.showModal();
     try {
       const prepared = await preparePhoto(file,{ratio:cropSelect.value,x:Number(cropX.value),y:Number(cropY.value)}), draft = payload();
-      const saved = await api('/media', {method: 'POST', body: JSON.stringify({island: item.identity.island, ...prepared, alt: draft.image_alt || '', credit: draft.image_credit || ''})});
-      apply({...saved, alt: draft.image_alt || '', credit: draft.image_credit || '', source_url: ''}, identity);
+      const saved = await api('/media', {method: 'POST', body: JSON.stringify({island: item.identity.island, ...prepared, alt: '', credit: ''})});
+      apply({...saved, alt: '', credit: '', source_url: '', license: '', license_url: ''}, identity);
       message('Zdjęcie dodano do szkicu i biblioteki strony. Teraz: Zapisz treść roboczą → Podgląd i zmiany → Opublikuj treść.');
     } catch (error) { feedback.textContent = error.message; message(error.message, true); }
     finally { dialog.close(); dialog.remove(); upload.value = ''; }
@@ -183,7 +216,7 @@ async function openPicker({item, node, api, payload, apply, message}) {
         const response = await photoRequest('/api/v1/photos/' + encodeURIComponent(row.id) + '/preview');
         const file = new File([await response.blob()], row.name, {type: response.headers.get('Content-Type')?.split(';')[0]});
         const prepared = await preparePhoto(file);
-        const alt = value.alt_texts?.es || value.alt_texts?.pl || payload().image_alt || '';
+        const alt = value.alt_texts?.es || value.alt_texts?.pl || '';
         saved = await api('/media', {method: 'POST', body: JSON.stringify({island: item.identity.island, ...prepared, alt, credit: credit.value})});
         // Source links identify the private original; do not publish Drive IDs.
         saved = {...saved, alt, credit: credit.value, source_url: ''};
